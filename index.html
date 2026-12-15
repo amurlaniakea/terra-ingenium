@@ -2391,5 +2391,21 @@
       setTimeout(() => map.invalidateSize(), 200);
     });
   </script>
+<script>
+async function loadTerraIngeiumGeoJSON(map) {
+  const files = ['data/demografia.geojson','data/arquitectura-ingenieria.geojson','data/megaestructuras-cientificas.geojson','data/geografia-extrema.geojson'];
+  for (const file of files) {
+    const res = await fetch(file);
+    if (res.ok === false) continue;
+    const geo = await res.json();
+    L.geoJSON(geo, { onEachFeature: (f, layer) => {
+      const p = f.properties || {};
+      layer.bindPopup('<strong>' + (p.name || '') + '</strong><br>' + (p.country || '') + ' — ' + (p.period || '') + '<p>' + (p.summary || '') + '</p>');
+    }}).addTo(map);
+  }
+}
+window.addEventListener('DOMContentLoaded', () => { if (typeof map !== 'undefined') loadTerraIngeiumGeoJSON(map); });
+</script>
+
 </body>
 </html>
