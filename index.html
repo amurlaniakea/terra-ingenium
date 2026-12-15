@@ -1,0 +1,2395 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (C) 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com> -->
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terra Ingenium — Atlas Didáctico Mundial</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet 1.9.4 CSS & JS (100% Open Source / Free Public Tiles, sin API Keys) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #0a0a0c;
+      --bg-secondary: #12141a;
+      --bg-panel: rgba(16, 19, 26, 0.94);
+      --border-color: rgba(56, 189, 248, 0.24);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #22d3ee;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-violet: #a78bfa;
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-panel: rgba(255, 255, 255, 0.96);
+      --border-color: rgba(15, 23, 42, 0.14);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-cyan: #0284c7;
+      --accent-emerald: #059669;
+      --accent-amber: #d97706;
+      --accent-violet: #7c3aed;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-color: var(--border-color);
+    }
+
+    /* Scrollbars limpios */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(34, 211, 238, 0.65);
+    }
+
+    /* Adaptación de controles Leaflet al tema */
+    .leaflet-container {
+      background: var(--bg-primary) !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: var(--bg-secondary) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color);
+      border-radius: 14px !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+    }
+    .leaflet-popup-content {
+      margin: 12px 14px !important;
+      line-height: 1.45 !important;
+    }
+    .leaflet-control-attribution {
+      background: var(--bg-panel) !important;
+      color: var(--text-secondary) !important;
+      border-top-left-radius: 8px;
+      font-size: 11px !important;
+    }
+    .leaflet-control-attribution a {
+      color: var(--accent-cyan) !important;
+    }
+    .leaflet-control-zoom a {
+      background: var(--bg-secondary) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-color) !important;
+    }
+
+    /* Marcador SVG personalizado */
+    .custom-div-icon {
+      background: transparent;
+      border: none;
+    }
+    .marker-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      transition: transform 0.18s ease;
+    }
+    .marker-badge:hover {
+      transform: scale(1.28);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- BARRA SUPERIOR / HEADER -->
+  <header class="glass-panel sticky top-0 z-[1000] px-3 py-2.5 sm:px-5 border-b">
+    <div class="max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Identidad y Título -->
+      <div class="flex items-center gap-3">
+        <button id="toggle-layers-btn" class="p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition flex items-center justify-center" title="Capas / Layers">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h1 id="ui-title" class="text-sm sm:text-lg font-extrabold tracking-tight">
+              Terra Ingenium — Atlas Didáctico Mundial
+            </h1>
+            <span class="hidden xl:inline-block text-[11px] font-mono-tech px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+              Esri · Wikimedia · GeoJSON
+            </span>
+          </div>
+          <p id="ui-subtitle" class="text-[11px] sm:text-xs opacity-75 hidden sm:block">
+            Relación entre geografía extrema, demografía humana e ingeniería histórica y científica
+          </p>
+        </div>
+      </div>
+
+      <!-- Buscador rápido -->
+      <div class="relative flex-1 max-w-xs lg:max-w-sm order-3 sm:order-2 w-full sm:w-auto">
+        <input
+          id="search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Buscar lugar, país, río, DOI..."
+          class="w-full text-xs sm:text-sm pl-8 pr-3 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/30 focus:outline-none focus:border-cyan-400 transition"
+        />
+        <svg class="w-4 h-4 opacity-60 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 glass-panel border rounded-xl shadow-2xl max-h-64 overflow-y-auto z-[1100] divide-y divide-slate-500/20"></div>
+      </div>
+
+      <!-- Controles: Mapa base (Esri World Street / Esri Topo / Wikimedia), Idioma (ES/FR/EN), Tema, Info -->
+      <div class="flex items-center gap-1.5 sm:gap-2 order-2 sm:order-3">
+        <!-- Selector Mapa Base Libre sin API Key -->
+        <select id="basemap-select" aria-label="Mapa base libre" class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-500/15 border border-slate-500/30 focus:outline-none focus:border-cyan-400 cursor-pointer font-medium">
+          <option value="esri_street">Esri World Street</option>
+          <option value="esri_topo">Esri World Topo</option>
+          <option value="wikimedia">Wikimedia Maps</option>
+        </select>
+
+        <!-- Selector Trilingüe ES / FR / EN -->
+        <div class="flex items-center rounded-xl border border-slate-500/30 overflow-hidden text-xs font-semibold" role="group" aria-label="Language switcher">
+          <button data-lang="es" class="lang-btn px-2.5 py-1.5 bg-cyan-500 text-slate-950 transition">ES</button>
+          <button data-lang="fr" class="lang-btn px-2.5 py-1.5 hover:bg-cyan-500/20 transition">FR</button>
+          <button data-lang="en" class="lang-btn px-2.5 py-1.5 hover:bg-cyan-500/20 transition">EN</button>
+        </div>
+
+        <!-- Botón Tema Oscuro / Claro -->
+        <button id="theme-toggle" class="p-1.5 sm:p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition" title="Cambiar tema">
+          <span id="theme-icon">☀️</span>
+        </button>
+
+        <!-- Botón Arquitectura GeoJSON -->
+        <button id="docs-btn" class="hidden md:inline-flex px-2.5 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 text-xs font-semibold transition">
+          <span id="ui-docs-btn">Fuentes & GeoJSON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: MAPA + PANEL DE CAPAS + FICHA DIDÁCTICA + CATÁLOGO INFERIOR -->
+  <main class="relative flex-1 flex flex-col overflow-hidden">
+    <div class="relative flex-1 flex overflow-hidden" style="min-height: 580px;">
+
+      <!-- PANEL IZQUIERDO: CONTROL DE CAPAS JERÁRQUICO -->
+      <aside id="layers-panel" class="glass-panel w-80 sm:w-88 max-w-[88vw] z-[900] flex flex-col border-r transition-transform duration-300 absolute md:relative inset-y-0 left-0 shadow-2xl md:shadow-none">
+        <div class="p-3.5 border-b border-slate-500/20 flex items-center justify-between">
+          <div>
+            <h2 id="ui-layers-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+              Capas Temáticas (GeoJSON)
+            </h2>
+            <p id="ui-layers-count" class="text-[11px] opacity-75 mt-0.5">37 elementos georreferenciados</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-show-all" class="text-[11px] px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 hover:bg-cyan-500/25 font-medium transition">
+              Todo
+            </button>
+            <button id="btn-hide-all" class="text-[11px] px-2 py-1 rounded-lg bg-slate-500/15 hover:bg-slate-500/25 font-medium transition">
+              Ninguno
+            </button>
+            <button id="close-layers-mobile" class="md:hidden p-1 rounded-lg opacity-70 hover:opacity-100">✕</button>
+          </div>
+        </div>
+
+        <!-- Árbol de Categorías y Subcategorías -->
+        <div id="layer-tree" class="flex-1 overflow-y-auto p-3 space-y-3"></div>
+
+        <!-- Leyenda Geométrica Rápida -->
+        <div class="p-3 border-t border-slate-500/20 text-[11px] opacity-85 space-y-1.5">
+          <div id="ui-legend-title" class="font-semibold uppercase tracking-wider text-[10px] text-slate-400">Simbología Cartográfica</div>
+          <div class="flex flex-wrap gap-3">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block border border-white"></span> <span id="ui-sym-point">Hito / Punto</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-amber-400 inline-block"></span> <span id="ui-sym-line">Traza / Eje</span></span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500/30 border border-emerald-400 inline-block"></span> <span id="ui-sym-poly">Bioma / Área</span></span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ÁREA CENTRAL DEL MAPA LEAFLET -->
+      <div class="relative flex-1 h-full min-h-[580px]">
+        <div id="map" class="w-full h-full absolute inset-0"></div>
+
+        <!-- Controles flotantes inferiores sobre el mapa (botón plegable inicia visible y catálogo plegado) -->
+        <div class="absolute bottom-5 left-3 z-[800] flex flex-wrap items-center gap-2">
+          <button id="reset-view-btn" class="glass-panel border px-3 py-1.5 rounded-xl text-xs font-semibold hover:border-cyan-400 transition shadow-lg flex items-center gap-1.5">
+            <span>🌍</span>
+            <span id="ui-reset-view">Vista Mundial</span>
+          </button>
+
+          <button id="toggle-catalog-btn" class="glass-panel border border-cyan-400/50 bg-cyan-500/15 text-cyan-400 px-3.5 py-1.5 rounded-xl text-xs font-bold hover:bg-cyan-500/25 transition shadow-lg flex items-center gap-1.5">
+            <span>📚</span>
+            <span id="ui-catalog-toggle">Catálogo de Datos y Estudio</span>
+            <span id="catalog-chevron" class="text-[10px] ml-0.5">▲</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PANEL DERECHO: FICHA DIDÁCTICA DETALLADA (DOSSIER) -->
+      <aside id="dossier-panel" class="hidden glass-panel w-full sm:w-96 max-w-full z-[950] flex-col border-l absolute md:relative inset-y-0 right-0 shadow-2xl overflow-y-auto">
+        <div class="p-4 border-b border-slate-500/20 flex items-start justify-between gap-2 sticky top-0 glass-panel z-10">
+          <div>
+            <span id="dossier-badge" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 mb-1">
+              Categoría
+            </span>
+            <h3 id="dossier-title" class="text-base sm:text-lg font-extrabold leading-snug">
+              Título del Hito
+            </h3>
+          </div>
+          <button id="close-dossier" class="p-1.5 rounded-xl border border-slate-500/30 hover:border-rose-400/60 text-xs transition" title="Cerrar ficha">
+            ✕
+          </button>
+        </div>
+
+        <div class="p-4 space-y-4 text-xs sm:text-sm">
+          <!-- Metadatos técnicos -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
+              <div id="ui-lbl-location" class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">País / Región</div>
+              <div id="dossier-location" class="font-semibold mt-0.5 text-xs">---</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20">
+              <div id="ui-lbl-era" class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Época / Escala</div>
+              <div id="dossier-era" class="font-semibold mt-0.5 text-xs">---</div>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-xl bg-slate-500/10 border border-slate-500/20 flex items-center justify-between">
+            <div>
+              <div id="ui-lbl-coords" class="text-[10px] uppercase tracking-wider opacity-65 font-semibold">Coordenadas WGS84</div>
+              <div id="dossier-coords" class="font-mono-tech text-xs text-cyan-400 mt-0.5">0.0000°, 0.0000°</div>
+            </div>
+            <button id="zoom-feature-btn" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/30 text-xs font-semibold transition">
+              🎯 <span id="ui-zoom-btn">Centrar</span>
+            </button>
+          </div>
+
+          <!-- Explicación Didáctica -->
+          <div class="space-y-1.5">
+            <h4 id="ui-lbl-didactic" class="text-xs font-bold uppercase tracking-wider text-emerald-400">
+              Análisis Científico y Didáctico
+            </h4>
+            <p id="dossier-desc" class="leading-relaxed opacity-90 text-xs sm:text-sm">
+              Descripción educativa detallada.
+            </p>
+          </div>
+
+          <!-- Dato Clave / Métrica Excepcional -->
+          <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+            <div id="ui-lbl-highlight" class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">
+              Magnitud / Singularidad
+            </div>
+            <div id="dossier-metric" class="text-xs sm:text-sm font-semibold mt-1">
+              ---
+            </div>
+          </div>
+
+          <!-- Fuente Verificable y DOI -->
+          <div class="p-3 rounded-xl bg-slate-500/10 border border-slate-500/20 space-y-1">
+            <div id="ui-lbl-source" class="text-[10px] uppercase tracking-wider opacity-65 font-bold">
+              Referencia Científica / DOI
+            </div>
+            <p id="dossier-source" class="text-xs opacity-85 italic"></p>
+            <a id="dossier-doi-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1 text-xs font-mono-tech text-cyan-400 hover:underline mt-1">
+              <span>🔗</span> <span id="dossier-doi-text"></span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SECCIÓN INFERIOR PLEGABLE: CATÁLOGO DE DATOS Y ESTUDIO (INICIA PLEGADA POR DEFECTO) -->
+    <section id="catalog-drawer" class="hidden glass-panel border-t z-[960] transition-all duration-300 flex-col" style="max-height: 44vh;">
+      <div class="px-4 py-2.5 border-b border-slate-500/20 flex flex-wrap items-center justify-between gap-2 bg-slate-500/5">
+        <div class="flex items-center gap-2">
+          <span class="text-base">📖</span>
+          <div>
+            <h2 id="ui-cat-drawer-title" class="text-xs sm:text-sm font-extrabold text-cyan-400">
+              Catálogo Didáctico de Construcciones, Demografía y Geografía Extrema
+            </h2>
+            <p id="ui-cat-drawer-sub" class="text-[11px] opacity-75">
+              Explora, filtra y compara todos los registros georreferenciados del atlas para estudio en aula
+            </p>
+          </div>
+        </div>
+
+        <!-- Filtros del Catálogo -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="catalog-cat-filter" class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-500/15 border border-slate-500/30 focus:outline-none focus:border-cyan-400">
+            <option value="all">Todas las categorías (37)</option>
+          </select>
+
+          <input
+            id="catalog-text-filter"
+            type="text"
+            placeholder="Filtrar por país, obra, época..."
+            class="text-xs px-3 py-1.5 rounded-xl bg-slate-500/15 border border-slate-500/30 focus:outline-none focus:border-cyan-400 w-48 sm:w-60"
+          />
+
+          <button id="close-catalog-btn" class="p-1.5 rounded-xl border border-slate-500/30 hover:border-cyan-400 text-xs font-semibold transition" title="Plegar catálogo">
+            ▼
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla Responsive del Catálogo -->
+      <div class="flex-1 overflow-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="sticky top-0 glass-panel border-b border-slate-500/25 text-[11px] uppercase tracking-wider opacity-85 z-10">
+            <tr>
+              <th id="th-name" class="py-2.5 px-3 font-bold">Nombre / Hito</th>
+              <th id="th-country" class="py-2.5 px-3 font-bold">País / Región</th>
+              <th id="th-category" class="py-2.5 px-3 font-bold hidden md:table-cell">Categoría</th>
+              <th id="th-era" class="py-2.5 px-3 font-bold hidden sm:table-cell">Época / Escala</th>
+              <th id="th-summary" class="py-2.5 px-3 font-bold hidden lg:table-cell">Características Clave</th>
+              <th id="th-action" class="py-2.5 px-3 font-bold text-right">Mapa</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-tbody" class="divide-y divide-slate-500/15"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DOCUMENTACIÓN Y ARQUITECTURA GEOJSON -->
+  <div id="docs-modal" class="hidden fixed inset-0 z-[1200] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel border max-w-2xl w-full rounded-2xl shadow-2xl overflow-hidden border-cyan-500/30">
+      <div class="p-4 border-b border-slate-500/20 flex items-center justify-between">
+        <h3 id="ui-modal-title" class="font-extrabold text-base sm:text-lg text-cyan-400">
+          Arquitectura del Repositorio & Metodología GIS
+        </h3>
+        <button id="close-docs-modal" class="p-1.5 rounded-lg hover:bg-slate-500/20 text-sm">✕</button>
+      </div>
+      <div id="ui-modal-body" class="p-5 space-y-3 text-xs sm:text-sm max-h-[75vh] overflow-y-auto leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA OFICIAL -->
+  <footer class="glass-panel border-t px-4 py-2.5 text-xs z-[1000]">
+    <div class="max-w-[1920px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div class="font-medium opacity-90">
+        «Tecnósfera al servicio de la Biósfera.» — «La Paz Es El Camino.»
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://github.com/amurlaniakea/terra-ingenium" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-cyan-400 hover:underline font-medium">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>amurlaniakea/terra-ingenium</span>
+        </a>
+        <span class="opacity-40">|</span>
+        <span class="font-mono-tech text-[11px] opacity-75">AGPL-3.0-or-later</span>
+        <span class="opacity-40">|</span>
+        <a href="https://dev.to/magopredator" target="_blank" rel="noopener noreferrer" class="font-bold tracking-wide hover:opacity-85 transition">
+          <span style="color: #10b981;">MagoPredator</span> <span style="color: #ef4444;">SPAIN</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * SPDX-License-Identifier: AGPL-3.0-or-later
+     * Terra Ingenium — Atlas Didáctico Interactivo Mundial
+     * Autor: Pedro Sordo Martínez <amurlaniakea@gmail.com>
+     */
+
+    // =========================================================================
+    // 1. DICCIONARIO DE INTERNACIONALIZACIÓN (ES / FR / EN)
+    // =========================================================================
+    const I18N = {
+      es: {
+        title: "Terra Ingenium — Atlas Didáctico Mundial",
+        subtitle: "Relación entre geografía extrema, demografía humana e ingeniería histórica y científica",
+        searchPlaceholder: "Buscar lugar, país, río, DOI...",
+        docsBtn: "Fuentes & GeoJSON",
+        layersTitle: "Capas Temáticas (GeoJSON)",
+        featuresCount: "{n} elementos georreferenciados",
+        showAll: "Todo",
+        hideAll: "Ninguno",
+        legendTitle: "Simbología Cartográfica",
+        symPoint: "Hito / Punto",
+        symLine: "Traza / Eje",
+        symPoly: "Bioma / Área",
+        resetView: "Vista Mundial",
+        catalogToggle: "Catálogo de Datos y Estudio",
+        catDrawerTitle: "Catálogo Didáctico de Construcciones, Demografía y Geografía Extrema",
+        catDrawerSub: "Explora, filtra y compara todos los registros georreferenciados del atlas para estudio en aula",
+        allCategoriesOpt: "Todas las categorías ({n})",
+        catFilterPlaceholder: "Filtrar por país, obra, época...",
+        thName: "Nombre / Hito",
+        thCountry: "País / Región",
+        thCategory: "Categoría",
+        thEra: "Época / Escala",
+        thSummary: "Características Clave",
+        thAction: "Mapa",
+        viewOnMap: "Ver en mapa",
+        lblLocation: "País / Región",
+        lblEra: "Época / Escala",
+        lblCoords: "Coordenadas WGS84",
+        zoomBtn: "Centrar",
+        lblDidactic: "Análisis Científico y Didáctico",
+        lblHighlight: "Magnitud / Singularidad",
+        lblSource: "Referencia Científica / DOI",
+        openDossier: "Abrir ficha didáctica →",
+        modalTitle: "Arquitectura del Repositorio & Metodología GIS",
+        modalBody: `
+          <p><strong>Terra Ingenium</strong> es un Sistema de Información Geográfica (GIS) didáctico de código abierto diseñado para docencia en geografía, historia de la ingeniería y ciencias de la Tierra.</p>
+          <div class="p-3 rounded-xl bg-slate-500/10 font-mono-tech text-xs space-y-1">
+            <div>📁 terra-ingenium/</div>
+            <div>├── index.html · styles.css · app.js</div>
+            <div>├── data/demography.geojson</div>
+            <div>├── data/ancient_architecture.geojson</div>
+            <div>├── data/modern_megastructures.geojson</div>
+            <div>├── data/physical_geography.geojson</div>
+            <div>└── tests/atlas.test.js (Node 22 native test runner)</div>
+          </div>
+          <p><strong>Cartografía base 100 % libre:</strong> Esri World Street, Esri World Topo y Wikimedia Maps sin claves de API ni marcas de agua. Geometrías verificadas en WGS84 (EPSG:4326) con bibliografía revisada por pares.</p>
+        `
+      },
+      fr: {
+        title: "Terra Ingenium — Atlas Didactique Mondial",
+        subtitle: "Relation entre géographie extrême, démographie humaine et ingénierie historique et scientifique",
+        searchPlaceholder: "Rechercher un lieu, pays, fleuve, DOI...",
+        docsBtn: "Sources & GeoJSON",
+        layersTitle: "Couches Thématiques (GeoJSON)",
+        featuresCount: "{n} entités géoréférencées",
+        showAll: "Tout",
+        hideAll: "Aucun",
+        legendTitle: "Symbologie Cartographique",
+        symPoint: "Repère / Point",
+        symLine: "Tracé / Axe",
+        symPoly: "Biome / Zone",
+        resetView: "Vue Mondiale",
+        catalogToggle: "Catalogue de Données et d'Étude",
+        catDrawerTitle: "Catalogue Didactique des Constructions, Démographie et Géographie Extrême",
+        catDrawerSub: "Explorez, filtrez et comparez tous les enregistrements géoréférencés de l'atlas",
+        allCategoriesOpt: "Toutes les catégories ({n})",
+        catFilterPlaceholder: "Filtrer par pays, ouvrage, époque...",
+        thName: "Nom / Site",
+        thCountry: "Pays / Région",
+        thCategory: "Catégorie",
+        thEra: "Époque / Échelle",
+        thSummary: "Caractéristiques Clés",
+        thAction: "Carte",
+        viewOnMap: "Voir sur carte",
+        lblLocation: "Pays / Région",
+        lblEra: "Époque / Échelle",
+        lblCoords: "Coordonnées WGS84",
+        zoomBtn: "Centrer",
+        lblDidactic: "Analyse Scientifique et Didactique",
+        lblHighlight: "Magnitude / Singularité",
+        lblSource: "Référence Scientifique / DOI",
+        openDossier: "Ouvrir la fiche didactique →",
+        modalTitle: "Architecture du Dépôt & Méthodologie SIG",
+        modalBody: `
+          <p><strong>Terra Ingenium</strong> est un Système d'Information Géographique (SIG) didactique open source conçu pour l'enseignement de la géographie, de l'histoire de l'ingénierie et des sciences de la Terre.</p>
+          <div class="p-3 rounded-xl bg-slate-500/10 font-mono-tech text-xs space-y-1">
+            <div>📁 terra-ingenium/</div>
+            <div>├── index.html · styles.css · app.js</div>
+            <div>├── data/demography.geojson</div>
+            <div>├── data/ancient_architecture.geojson</div>
+            <div>├── data/modern_megastructures.geojson</div>
+            <div>├── data/physical_geography.geojson</div>
+            <div>└── tests/atlas.test.js (Node 22 native test runner)</div>
+          </div>
+          <p><strong>Fonds de carte 100 % libres :</strong> Esri World Street, Esri World Topo et Wikimedia Maps sans clé API ni filigrane. Géométries vérifiées en WGS84 (EPSG:4326).</p>
+        `
+      },
+      en: {
+        title: "Terra Ingenium — Interactive Didactic World Atlas",
+        subtitle: "Exploring extreme Earth geography, human demographics, and historical & scientific engineering",
+        searchPlaceholder: "Search place, country, river, DOI...",
+        docsBtn: "Sources & GeoJSON",
+        layersTitle: "Thematic Layers (GeoJSON)",
+        featuresCount: "{n} georeferenced features",
+        showAll: "All",
+        hideAll: "None",
+        legendTitle: "Cartographic Symbology",
+        symPoint: "Landmark / Point",
+        symLine: "Trace / Axis",
+        symPoly: "Biome / Area",
+        resetView: "World View",
+        catalogToggle: "Data & Study Catalog",
+        catDrawerTitle: "Didactic Catalog of Structures, Demographics & Extreme Geography",
+        catDrawerSub: "Explore, filter, and compare all georeferenced atlas records for classroom study",
+        allCategoriesOpt: "All categories ({n})",
+        catFilterPlaceholder: "Filter by country, structure, era...",
+        thName: "Name / Landmark",
+        thCountry: "Country / Region",
+        thCategory: "Category",
+        thEra: "Era / Scale",
+        thSummary: "Key Characteristics",
+        thAction: "Map",
+        viewOnMap: "View on map",
+        lblLocation: "Country / Region",
+        lblEra: "Era / Scale",
+        lblCoords: "WGS84 Coordinates",
+        zoomBtn: "Center",
+        lblDidactic: "Scientific & Didactic Analysis",
+        lblHighlight: "Magnitude / Singularity",
+        lblSource: "Scientific Reference / DOI",
+        openDossier: "Open didactic dossier →",
+        modalTitle: "Repository Architecture & GIS Methodology",
+        modalBody: `
+          <p><strong>Terra Ingenium</strong> is an open-source didactic Geographic Information System (GIS) designed for teaching geography, history of engineering, and Earth sciences.</p>
+          <div class="p-3 rounded-xl bg-slate-500/10 font-mono-tech text-xs space-y-1">
+            <div>📁 terra-ingenium/</div>
+            <div>├── index.html · styles.css · app.js</div>
+            <div>├── data/demography.geojson</div>
+            <div>├── data/ancient_architecture.geojson</div>
+            <div>├── data/modern_megastructures.geojson</div>
+            <div>├── data/physical_geography.geojson</div>
+            <div>└── tests/atlas.test.js (Node 22 native test runner)</div>
+          </div>
+          <p><strong>100% Free Base Maps:</strong> Esri World Street, Esri World Topo, and Wikimedia Maps with zero API keys or watermarks. Geometries verified in WGS84 (EPSG:4326) and peer-reviewed literature.</p>
+        `
+      }
+    };
+
+    // =========================================================================
+    // 2. DEFINICIÓN DE CATEGORÍAS Y SUBCATEGORÍAS
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: "demography",
+        color: "#f43f5e",
+        name: {
+          es: "1. Demografía y Asentamientos",
+          fr: "1. Démographie et Peuplement",
+          en: "1. Demographics & Settlements"
+        },
+        subcategories: [
+          {
+            id: "demo_circles",
+            geom: "polygon",
+            color: "#fb7185",
+            name: { es: "Círculos demográficos (Valeriepieris / Yuxi)", fr: "Cercles démographiques (Valeriepieris / Yuxi)", en: "Demographic Circles (Valeriepieris / Yuxi)" }
+          },
+          {
+            id: "demo_cities",
+            geom: "point",
+            color: "#f43f5e",
+            name: { es: "Megaciudades y vacíos extremos", fr: "Mégapoles et vides démographiques", en: "Megacities & Demographic Voids" }
+          },
+          {
+            id: "demo_cradles",
+            geom: "point",
+            color: "#fda4af",
+            name: { es: "Cunas fluviales de civilización", fr: "Berceaux fluviaux de civilisation", en: "River Valley Cradles of Civilization" }
+          }
+        ]
+      },
+      {
+        id: "ancient_arch",
+        color: "#f59e0b",
+        name: {
+          es: "2. Arquitectura e Ingeniería Histórica",
+          fr: "2. Architecture et Ingénierie Historique",
+          en: "2. Historical Architecture & Engineering"
+        },
+        subcategories: [
+          {
+            id: "arch_cyclopean",
+            geom: "point",
+            color: "#fbbf24",
+            name: { es: "Construcciones ciclópeas y megalíticas", fr: "Constructions cyclopéennes et mégalithiques", en: "Cyclopean & Megalithic Structures" }
+          },
+          {
+            id: "arch_monuments",
+            geom: "point",
+            color: "#f59e0b",
+            name: { es: "Monumentos y complejos antiguos", fr: "Monuments et complexes antiques", en: "Ancient Monuments & Complexes" }
+          },
+          {
+            id: "arch_lidar",
+            geom: "point",
+            color: "#a855f7",
+            name: { es: "Ciudades perdidas descubiertas con LiDAR", fr: "Cités perdues révélées par LiDAR", en: "Lost Cities Revealed by LiDAR" }
+          },
+          {
+            id: "arch_civil",
+            geom: "line",
+            color: "#d97706",
+            name: { es: "Ingeniería civil antigua (acueductos/calzadas)", fr: "Génie civil antique (aqueducs/voies)", en: "Ancient Civil Engineering (Aqueducts/Roads)" }
+          }
+        ]
+      },
+      {
+        id: "modern_eng",
+        color: "#22d3ee",
+        name: {
+          es: "3. Megaestructuras e Ingeniería Moderna",
+          fr: "3. Mégastructures et Ingénierie Moderne",
+          en: "3. Megastructures & Modern Engineering"
+        },
+        subcategories: [
+          {
+            id: "mod_science",
+            geom: "point",
+            color: "#38bdf8",
+            name: { es: "Infraestructuras científicas extremas", fr: "Infrastructures scientifiques extrêmes", en: "Extreme Scientific Infrastructures" }
+          },
+          {
+            id: "mod_mega",
+            geom: "line",
+            color: "#06b6d4",
+            name: { es: "Rascacielos, presas, canales y túneles", fr: "Gratte-ciel, barrages, canaux et tunnels", en: "Skyscrapers, Dams, Canals & Tunnels" }
+          }
+        ]
+      },
+      {
+        id: "physical_geo",
+        color: "#10b981",
+        name: {
+          es: "4. Geografía Física y Biomas Extremos",
+          fr: "4. Géographie Physique et Biomes Extrêmes",
+          en: "4. Physical Geography & Extreme Biomes"
+        },
+        subcategories: [
+          {
+            id: "geo_rivers",
+            geom: "line",
+            color: "#3b82f6",
+            name: { es: "Hidrografía principal (Grandes ríos)", fr: "Hydrographie principale (Grands fleuves)", en: "Major Hydrography (Great Rivers)" }
+          },
+          {
+            id: "geo_forests",
+            geom: "polygon",
+            color: "#10b981",
+            name: { es: "Biomas forestales (Selvas y Taiga)", fr: "Biomes forestiers (Forêts tropicales et Taïga)", en: "Forest Biomes (Rainforests & Taiga)" }
+          },
+          {
+            id: "geo_deserts",
+            geom: "polygon",
+            color: "#eab308",
+            name: { es: "Desiertos cálidos y polares", fr: "Déserts chauds et polaires", en: "Hot & Polar Deserts" }
+          },
+          {
+            id: "geo_relief",
+            geom: "point",
+            color: "#14b8a6",
+            name: { es: "Relieve extremo (Cordilleras y Fosas)", fr: "Relief extrême (Chaînes et Fosses)", en: "Extreme Relief (Mountain Ranges & Trenches)" }
+          }
+        ]
+      }
+    ];
+
+    function buildCircleCoords(lat, lon, radiusKm, steps = 72) {
+      const coords = [];
+      const earthRadius = 6371;
+      const latRad = (lat * Math.PI) / 180;
+      const lonRad = (lon * Math.PI) / 180;
+      const angularDist = radiusKm / earthRadius;
+
+      for (let i = 0; i <= steps; i++) {
+        const bearing = (2 * Math.PI * i) / steps;
+        const pLat = Math.asin(
+          Math.sin(latRad) * Math.cos(angularDist) +
+          Math.cos(latRad) * Math.sin(angularDist) * Math.cos(bearing)
+        );
+        const pLon = lonRad + Math.atan2(
+          Math.sin(bearing) * Math.sin(angularDist) * Math.cos(latRad),
+          Math.cos(angularDist) - Math.sin(latRad) * Math.sin(pLat)
+        );
+        coords.push([(pLon * 180) / Math.PI, (pLat * 180) / Math.PI]);
+      }
+      return [coords];
+    }
+
+    // =========================================================================
+    // 3. DATASET GEORREFERENCIADO COMPLETO (37 HITOS VERIFICADOS)
+    // =========================================================================
+    const ATLAS_FEATURES = [
+      // --- CATEGORÍA 1: DEMOGRAFÍA Y ASENTAMIENTOS HUMANOS ---
+      {
+        id: "valeriepieris-circle",
+        category: "demography",
+        subcategory: "demo_circles",
+        geometry: { type: "Polygon", coordinates: buildCircleCoords(20.0, 98.5, 3300) },
+        center: [20.0, 98.5],
+        zoom: 3,
+        title: { es: "Círculo de Valeriepieris", fr: "Cercle de Valeriepieris", en: "Valeriepieris Circle" },
+        location: { es: "Asia Meridional y Oriental (centro: Mong Khet, Myanmar)", fr: "Asie du Sud et de l'Est (centre : Mong Khet, Myanmar)", en: "South & East Asia (center: Mong Khet, Myanmar)" },
+        era: { es: "Demografía Contemporánea (Siglo XXI)", fr: "Démographie Contemporaine (XXIe siècle)", en: "Contemporary Demographics (21st Century)" },
+        metric: { es: "Radio ~3.300 km (~6,7 % superficie terrestre) alberga >50 % de la humanidad", fr: "Rayon ~3 300 km (~6,7 % surface) abrite >50 % de l'humanité", en: "~3,300 km radius (~6.7% surface) holds >50% of humanity" },
+        desc: {
+          es: "Dentro de este círculo viven más seres humanos que en todo el resto del planeta combinado, impulsado por la fertilidad aluvial de los grandes ríos monzónicos (Ganges, Indo, Yangtsé, Río Amarillo y Mekong).",
+          fr: "À l'intérieur de ce cercle vivent plus d'êtres humains que dans tout le reste de la planète réuni, grâce aux plaines alluviales des grands fleuves de mousson.",
+          en: "More humans live inside this circle than outside it combined, driven by the agricultural carrying capacity of monsoon river basins (Ganges, Indus, Yangtze, Yellow, Mekong)."
+        },
+        source: "Quah, D. (2015). The World's Tightest Cluster of People. Global Policy, 6(4), 464-467.",
+        doi: "10.1111/1758-5899.12257"
+      },
+      {
+        id: "yuxi-circle",
+        category: "demography",
+        subcategory: "demo_circles",
+        geometry: { type: "Polygon", coordinates: buildCircleCoords(24.3, 102.5, 3280) },
+        center: [24.3, 102.5],
+        zoom: 3,
+        title: { es: "Círculo Demográfico de Yuxi", fr: "Cercle Démographique de Yuxi", en: "Yuxi Demographic Circle" },
+        location: { es: "Yuxi, Yunnan, China", fr: "Yuxi, Yunnan, Chine", en: "Yuxi, Yunnan, China" },
+        era: { es: "Optimización Geodésica (2022)", fr: "Optimisation Géodésique (2022)", en: "Geodesic Optimization (2022)" },
+        metric: { es: "Radio geodésico mínimo (~3.280 km) con >50 % de la población mundial", fr: "Rayon géodésique minimal (~3 280 km) avec >50 % de la population", en: "Minimum geodesic radius (~3,280 km) enclosing >50% of world population" },
+        desc: {
+          es: "Refinamiento esférico exacto que corrige las distorsiones de la proyección de Robinson y desplaza el centro demográfico hacia Yuxi (Yunnan).",
+          fr: "Raffinement sphérique exact corrigeant les distorsions cartographiques et déplaçant le centre démographique vers Yuxi (Yunnan).",
+          en: "Exact spherical refinement correcting map projection distortions and shifting the demographic center to Yuxi (Yunnan)."
+        },
+        source: "Liang, J. et al. (2022). Refining the Valeriepieris Circle on the Globe. Journal of Geographical Sciences.",
+        doi: "10.1007/s11442-022-1980-y"
+      },
+      {
+        id: "tokyo-megacity",
+        category: "demography",
+        subcategory: "demo_cities",
+        geometry: { type: "Point", coordinates: [139.6503, 35.6762] },
+        center: [35.6762, 139.6503],
+        zoom: 7,
+        title: { es: "Megaciudad de Tokio-Yokohama", fr: "Mégapole de Tokyo-Yokohama", en: "Tokyo-Yokohama Megacity" },
+        location: { es: "Llanura de Kantō, Japón", fr: "Plaine du Kantō, Japon", en: "Kantō Plain, Japan" },
+        era: { es: "Contemporáneo (~37,4 millones hab.)", fr: "Contemporain (~37,4 millions hab.)", en: "Contemporary (~37.4 million pop.)" },
+        metric: { es: "Mayor aglomeración urbana continua del planeta (~13.500 km²)", fr: "Plus grande agglomération urbaine continue (~13 500 km²)", en: "Largest continuous urban agglomeration on Earth (~13,500 km²)" },
+        desc: {
+          es: "Paradigma de hiperdensidad urbana resiliente frente a sismos y tifones, vertebrada por la red ferroviaria metropolitana de mayor capacidad del mundo.",
+          fr: "Paradigme d'hyperdensité urbaine résiliente face aux séismes et typhons, articulée autour d'un réseau ferroviaire à haute capacité.",
+          en: "Paradigm of resilient urban hyper-density facing earthquakes and typhoons, articulated by the world's highest-capacity commuter rail network."
+        },
+        source: "UN DESA (2024). World Urbanization Prospects.",
+        doi: ""
+      },
+      {
+        id: "delhi-megacity",
+        category: "demography",
+        subcategory: "demo_cities",
+        geometry: { type: "Point", coordinates: [77.2090, 28.6139] },
+        center: [28.6139, 77.2090],
+        zoom: 7,
+        title: { es: "Territorio Capital Nacional de Delhi", fr: "Territoire de la Capitale Nationale de Delhi", en: "Delhi National Capital Territory" },
+        location: { es: "Llanura Indogangética, India", fr: "Plaine Indo-Gangétique, Inde", en: "Indo-Gangetic Plain, India" },
+        era: { es: "Contemporáneo (~33,8 millones hab.)", fr: "Contemporain (~33,8 millions hab.)", en: "Contemporary (~33.8 million pop.)" },
+        metric: { es: "Crecimiento demográfico metropolitano más rápido del mundo", fr: "Croissance démographique métropolitaine la plus rapide au monde", en: "Fastest-growing major metropolitan region globally" },
+        desc: {
+          es: "Asentada en el corredor histórico entre el Indo y el Ganges, concentra una de las densidades urbanas más elevadas de Asia Meridional.",
+          fr: "Située dans le corridor historique entre l'Indus et le Gange, elle concentre l'une des plus fortes densités urbaines d'Asie du Sud.",
+          en: "Situated in the historic corridor between the Indus and Ganges basins, concentrating one of South Asia's highest urban densities."
+        },
+        source: "UN DESA (2024). World Urbanization Prospects.",
+        doi: ""
+      },
+      {
+        id: "shanghai-megacity",
+        category: "demography",
+        subcategory: "demo_cities",
+        geometry: { type: "Point", coordinates: [121.4737, 31.2304] },
+        center: [31.2304, 121.4737],
+        zoom: 7,
+        title: { es: "Megaciudad de Shanghái (Delta del Yangtsé)", fr: "Mégapole de Shanghai (Delta du Yangtsé)", en: "Shanghai Megacity (Yangtze Delta)" },
+        location: { es: "Desembocadura del Yangtsé, China", fr: "Embouchure du Yangtsé, Chine", en: "Yangtze River Estuary, China" },
+        era: { es: "Contemporáneo (~29,9 millones hab.)", fr: "Contemporain (~29,9 millions hab.)", en: "Contemporary (~29.9 million pop.)" },
+        metric: { es: "Puerto de contenedores con mayor tráfico mundial (>49 millones TEU/año)", fr: "Premier port à conteneurs au monde (>49 millions EVP/an)", en: "World's busiest container port (>49 million TEU/yr)" },
+        desc: {
+          es: "Núcleo de la megalópolis del delta del Yangtsé, ilustra la transición acelerada de una economía agraria fluvial a un nodo global de comercio e ingeniería.",
+          fr: "Cœur de la mégalopole du delta du Yangtsé, illustrant la transition rapide d'une économie fluviale vers un pôle mondial.",
+          en: "Core of the Yangtze Delta megalopolis, illustrating rapid transformation from riverine agriculture to a global engineering and trade hub."
+        },
+        source: "UN DESA (2024). World Urbanization Prospects.",
+        doi: ""
+      },
+      {
+        id: "cairo-nile",
+        category: "demography",
+        subcategory: "demo_cities",
+        geometry: { type: "Point", coordinates: [31.2357, 30.0444] },
+        center: [30.0444, 31.2357],
+        zoom: 7,
+        title: { es: "Gran El Cairo (Vértice del Delta del Nilo)", fr: "Le Grand Caire (Sommet du Delta du Nil)", en: "Greater Cairo (Nile Delta Apex)" },
+        location: { es: "Egipto, África Nororiental", fr: "Égypte, Afrique du Nord-Est", en: "Egypt, Northeast Africa" },
+        era: { es: "Contemporáneo (~22,6 millones hab.)", fr: "Contemporain (~22,6 millions hab.)", en: "Contemporary (~22.6 million pop.)" },
+        metric: { es: "95 % de la población egipcia vive a <20 km del río Nilo", fr: "95 % de la population égyptienne vit à <20 km du Nil", en: "95% of Egypt's population lives within 20 km of the Nile" },
+        desc: {
+          es: "Caso extremo de determinismo hidrológico: una megaciudad de más de 22 millones de habitantes incrustada en el oasis lineal del Nilo en pleno desierto del Sáhara.",
+          fr: "Cas extrême de déterminisme hydrologique : une mégapole de plus de 22 millions d'habitants ancrée dans l'oasis linéaire du Nil.",
+          en: "Extreme case of hydrological determinism: a 22+ million megacity anchored in the linear Nile oasis amid the Sahara Desert."
+        },
+        source: "UN DESA (2024). World Urbanization Prospects.",
+        doi: ""
+      },
+      {
+        id: "tibet-void",
+        category: "demography",
+        subcategory: "demo_cities",
+        geometry: { type: "Point", coordinates: [88.0, 32.5] },
+        center: [32.5, 88.0],
+        zoom: 5,
+        title: { es: "Vacío Demográfico: Meseta Tibetana (Changtang)", fr: "Vide Démographique : Plateau Tibétain (Changtang)", en: "Demographic Void: Tibetan Plateau (Changtang)" },
+        location: { es: "Tíbet / Qinghai, China", fr: "Tibet / Qinghai, Chine", en: "Tibet / Qinghai, China" },
+        era: { es: "Cenozoico – Presente (>4.500 msnm)", fr: "Cénozoïque – Présent (>4 500 m)", en: "Cenozoic – Present (>4,500 m asl)" },
+        metric: { es: "2,5 millones km² · Altitud media >4.500 m · Hipoxia e hiperaridez fría", fr: "2,5 millions km² · Altitude moyenne >4 500 m · Hypoxie et froid", en: "2.5 million km² · Mean elevation >4,500 m · Hypoxia & cold aridity" },
+        desc: {
+          es: "Conocida como el 'Tercer Polo', la baja presión parcial de oxígeno y el permafrost restringen severamente la densidad humana fuera de los valles fluviales.",
+          fr: "Surnommée le « Troisième Pôle », la faible pression d'oxygène et le pergélisol limitent fortement le peuplement humain.",
+          en: "Known as the 'Third Pole', low oxygen partial pressure and permafrost severely limit human settlement outside river valleys."
+        },
+        source: "Immerzeel, W. W. et al. (2020). Importance and vulnerability of the world's water towers. Nature, 577, 364-369.",
+        doi: "10.1038/s41586-019-1822-y"
+      },
+      {
+        id: "greenland-void",
+        category: "demography",
+        subcategory: "demo_cities",
+        geometry: { type: "Point", coordinates: [-40.0, 72.0] },
+        center: [72.0, -40.0],
+        zoom: 4,
+        title: { es: "Vacío Demográfico: Indlandsis de Groenlandia", fr: "Vide Démographique : Inlandsis du Groenland", en: "Demographic Void: Greenland Ice Sheet" },
+        location: { es: "Interior de Groenlandia (Reino de Dinamarca)", fr: "Intérieur du Groenland (Royaume du Danemark)", en: "Interior Greenland (Kingdom of Denmark)" },
+        era: { es: "Pleistoceno – Holoceno", fr: "Pléistocène – Holocène", en: "Pleistocene – Holocene" },
+        metric: { es: "Densidad: 0,026 hab./km² · Espesor de hielo >3.000 m", fr: "Densité : 0,026 hab./km² · Épaisseur de glace >3 000 m", en: "Density: 0.026 pop./km² · Ice thickness >3,000 m" },
+        desc: {
+          es: "El segundo mayor cuerpo de hielo de la Tierra impone una barrera térmica absoluta, confinando los asentamientos inuit y modernos a los fiordos costeros.",
+          fr: "La deuxième plus grande calotte glaciaire de la Terre confine les établissements humains aux fjords côtiers.",
+          en: "Earth's second-largest ice body imposes an absolute thermal barrier, confining human settlements to coastal fjords."
+        },
+        source: "Bamber, J. L. et al. (2013). A new bed elevation dataset for Greenland. The Cryosphere, 7, 499-510.",
+        doi: "10.5194/tc-7-499-2013"
+      },
+      {
+        id: "cradle-mesopotamia",
+        category: "demography",
+        subcategory: "demo_cradles",
+        geometry: { type: "Point", coordinates: [45.6361, 31.3222] },
+        center: [31.3222, 45.6361],
+        zoom: 6,
+        title: { es: "Cuna Fluvial: Mesopotamia (Uruk / Creciente Fértil)", fr: "Berceau Fluvial : Mésopotamie (Uruk / Croissant Fertile)", en: "River Cradle: Mesopotamia (Uruk / Fertile Crescent)" },
+        location: { es: "Cuenca Tigris-Éufrates, Irak", fr: "Bassin Tigre-Euphrate, Irak", en: "Tigris-Euphrates Basin, Iraq" },
+        era: { es: "~4000 – 3100 a.C. (Período de Uruk)", fr: "~4000 – 3100 av. J.-C. (Période d'Uruk)", en: "~4000 – 3100 BCE (Uruk Period)" },
+        metric: { es: "Primera metrópoli urbana (>50.000 hab.) y escritura cuneiforme", fr: "Première métropole urbaine (>50 000 hab.) et écriture cunéiforme", en: "First urban metropolis (>50,000 pop.) & cuneiform script" },
+        desc: {
+          es: "La ingeniería de canales de riego en la llanura aluvial del Éufrates permitió excedentes agrícolas que originaron el urbanismo y la escritura.",
+          fr: "L'ingénierie des canaux d'irrigation dans la plaine de l'Euphrate a permis les surplus agricoles à l'origine de l'urbanisme et de l'écriture.",
+          en: "Irrigation canal engineering in the Euphrates alluvial plain generated agricultural surpluses that sparked urbanism and writing."
+        },
+        source: "Algaze, G. (2008). Ancient Mesopotamia at the Dawn of Civilization. University of Chicago Press.",
+        doi: ""
+      },
+      {
+        id: "cradle-indus",
+        category: "demography",
+        subcategory: "demo_cradles",
+        geometry: { type: "Point", coordinates: [68.1389, 27.3292] },
+        center: [27.3292, 68.1389],
+        zoom: 6,
+        title: { es: "Cuna Fluvial: Valle del Indo (Mohenjo-Daro)", fr: "Berceau Fluvial : Vallée de l'Indus (Mohenjo-Daro)", en: "River Cradle: Indus Valley (Mohenjo-Daro)" },
+        location: { es: "Sindh, Pakistán", fr: "Sindh, Pakistan", en: "Sindh, Pakistan" },
+        era: { es: "~2600 – 1900 a.C. (Civilización Harappense)", fr: "~2600 – 1900 av. J.-C. (Civilisation Harappéenne)", en: "~2600 – 1900 BCE (Harappan Civilization)" },
+        metric: { es: "Planificación urbana ortogonal y primer alcantarillado cubierto", fr: "Planification urbaine orthogonale et premiers égouts couverts", en: "Orthogonal urban grid & earliest covered municipal sanitation" },
+        desc: {
+          es: "Destaca por su ingeniería sanitaria avanzada: ladrillos cocidos estandarizados, pozos domésticos y redes de drenaje subterráneo en cada calle.",
+          fr: "Remarquable par son génie sanitaire : briques cuites standardisées, puits domestiques et réseaux d'égouts souterrains.",
+          en: "Renowned for advanced sanitary engineering: standardized fired bricks, household wells, and covered street-level drainage networks."
+        },
+        source: "Kenoyer, J. M. (1998). Ancient Cities of the Indus Valley Civilization. Oxford University Press.",
+        doi: ""
+      },
+      {
+        id: "cradle-yellow-river",
+        category: "demography",
+        subcategory: "demo_cradles",
+        geometry: { type: "Point", coordinates: [114.3490, 36.1256] },
+        center: [36.1256, 114.3490],
+        zoom: 6,
+        title: { es: "Cuna Fluvial: Río Amarillo (Yinxu / Anyang)", fr: "Berceau Fluvial : Fleuve Jaune (Yinxu / Anyang)", en: "River Cradle: Yellow River (Yinxu / Anyang)" },
+        location: { es: "Henan, Llanura del Norte de China", fr: "Henan, Plaine de Chine du Nord", en: "Henan, North China Plain" },
+        era: { es: "~1600 – 1046 a.C. (Dinastía Shang)", fr: "~1600 – 1046 av. J.-C. (Dynastie Shang)", en: "~1600 – 1046 BCE (Shang Dynasty)" },
+        metric: { es: "Suelos de loess fértiles · Metalurgia del bronce y huesos oraculares", fr: "Sols de lœss fertiles · Métallurgie du bronze et os oraculaires", en: "Fertile loess soils · Bronze casting & oracle bone script" },
+        desc: {
+          es: "La meseta de loess y la cuenca del Huang He sustentaron el nacimiento de la escritura china y grandes obras de contención hidráulica.",
+          fr: "Le plateau de lœss et le bassin du Huang He ont soutenu la naissance de l'écriture chinoise et des grands travaux hydrauliques.",
+          en: "The Loess Plateau and Huang He basin sustained the birth of Chinese script and early large-scale flood-control works."
+        },
+        source: "Liu, L. & Chen, X. (2012). The Archaeology of China. Cambridge University Press.",
+        doi: "10.1017/CBO9781139015301"
+      },
+
+      // --- CATEGORÍA 2: ARQUITECTURA E INGENIERÍA HISTÓRICA ---
+      {
+        id: "gobekli-tepe",
+        category: "ancient_arch",
+        subcategory: "arch_cyclopean",
+        geometry: { type: "Point", coordinates: [38.9224, 37.2232] },
+        center: [37.2232, 38.9224],
+        zoom: 8,
+        title: { es: "Göbekli Tepe (Santuario Megalítico)", fr: "Göbekli Tepe (Sanctuaire Mégalithique)", en: "Göbekli Tepe (Megalithic Sanctuary)" },
+        location: { es: "Şanlıurfa, Turquía", fr: "Şanlıurfa, Turquie", en: "Şanlıurfa, Turkey" },
+        era: { es: "~9500 – 8000 a.C. (Neolítico Precerámico A)", fr: "~9500 – 8000 av. J.-C. (Néolithique Précéramique A)", en: "~9500 – 8000 BCE (Pre-Pottery Neolithic A)" },
+        metric: { es: "Pilares monolíticos en T de hasta 5,5 m y 20 toneladas", fr: "Piliers monolithes en T jusqu'à 5,5 m et 20 tonnes", en: "Monolithic T-shaped pillars up to 5.5 m and 20 tons" },
+        desc: {
+          es: "Erigido por cazadores-recolectores antes de la invención de la cerámica, la metalurgia o la rueda, revolucionando la teoría sobre el origen de la arquitectura monumental.",
+          fr: "Érigé par des chasseurs-cueilleurs avant la céramique, la métallurgie ou la roue, bouleversant les théories sur l'architecture monumentale.",
+          en: "Erected by hunter-gatherers before pottery, metallurgy, or the wheel, overturning theories on the emergence of monumental architecture."
+        },
+        source: "Dietrich, O. et al. (2012). The role of cult and feasting in the emergence of Neolithic communities. Antiquity, 86(333), 674-695.",
+        doi: "10.1017/S0003598X00047840"
+      },
+      {
+        id: "sacsayhuaman",
+        category: "ancient_arch",
+        subcategory: "arch_cyclopean",
+        geometry: { type: "Point", coordinates: [-71.9817, -13.5078] },
+        center: [-13.5078, -71.9817],
+        zoom: 9,
+        title: { es: "Sacsayhuamán (Mampostería Ciclópea)", fr: "Sacsayhuamán (Maçonnerie Cyclopéenne)", en: "Sacsayhuamán (Cyclopean Masonry)" },
+        location: { es: "Cusco, Perú (3.700 msnm)", fr: "Cusco, Pérou (3 700 m)", en: "Cusco, Peru (3,700 m asl)" },
+        era: { es: "Siglo XV d.C. (Imperio Inca)", fr: "XVe siècle apr. J.-C. (Empire Inca)", en: "15th Century CE (Inca Empire)" },
+        metric: { es: "Bloques de caliza de hasta 128 toneladas encajados sin mortero", fr: "Blocs de calcaire jusqu'à 128 tonnes ajustés sans mortier", en: "Limestone blocks up to 128 tons fitted without mortar" },
+        desc: {
+          es: "Sus muros en zigzag de tres niveles emplean sillares poligonales encajados con precisión milimétrica que disipan eficazmente las ondas sísmicas andinas.",
+          fr: "Ses murs en zigzag utilisent des blocs polygonaux ajustés au millimètre qui dissipent efficacement l'énergie des séismes andins.",
+          en: "Its three-tiered zigzag walls use interlocking polygonal blocks fitted to millimeter precision that dissipate Andean seismic waves."
+        },
+        source: "Protzen, J.-P. (1993). Inca Architecture and Construction at Ollantaytambo. Oxford University Press.",
+        doi: ""
+      },
+      {
+        id: "mycenae-citadel",
+        category: "ancient_arch",
+        subcategory: "arch_cyclopean",
+        geometry: { type: "Point", coordinates: [22.7561, 37.7308] },
+        center: [37.7308, 22.7561],
+        zoom: 9,
+        title: { es: "Ciudadela de Micenas y Puerta de los Leones", fr: "Citadelle de Mycènes et Porte des Lionnes", en: "Citadel of Mycenae & Lion Gate" },
+        location: { es: "Argólida, Peloponeso, Grecia", fr: "Argolide, Péloponnèse, Grèce", en: "Argolis, Peloponnese, Greece" },
+        era: { es: "~1350 – 1250 a.C. (Edad del Bronce Tardía)", fr: "~1350 – 1250 av. J.-C. (Âge du Bronze Récent)", en: "~1350 – 1250 BCE (Late Bronze Age)" },
+        metric: { es: "Dintel monolítico de 20 toneladas con triángulo de descarga", fr: "Linteau monolithe de 20 tonnes avec triangle de décharge", en: "20-ton monolithic lintel with relieving triangle" },
+        desc: {
+          es: "Epónima de la arquitectura 'ciclópea' (llamada así por los griegos clásicos que creían que solo los cíclopes podían mover tales bloques). Introduce el triángulo de descarga estructural.",
+          fr: "Éponyme de l'architecture « cyclopéenne », introduisant le triangle de décharge au-dessus du linteau monumental.",
+          en: "Eponymous site of 'Cyclopean' masonry, introducing the structural relieving triangle above its monumental gate lintel."
+        },
+        source: "UNESCO World Heritage Centre — Archaeological Sites of Mycenae and Tiryns (Ref. 941).",
+        doi: ""
+      },
+      {
+        id: "tarragona-walls",
+        category: "ancient_arch",
+        subcategory: "arch_cyclopean",
+        geometry: { type: "Point", coordinates: [1.2581, 41.1190] },
+        center: [41.1190, 1.2581],
+        zoom: 9,
+        title: { es: "Muralla Ciclópea de Tarragona (Tarraco)", fr: "Muraille Cyclopéenne de Tarragone (Tarraco)", en: "Cyclopean Wall of Tarragona (Tarraco)" },
+        location: { es: "Tarragona, Cataluña, España", fr: "Tarragone, Catalogne, Espagne", en: "Tarragona, Catalonia, Spain" },
+        era: { es: "Finales siglo III – II a.C.", fr: "Fin IIIe – IIe siècle av. J.-C.", en: "Late 3rd – 2nd Century BCE" },
+        metric: { es: "Zócalo megalítico de bloques de hasta 4 m y 30 toneladas", fr: "Soubassement mégalithique de blocs jusqu'à 4 m et 30 tonnes", en: "Megalithic plinth with blocks up to 4 m and 30 tons" },
+        desc: {
+          es: "La construcción arquitectónica romana más antigua fuera de Italia, cimentada sobre un basamento ciclópeo sin argamasa de tradición mediterránea.",
+          fr: "Le plus ancien ouvrage architectural romain hors d'Italie, fondé sur un soubassement cyclopéen sans mortier.",
+          en: "The oldest surviving Roman architectural work outside Italy, founded upon a dry-stone megalithic cyclopean plinth."
+        },
+        source: "UNESCO World Heritage Centre — Archaeological Ensemble of Tárraco (Ref. 875).",
+        doi: ""
+      },
+      {
+        id: "giza-pyramids",
+        category: "ancient_arch",
+        subcategory: "arch_monuments",
+        geometry: { type: "Point", coordinates: [31.1342, 29.9792] },
+        center: [29.9792, 31.1342],
+        zoom: 9,
+        title: { es: "Complejo Piramidal de Guiza (Keops)", fr: "Complexe Pyramidal de Gizeh (Khéops)", en: "Giza Pyramid Complex (Khufu)" },
+        location: { es: "El Cairo, Egipto", fr: "Le Caire, Égypte", en: "Cairo, Egypt" },
+        era: { es: "~2580 – 2560 a.C. (IV Dinastía)", fr: "~2580 – 2560 av. J.-C. (IVe Dynastie)", en: "~2580 – 2560 BCE (4th Dynasty)" },
+        metric: { es: "146,6 m altura · 2,3 millones de bloques · Error cardinal <0,06°", fr: "146,6 m hauteur · 2,3 millions de blocs · Écart cardinal <0,06°", en: "146.6 m height · 2.3 million blocks · Cardinal error <0.06°" },
+        desc: {
+          es: "Estructura más alta de la Tierra durante 3.800 años, con cámaras de descarga de granito de Asuán sobre la cámara funeraria y nivelación de base milimétrica.",
+          fr: "Plus haute structure sur Terre pendant 3 800 ans, dotée de chambres de décharge en granit d'Assouan.",
+          en: "Tallest human structure on Earth for 3,800 years, featuring Aswan granite relieving chambers above the King's Chamber."
+        },
+        source: "Lehner, M. & Hawass, Z. (2017). Giza and the Pyramids. Thames & Hudson.",
+        doi: ""
+      },
+      {
+        id: "teotihuacan",
+        category: "ancient_arch",
+        subcategory: "arch_monuments",
+        geometry: { type: "Point", coordinates: [-98.8438, 19.6925] },
+        center: [19.6925, -98.8438],
+        zoom: 9,
+        title: { es: "Teotihuacán (Pirámides del Sol y la Luna)", fr: "Teotihuacán (Pyramides du Soleil et de la Lune)", en: "Teotihuacán (Pyramids of the Sun & Moon)" },
+        location: { es: "Estado de México, México", fr: "État de Mexico, Mexique", en: "State of Mexico, Mexico" },
+        era: { es: "~100 a.C. – 550 d.C. (Período Clásico)", fr: "~100 av. J.-C. – 550 apr. J.-C. (Période Classique)", en: "~100 BCE – 550 CE (Classic Period)" },
+        metric: { es: "Pirámide del Sol: 65 m de altura · Trazado urbano de 20 km²", fr: "Pyramide du Soleil : 65 m de haut · Tracé urbain de 20 km²", en: "Pyramid of the Sun: 65 m height · 20 km² planned urban grid" },
+        desc: {
+          es: "Una de las mayores metrópolis del mundo antiguo (>125.000 habitantes), articulada en torno a la Calzada de los Muertos con orientación astronómica.",
+          fr: "L'une des plus grandes métropoles du monde antique (>125 000 habitants), articulée autour de l'Allée des Morts.",
+          en: "One of the ancient world's largest metropolises (>125,000 inhabitants), organized along the astronomically aligned Avenue of the Dead."
+        },
+        source: "Cowgill, G. L. (2015). Ancient Teotihuacan: Early Urbanism in Central Mexico. Cambridge University Press.",
+        doi: "10.1017/CBO9781139046817"
+      },
+      {
+        id: "tikal",
+        category: "ancient_arch",
+        subcategory: "arch_monuments",
+        geometry: { type: "Point", coordinates: [-89.6237, 17.2220] },
+        center: [17.2220, -89.6237],
+        zoom: 8,
+        title: { es: "Tikal (Metrópoli Maya en Selva Tropical)", fr: "Tikal (Métropole Maya en Forêt Tropicale)", en: "Tikal (Tropical Forest Maya Metropolis)" },
+        location: { es: "Petén, Guatemala", fr: "Petén, Guatemala", en: "Petén, Guatemala" },
+        era: { es: "~200 – 900 d.C. (Período Clásico Maya)", fr: "~200 – 900 apr. J.-C. (Période Classique Maya)", en: "~200 – 900 CE (Classic Maya Period)" },
+        metric: { es: "Templo IV: 70 m de altura · Sistema de captación pluvial kárstico", fr: "Temple IV : 70 m de haut · Système de captage pluvial karstique", en: "Temple IV: 70 m height · Karst rainwater reservoir system" },
+        desc: {
+          es: "Ingeniería hidráulica ejemplar en un entorno sin ríos permanentes: pavimentaron plazas inclinadas para canalizar la lluvia hacia diez grandes embalses filtrados con zeolita.",
+          fr: "Ingénierie hydraulique exemplaire sans fleuves permanents : places pavées inclinées canalisant la pluie vers dix grands réservoirs.",
+          en: "Exemplary hydraulic engineering without permanent rivers: paved sloped plazas channeled rainwater into ten large zeolite-filtered reservoirs."
+        },
+        source: "Scarborough, V. L. et al. (2012). Water and sustainable land use at the ancient tropical city of Tikal. PNAS, 109(31).",
+        doi: "10.1073/pnas.1202881109"
+      },
+      {
+        id: "angkor-wat",
+        category: "ancient_arch",
+        subcategory: "arch_monuments",
+        geometry: { type: "Point", coordinates: [103.8670, 13.4125] },
+        center: [13.4125, 103.8670],
+        zoom: 8,
+        title: { es: "Angkor Wat y Ciudad Hidráulica Jemer", fr: "Angkor Vat et Cité Hydraulique Khmère", en: "Angkor Wat & Khmer Hydraulic City" },
+        location: { es: "Siem Reap, Camboya", fr: "Siem Reap, Cambodge", en: "Siem Reap, Cambodia" },
+        era: { es: "Siglo XII d.C. (Imperio Jemer)", fr: "XIIe siècle apr. J.-C. (Empire Khmer)", en: "12th Century CE (Khmer Empire)" },
+        metric: { es: "162,6 hectáreas · Mayor complejo religioso del mundo", fr: "162,6 hectares · Plus grand complexe religieux au monde", en: "162.6 hectares · Largest religious monument on Earth" },
+        desc: {
+          es: "Núcleo de una megaciudad preindustrial de 1.000 km² revelada por LiDAR, dotada de embalses (barays) y canales para gestionar el régimen monzónico.",
+          fr: "Cœur d'une mégapole préindustrielle de 1 000 km² révélée par LiDAR, dotée de réservoirs (barays) régulant la mousson.",
+          en: "Core of a 1,000 km² pre-industrial megacity revealed by LiDAR, equipped with massive reservoirs (barays) to manage monsoon floods."
+        },
+        source: "Evans, D. et al. (2013). Uncovering archaeological landscapes at Angkor using lidar. PNAS, 110(31), 12595-12600.",
+        doi: "10.1073/pnas.1306539110"
+      },
+      {
+        id: "petra",
+        category: "ancient_arch",
+        subcategory: "arch_monuments",
+        geometry: { type: "Point", coordinates: [35.4444, 30.3285] },
+        center: [30.3285, 35.4444],
+        zoom: 9,
+        title: { es: "Petra (Arquitectura Rupestre e Hidráulica Nabatea)", fr: "Pétra (Architecture Rupestre et Hydraulique Nabatéenne)", en: "Petra (Nabataean Rock-Cut & Hydraulic Engineering)" },
+        location: { es: "Gobernación de Ma'an, Jordania", fr: "Gouvernorat de Ma'an, Jordanie", en: "Ma'an Governorate, Jordan" },
+        era: { es: "~300 a.C. – 106 d.C. (Reino Nabateo)", fr: "~300 av. J.-C. – 106 apr. J.-C. (Royaume Nabatéen)", en: "~300 BCE – 106 CE (Nabataean Kingdom)" },
+        metric: { es: "Fachadas talladas en arenisca (Al-Khazneh, 40 m) y tuberías presurizadas", fr: "Façades taillées dans le grès (40 m) et conduites sous pression", en: "Sandstone rock-cut facades (40 m) & pressurized ceramic pipelines" },
+        desc: {
+          es: "Los nabateos transformaron un cañón desértico en un oasis urbano mediante presas de retención, cisternas subterráneas y conducciones cerámicas de alta eficiencia.",
+          fr: "Les Nabatéens ont transformé un canyon désertique en oasis urbaine grâce à des barrages, citernes et conduites en céramique.",
+          en: "The Nabataeans transformed a desert canyon into an urban oasis via flash-flood dams, subterranean cisterns, and ceramic pipelines."
+        },
+        source: "Ortloff, C. R. (2005). The Water Supply and Distribution System of the Nabataean City of Petra. Cambridge Archaeological Journal.",
+        doi: "10.1017/S0959774305000053"
+      },
+      {
+        id: "borobudur",
+        category: "ancient_arch",
+        subcategory: "arch_monuments",
+        geometry: { type: "Point", coordinates: [110.2038, -7.6079] },
+        center: [-7.6079, 110.2038],
+        zoom: 9,
+        title: { es: "Templo de Borobudur (Mandala Arquitectónico)", fr: "Temple de Borobudur (Mandala Architectural)", en: "Borobudur Temple (Architectural Mandala)" },
+        location: { es: "Magelang, Java Central, Indonesia", fr: "Magelang, Java Central, Indonésie", en: "Magelang, Central Java, Indonesia" },
+        era: { es: "Siglo IX d.C. (Dinastía Sailendra)", fr: "IXe siècle apr. J.-C. (Dynastie Sailendra)", en: "9th Century CE (Sailendra Dynasty)" },
+        metric: { es: "2 millones de bloques de andesita volcánica sin mortero · 504 estatuas", fr: "2 millions de blocs d'andésite volcanique sans mortier · 504 statues", en: "2 million interlocking volcanic andesite blocks · 504 statues" },
+        desc: {
+          es: "Construido sobre una colina natural con piedra volcánica encajada a hueso y un sistema de 100 gárgolas de drenaje para resistir las lluvias tropicales de Java.",
+          fr: "Bâti en pierre volcanique emboîtée sans mortier avec un système de 100 gargouilles de drainage contre les pluies tropicales.",
+          en: "Built of interlocking volcanic stone without mortar, incorporating 100 drainage gargoyles to withstand Java's torrential rains."
+        },
+        source: "UNESCO World Heritage Centre — Borobudur Temple Compounds (Ref. 592).",
+        doi: ""
+      },
+      {
+        id: "upano-lidar",
+        category: "ancient_arch",
+        subcategory: "arch_lidar",
+        geometry: { type: "Point", coordinates: [-78.1200, -2.2600] },
+        center: [-2.2600, -78.1200],
+        zoom: 8,
+        title: { es: "Ciudades Jardín del Valle de Upano (LiDAR)", fr: "Cités-Jardins de la Vallée de l'Upano (LiDAR)", en: "Upano Valley Garden Cities (LiDAR)" },
+        location: { es: "Alta Amazonía, Morona Santiago, Ecuador", fr: "Haute Amazonie, Morona Santiago, Équateur", en: "Upper Amazon, Morona Santiago, Ecuador" },
+        era: { es: "~500 a.C. – 600 d.C. (Descubrimiento 2024)", fr: "~500 av. J.-C. – 600 apr. J.-C. (Découverte 2024)", en: "~500 BCE – 600 CE (2024 Discovery)" },
+        metric: { es: ">6.000 plataformas de tierra y calzadas rectas de hasta 20 km", fr: ">6 000 plateformes en terre et chaussées droites jusqu'à 20 km", en: ">6,000 earthen platforms & straight roads up to 20 km long" },
+        desc: {
+          es: "El escaneo láser aerotransportado (LiDAR) atravesó el dosel selvático revelando el urbanismo agrario más antiguo y extenso conocido en la Amazonía.",
+          fr: "Le balayage laser aéroporté (LiDAR) a percé la canopée révélant le plus ancien urbanisme agraire connu en Amazonie.",
+          en: "Airborne LiDAR penetrated the forest canopy to uncover the oldest and largest known agrarian urban network in the Amazon."
+        },
+        source: "Rostain, S. et al. (2024). Two thousand years of garden urbanism in the Upper Amazon. Science, 383(6679), 183-189.",
+        doi: "10.1126/science.adi6317"
+      },
+      {
+        id: "casarabe-lidar",
+        category: "ancient_arch",
+        subcategory: "arch_lidar",
+        geometry: { type: "Point", coordinates: [-64.6500, -14.8500] },
+        center: [-14.8500, -64.6500],
+        zoom: 7,
+        title: { es: "Urbanismo de la Cultura Casarabe (LiDAR)", fr: "Urbanisme de la Culture Casarabe (LiDAR)", en: "Casarabe Culture Urbanism (LiDAR)" },
+        location: { es: "Llanos de Moxos, Beni, Bolivia", fr: "Llanos de Moxos, Beni, Bolivie", en: "Llanos de Moxos, Beni, Bolivia" },
+        era: { es: "~500 – 1400 d.C. (Descubrimiento 2022)", fr: "~500 – 1400 apr. J.-C. (Découverte 2022)", en: "~500 – 1400 CE (2022 Discovery)" },
+        metric: { es: "Pirámides escalonadas de tierra de 22 m, canales y calzadas radiales", fr: "Pyramides à degrés en terre de 22 m, canaux et chaussées radiales", en: "22 m stepped earthen pyramids, canals & radial causeways" },
+        desc: {
+          es: "Demostró la existencia de urbanismo complejo de baja densidad con ingeniería hidráulica avanzada en las sabanas estacionalmente inundables de Bolivia.",
+          fr: "A démontré l'existence d'un urbanisme complexe à faible densité doté d'une ingénierie hydraulique avancée en Amazonie bolivienne.",
+          en: "Demonstrated complex low-density urbanism with advanced hydraulic engineering in Bolivia's seasonally flooded savannas."
+        },
+        source: "Prümers, H. et al. (2022). Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon. Nature, 606, 325-328.",
+        doi: "10.1038/s41586-022-04780-4"
+      },
+      {
+        id: "segovia-aqueduct",
+        category: "ancient_arch",
+        subcategory: "arch_civil",
+        geometry: {
+          type: "LineString",
+          coordinates: [[-4.0600, 40.9100], [-4.0950, 40.9350], [-4.1177, 40.9481]]
+        },
+        center: [40.9481, -4.1177],
+        zoom: 11,
+        title: { es: "Acueducto Romano de Segovia", fr: "Aqueduc Romain de Ségovie", en: "Roman Aqueduct of Segovia" },
+        location: { es: "Segovia, Castilla y León, España", fr: "Ségovie, Castille-et-León, Espagne", en: "Segovia, Castile and León, Spain" },
+        era: { es: "Finales siglo I – II d.C. (Trajano)", fr: "Fin Ier – IIe siècle apr. J.-C. (Trajan)", en: "Late 1st – 2nd Century CE (Trajan)" },
+        metric: { es: "167 arcos · 28,5 m altura · ~20.400 sillares de granito sin argamasa", fr: "167 arcs · 28,5 m hauteur · ~20 400 blocs de granit sans mortier", en: "167 arches · 28.5 m height · ~20,400 dry-stone granite blocks" },
+        desc: {
+          es: "Transporta agua desde la sierra de Guadarrama a lo largo de 15 km manteniendo un gradiente hidráulico constante calculado con precisión topográfica romana.",
+          fr: "Achemine l'eau depuis la sierra de Guadarrama sur 15 km avec une pente hydraulique constante calculée avec précision.",
+          en: "Conveys water from the Guadarrama mountains over 15 km along a constant hydraulic gradient surveyed with Roman precision."
+        },
+        source: "UNESCO World Heritage Centre — Old Town of Segovia and its Aqueduct (Ref. 311).",
+        doi: ""
+      },
+      {
+        id: "pont-du-gard",
+        category: "ancient_arch",
+        subcategory: "arch_civil",
+        geometry: {
+          type: "LineString",
+          coordinates: [[4.5250, 43.9520], [4.5350, 43.9476], [4.5450, 43.9430]]
+        },
+        center: [43.9476, 4.5350],
+        zoom: 11,
+        title: { es: "Pont du Gard (Acueducto de Nîmes)", fr: "Pont du Gard (Aqueduc de Nîmes)", en: "Pont du Gard (Nîmes Aqueduct)" },
+        location: { es: "Vers-Pont-du-Gard, Occitania, Francia", fr: "Vers-Pont-du-Gard, Occitanie, France", en: "Vers-Pont-du-Gard, Occitanie, France" },
+        era: { es: "~40 – 60 d.C. (Imperio Romano)", fr: "~40 – 60 apr. J.-C. (Empire Romain)", en: "~40 – 60 CE (Roman Empire)" },
+        metric: { es: "48,8 m altura (puente-acueducto romano más alto) · Pendiente 24 cm/km", fr: "48,8 m hauteur (plus haut pont-aqueduc romain) · Pente 24 cm/km", en: "48.8 m height (tallest Roman aqueduct bridge) · 24 cm/km slope" },
+        desc: {
+          es: "Parte del acueducto de 50 km que abastecía Nemausus (Nîmes) con un desnivel total de apenas 12 metros en todo su recorrido.",
+          fr: "Élément de l'aqueduc de 50 km alimentant Nemausus (Nîmes) avec un dénivelé total de seulement 12 mètres.",
+          en: "Part of the 50 km aqueduct supplying Nemausus (Nîmes) with a total elevation drop of just 12 meters along its entire course."
+        },
+        source: "UNESCO World Heritage Centre — Pont du Gard (Roman Aqueduct) (Ref. 344).",
+        doi: ""
+      },
+      {
+        id: "via-appia",
+        category: "ancient_arch",
+        subcategory: "arch_civil",
+        geometry: {
+          type: "LineString",
+          coordinates: [[12.5130, 41.8600], [13.5900, 41.2600], [15.7800, 40.9800], [17.9417, 40.6383]]
+        },
+        center: [41.2600, 14.5000],
+        zoom: 6,
+        title: { es: "Vía Apia (Regina Viarum — Calzada Romana)", fr: "Voie Appienne (Regina Viarum — Chaussée Romaine)", en: "Appian Way (Regina Viarum — Roman Road)" },
+        location: { es: "Roma a Brindisi, Italia", fr: "Rome à Brindisi, Italie", en: "Rome to Brindisi, Italy" },
+        era: { es: "312 a.C. (Apio Claudio Ciego)", fr: "312 av. J.-C. (Appius Claudius Caecus)", en: "312 BCE (Appius Claudius Caecus)" },
+        metric: { es: "~540 km · Cimentación multicapa drenante con losas de basalto", fr: "~540 km · Fondation multicouche drainante en dalles de basalte", en: "~540 km · Multi-layered drained roadbed with basalt paving" },
+        desc: {
+          es: "Prototipo de la ingeniería viaria romana: cimentación profunda en estratos (statumen, rudus, nucleus, pavimentum) con peralte convexo para evacuar el agua de lluvia.",
+          fr: "Prototype du génie routier romain : fondation profonde en strates avec profil bombé pour l'évacuation des eaux de pluie.",
+          en: "Prototype of Roman highway engineering: deep stratified foundations with cambered basalt paving to shed rainwater."
+        },
+        source: "UNESCO World Heritage Centre — Via Appia. Regina Viarum (Ref. 1708).",
+        doi: ""
+      },
+      {
+        id: "great-wall-china",
+        category: "ancient_arch",
+        subcategory: "arch_civil",
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [98.2880, 39.8015], [105.1700, 37.5600], [111.4500, 40.1200],
+            [116.0169, 40.3598], [117.2430, 40.6760], [119.7960, 40.0080]
+          ]
+        },
+        center: [40.3598, 116.0169],
+        zoom: 5,
+        title: { es: "Gran Muralla China (Sistema Ming)", fr: "Grande Muraille de Chine (Système Ming)", en: "Great Wall of China (Ming System)" },
+        location: { es: "Norte de China (Jiayuguan – Shanhaiguan)", fr: "Nord de la Chine (Jiayuguan – Shanhaiguan)", en: "Northern China (Jiayuguan – Shanhaiguan)" },
+        era: { es: "Siglo VII a.C. – XVII d.C.", fr: "VIIe siècle av. J.-C. – XVIIe siècle apr. J.-C.", en: "7th Century BCE – 17th Century CE" },
+        metric: { es: "21.196 km de longitud acumulada · Mortero de cal y arroz glutinoso", fr: "21 196 km de longueur cumulée · Mortier de chaux et riz gluant", en: "21,196 km cumulative length · Sticky-rice lime mortar" },
+        desc: {
+          es: "La mayor estructura lineal construida por el ser humano, empleando mortero orgánico-inorgánico de amilopectina y cal de extraordinaria resistencia sísmica.",
+          fr: "La plus grande structure linéaire bâtie par l'homme, utilisant un mortier à la chaux et au riz gluant d'une résistance exceptionnelle.",
+          en: "The longest linear structure built by humankind, utilizing high-strength amylopectin-lime mortar along Eurasian steppe ridgelines."
+        },
+        source: "Yang, F. et al. (2010). Sticky Rice-Lime Mortar: Ancient Chinese Building Material. Accounts of Chemical Research.",
+        doi: "10.1021/ar9001944"
+      },
+
+      // --- CATEGORÍA 3: MEGAESTRUCTURAS E INGENIERÍA CIENTÍFICA MODERNA ---
+      {
+        id: "cern-lhc",
+        category: "modern_eng",
+        subcategory: "mod_science",
+        geometry: { type: "Point", coordinates: [6.0557, 46.2330] },
+        center: [46.2330, 6.0557],
+        zoom: 9,
+        title: { es: "Gran Colisionador de Hadrones (LHC — CERN)", fr: "Grand Collisionneur de Hadrons (LHC — CERN)", en: "Large Hadron Collider (LHC — CERN)" },
+        location: { es: "Frontera Suiza – Francia (Ginebra)", fr: "Frontière Suisse – France (Genève)", en: "Swiss – French Border (Geneva)" },
+        era: { es: "2008 – Presente (Física de Partículas)", fr: "2008 – Présent (Physique des Particules)", en: "2008 – Present (Particle Physics)" },
+        metric: { es: "Anillo de 26,7 km a 100 m bajo tierra · 1,9 K (-271,3 °C) · 13,6 TeV", fr: "Anneau de 26,7 km à 100 m sous terre · 1,9 K (-271,3 °C) · 13,6 TeV", en: "26.7 km underground ring at 100 m depth · 1.9 K (-271.3 °C) · 13.6 TeV" },
+        desc: {
+          es: "Acelerador de partículas más grande y energético del mundo. Sus imanes superconductores refrigerados con helio superfluido permitieron descubrir el bosón de Higgs en 2012.",
+          fr: "Plus grand et puissant accélérateur de particules au monde, refroidi à l'hélium superfluide, ayant permis la découverte du boson de Higgs en 2012.",
+          en: "World's largest and highest-energy particle collider, cooled with superfluid helium, enabling the 2012 discovery of the Higgs boson."
+        },
+        source: "Evans, L. & Bryant, P. (2008). LHC Machine. Journal of Instrumentation, 3(08), S08001.",
+        doi: "10.1088/1748-0221/3/08/S08001"
+      },
+      {
+        id: "icecube-southpole",
+        category: "modern_eng",
+        subcategory: "mod_science",
+        geometry: { type: "Point", coordinates: [0.0000, -89.9900] },
+        center: [-89.9900, 0.0000],
+        zoom: 4,
+        title: { es: "Observatorio de Neutrinos IceCube", fr: "Observatoire de Neutrinos IceCube", en: "IceCube Neutrino Observatory" },
+        location: { es: "Polo Sur Geográfico, Antártida", fr: "Pôle Sud Géographique, Antarctique", en: "Geographic South Pole, Antarctica" },
+        era: { es: "2010 – Presente (Astrofísica de Neutrinos)", fr: "2010 – Présent (Astrophysique des Neutrinos)", en: "2010 – Present (Neutrino Astrophysics)" },
+        metric: { es: "1 km³ de hielo glacial instrumentado con 5.160 sensores ópticos", fr: "1 km³ de glace glaciaire instrumenté de 5 160 capteurs optiques", en: "1 km³ of glacial ice instrumented with 5,160 optical sensors" },
+        desc: {
+          es: "Transforma un kilómetro cúbico de hielo antártico ultratransparente (1.450–2.450 m de profundidad) en un telescopio Cherenkov para detectar neutrinos cósmicos.",
+          fr: "Transforme un kilomètre cube de glace antarctique ultra-transparente en télescope Tcherenkov pour détecter les neutrinos cosmiques.",
+          en: "Transforms a cubic kilometer of ultra-clear Antarctic ice (1,450–2,450 m depth) into a Cherenkov telescope for cosmic neutrinos."
+        },
+        source: "Aartsen, M. G. et al. (2017). The IceCube Neutrino Observatory: instrumentation and online systems. JINST, 12(03), P03012.",
+        doi: "10.1088/1748-0221/12/03/P03012"
+      },
+      {
+        id: "alma-observatory",
+        category: "modern_eng",
+        subcategory: "mod_science",
+        geometry: { type: "Point", coordinates: [-67.7550, -23.0290] },
+        center: [-23.0290, -67.7550],
+        zoom: 7,
+        title: { es: "Observatorio ALMA (Atacama Large Millimeter Array)", fr: "Observatoire ALMA (Atacama Large Millimeter Array)", en: "ALMA Observatory (Atacama Large Millimeter Array)" },
+        location: { es: "Llano de Chajnantor, Atacama, Chile (5.058 msnm)", fr: "Plateau de Chajnantor, Atacama, Chili (5 058 m)", en: "Chajnantor Plateau, Atacama, Chile (5,058 m asl)" },
+        era: { es: "2013 – Presente (Interferometría Submilimétrica)", fr: "2013 – Présent (Interférométrie Submillimétrique)", en: "2013 – Present (Submillimeter Interferometry)" },
+        metric: { es: "66 antenas de alta precisión a >5.000 m de altitud", fr: "66 antennes de haute précision à >5 000 m d'altitude", en: "66 high-precision antennas at >5,000 m elevation" },
+        desc: {
+          es: "Situado en uno de los enclaves más altos y secos de la Tierra para evitar el vapor de agua atmosférico, estudia el nacimiento de estrellas y agujeros negros supermasivos.",
+          fr: "Situé dans l'un des sites les plus hauts et secs de la Terre pour éviter la vapeur d'eau atmosphérique.",
+          en: "Positioned in one of Earth's highest and driest plateaus to avoid atmospheric water vapor, imaging star birth and supermassive black holes."
+        },
+        source: "Wootten, A. & Thompson, A. R. (2009). The Atacama Large Millimeter/Submillimeter Array. Proceedings of the IEEE, 97(8), 1463-1471.",
+        doi: "10.1109/JPROC.2009.2020572"
+      },
+      {
+        id: "fast-telescope",
+        category: "modern_eng",
+        subcategory: "mod_science",
+        geometry: { type: "Point", coordinates: [106.8566, 25.6529] },
+        center: [25.6529, 106.8566],
+        zoom: 7,
+        title: { es: "Radiotelescopio Esférico FAST (Tianyan)", fr: "Radiotélescope Sphérique FAST (Tianyan)", en: "FAST Spherical Radio Telescope (Tianyan)" },
+        location: { es: "Guizhou, China", fr: "Guizhou, Chine", en: "Guizhou, China" },
+        era: { es: "2016 – Presente", fr: "2016 – Présent", en: "2016 – Present" },
+        metric: { es: "500 m de apertura · 4.450 paneles reflectores activos", fr: "500 m d'ouverture · 4 450 panneaux réflecteurs actifs", en: "500 m aperture · 4,450 active reflector panels" },
+        desc: {
+          es: "Aprovecha una depresión kárstica natural para albergar el radiotelescopio de plato único más grande y sensible del planeta.",
+          fr: "Exploite une dépression karstique naturelle pour abriter le plus grand radiotélescope à parabole unique de la planète.",
+          en: "Harnesses a natural karst depression to house the world's largest and most sensitive single-dish radio telescope."
+        },
+        source: "Nan, R. et al. (2011). The Five-Hundred-Meter Aperture Spherical Radio Telescope (FAST) Project. IJMPD, 20(06), 989-1024.",
+        doi: "10.1142/S0218271811019335"
+      },
+      {
+        id: "burj-khalifa",
+        category: "modern_eng",
+        subcategory: "mod_mega",
+        geometry: { type: "Point", coordinates: [55.2744, 25.1972] },
+        center: [25.1972, 55.2744],
+        zoom: 10,
+        title: { es: "Burj Khalifa (Núcleo Contrafuerte en Y)", fr: "Burj Khalifa (Noyau Contrefort en Y)", en: "Burj Khalifa (Buttressed Core Architecture)" },
+        location: { es: "Dubái, Emiratos Árabes Unidos", fr: "Dubaï, Émirats Arabes Unis", en: "Dubai, United Arab Emirates" },
+        era: { es: "2004 – 2010", fr: "2004 – 2010", en: "2004 – 2010" },
+        metric: { es: "828 m de altura · 163 plantas · Estructura más alta construida", fr: "828 m de hauteur · 163 étages · Plus haute structure bâtie", en: "828 m height · 163 floors · Tallest structure ever built" },
+        desc: {
+          es: "Su sistema estructural de núcleo hexagonal con tres alas escalonadas confunde los vórtices de viento del desierto y reduce las oscilaciones laterales.",
+          fr: "Son système structurel à noyau hexagonal et trois ailes étagées brise les tourbillons de vent du désert.",
+          en: "Its hexagonal buttressed-core system with stepped wings disrupts desert wind vortices and minimizes lateral sway."
+        },
+        source: "Baker, W. F. et al. (2007). Engineering the World's Tallest — Burj Dubai. CTBUH Journal.",
+        doi: ""
+      },
+      {
+        id: "three-gorges-dam",
+        category: "modern_eng",
+        subcategory: "mod_mega",
+        geometry: { type: "Point", coordinates: [111.0033, 30.8231] },
+        center: [30.8231, 111.0033],
+        zoom: 8,
+        title: { es: "Presa Hidroeléctrica de las Tres Gargantas", fr: "Barrage Hydroélectrique des Trois-Gorges", en: "Three Gorges Hydroelectric Dam" },
+        location: { es: "Yichang, Hubei, China", fr: "Yichang, Hubei, Chine", en: "Yichang, Hubei, China" },
+        era: { es: "1994 – 2012", fr: "1994 – 2012", en: "1994 – 2012" },
+        metric: { es: "22.500 MW (22,5 GW) · 2.335 m longitud · 39,3 km³ embalse", fr: "22 500 MW (22,5 GW) · 2 335 m longueur · 39,3 km³ réservoir", en: "22,500 MW (22.5 GW) · 2,335 m length · 39.3 km³ reservoir" },
+        desc: {
+          es: "Mayor central eléctrica del mundo por capacidad instalada. Controla las crecidas históricas del Yangtsé y cuenta con un ascensor vertical de buques de 113 m.",
+          fr: "Plus grande centrale électrique au monde en capacité installée, équipée d'un ascenseur à bateaux vertical de 113 m.",
+          en: "World's largest power station by installed capacity, controlling Yangtze floods and featuring a 113 m vertical ship lift."
+        },
+        source: "International Hydropower Association & NASA Earth Observatory.",
+        doi: ""
+      },
+      {
+        id: "panama-canal",
+        category: "modern_eng",
+        subcategory: "mod_mega",
+        geometry: {
+          type: "LineString",
+          coordinates: [[-79.5660, 8.9510], [-79.6800, 9.0500], [-79.8200, 9.1800], [-79.9210, 9.3720]]
+        },
+        center: [9.15, -79.75],
+        zoom: 9,
+        title: { es: "Canal Interoceánico de Panamá", fr: "Canal Interocéanique de Panama", en: "Panama Interoceanic Canal" },
+        location: { es: "Panamá (Atlántico – Pacífico)", fr: "Panama (Atlantique – Pacifique)", en: "Panama (Atlantic – Pacific)" },
+        era: { es: "1914 (Esclusas Neopanamax 2016)", fr: "1914 (Écluses Neopanamax 2016)", en: "1914 (Neopanamax Locks 2016)" },
+        metric: { es: "82 km longitud · Esclusas elevan buques a 26 msnm (Lago Gatún)", fr: "82 km longueur · Écluses élevant les navires à 26 m (Lac Gatún)", en: "82 km length · Locks lift vessels 26 m asl (Lake Gatún)" },
+        desc: {
+          es: "Conecta los océanos Atlántico y Pacífico mediante esclusas hidráulicas alimentadas por gravedad desde el lago artificial Gatún.",
+          fr: "Relie les océans Atlantique et Pacifique grâce à des écluses hydrauliques alimentées par gravité depuis le lac Gatún.",
+          en: "Connects the Atlantic and Pacific Oceans via gravity-fed hydraulic locks supplied by artificial Lake Gatún."
+        },
+        source: "McCullough, D. (1977). The Path Between the Seas. Simon & Schuster.",
+        doi: ""
+      },
+      {
+        id: "channel-tunnel",
+        category: "modern_eng",
+        subcategory: "mod_mega",
+        geometry: {
+          type: "LineString",
+          coordinates: [[1.1500, 51.0950], [1.4800, 51.0100], [1.7850, 50.9250]]
+        },
+        center: [51.0100, 1.4800],
+        zoom: 9,
+        title: { es: "Eurotúnel (Túnel Submarino del Canal de la Mancha)", fr: "Eurotunnel (Tunnel Sous-Marin sous la Manche)", en: "Channel Tunnel (Subsea Railway Tunnel)" },
+        location: { es: "Folkestone (Reino Unido) – Coquelles (Francia)", fr: "Folkestone (Royaume-Uni) – Coquelles (France)", en: "Folkestone (UK) – Coquelles (France)" },
+        era: { es: "1988 – 1994", fr: "1988 – 1994", en: "1988 – 1994" },
+        metric: { es: "50,45 km longitud · Tramo submarino más largo del mundo (37,9 km)", fr: "50,45 km longueur · Plus long tronçon sous-marin au monde (37,9 km)", en: "50.45 km length · Longest undersea tunnel section globally (37.9 km)" },
+        desc: {
+          es: "Perforado a una profundidad media de 45 m bajo el lecho marino en el estrato impermeable de marga calcárea (Chalk Marl).",
+          fr: "Foré à 45 m sous le fond marin dans la couche imperméable de craie bleue (Chalk Marl).",
+          en: "Bored 45 m beneath the seabed within the impermeable Chalk Marl geological stratum."
+        },
+        source: "Kirkland, C. J. (1995). Engineering the Channel Tunnel. CRC Press.",
+        doi: ""
+      },
+
+      // --- CATEGORÍA 4: GEOGRAFÍA FÍSICA Y BIOMAS EXTREMOS ---
+      {
+        id: "amazon-river",
+        category: "physical_geo",
+        subcategory: "geo_rivers",
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [-71.69, -15.51], [-73.25, -4.45], [-69.94, -4.22],
+            [-60.02, -3.13], [-54.70, -2.42], [-49.50, -0.50]
+          ]
+        },
+        center: [-3.13, -60.02],
+        zoom: 4,
+        title: { es: "Río Amazonas", fr: "Fleuve Amazone", en: "Amazon River" },
+        location: { es: "Perú, Colombia, Brasil", fr: "Pérou, Colombie, Brésil", en: "Peru, Colombia, Brazil" },
+        era: { es: "Mioceno (~11 Ma) – Presente", fr: "Miocène (~11 Ma) – Présent", en: "Miocene (~11 Ma) – Present" },
+        metric: { es: "Caudal medio: 209.000 m³/s (~20 % del agua dulce fluvial global)", fr: "Débit moyen : 209 000 m³/s (~20 % de l'eau douce fluviale mondiale)", en: "Mean discharge: 209,000 m³/s (~20% of global riverine freshwater)" },
+        desc: {
+          es: "Con una cuenca de 7,05 millones de km², descarga más agua en el Atlántico que los siete siguientes ríos más caudalosos combinados.",
+          fr: "Avec un bassin de 7,05 millions de km², il déverse plus d'eau dans l'Atlantique que les sept fleuves suivants réunis.",
+          en: "Draining a 7.05 million km² basin, it discharges more water into the Atlantic than the next seven largest rivers combined."
+        },
+        source: "Latrubesse, E. M. et al. (2017). Damming the rivers of the Amazon basin. Nature, 546, 363-369.",
+        doi: "10.1038/nature22333"
+      },
+      {
+        id: "nile-river",
+        category: "physical_geo",
+        subcategory: "geo_rivers",
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [32.58, 0.42], [31.58, 4.85], [32.53, 15.60],
+            [32.88, 24.08], [31.23, 30.04], [30.90, 31.45]
+          ]
+        },
+        center: [15.60, 32.53],
+        zoom: 4,
+        title: { es: "Río Nilo", fr: "Fleuve Nil", en: "Nile River" },
+        location: { es: "África Oriental y Nororiental (11 países)", fr: "Afrique Orientale et Nord-Orientale (11 pays)", en: "East & Northeast Africa (11 nations)" },
+        era: { es: "Oligoceno (~30 Ma) – Presente", fr: "Oligocène (~30 Ma) – Présent", en: "Oligocene (~30 Ma) – Present" },
+        metric: { es: "6.650 km longitud · Cuenca de 3,25 millones de km²", fr: "6 650 km longueur · Bassin de 3,25 millions de km²", en: "6,650 km length · 3.25 million km² basin" },
+        desc: {
+          es: "Río alóctono que cruza el desierto del Sáhara alimentado por las lluvias monzónicas de Etiopía (Nilo Azul) y África Ecuatorial (Nilo Blanco).",
+          fr: "Fleuve allochtone traversant le Sahara grâce aux pluies de mousson d'Éthiopie (Nil Bleu) et d'Afrique équatoriale (Nil Blanc).",
+          en: "Allochthonous river crossing the Sahara sustained by monsoon rains in Ethiopia (Blue Nile) and Equatorial Africa (White Nile)."
+        },
+        source: "Faccenna, C. et al. (2019). Role of dynamic topography in sustaining the Nile River over 30 million years. Nature Geoscience, 12.",
+        doi: "10.1038/s41561-019-0472-x"
+      },
+      {
+        id: "yangtze-river",
+        category: "physical_geo",
+        subcategory: "geo_rivers",
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [91.10, 33.40], [99.10, 28.50], [106.55, 29.56],
+            [111.00, 30.82], [114.30, 30.59], [121.80, 31.35]
+          ]
+        },
+        center: [30.59, 114.30],
+        zoom: 4,
+        title: { es: "Río Yangtsé (Chang Jiang)", fr: "Fleuve Yangtsé (Chang Jiang)", en: "Yangtze River (Chang Jiang)" },
+        location: { es: "China (Meseta Tibetana a Shanghái)", fr: "Chine (Plateau Tibétain à Shanghai)", en: "China (Tibetan Plateau to Shanghai)" },
+        era: { es: "Cuaternario – Presente", fr: "Quaternaire – Présent", en: "Quaternary – Present" },
+        metric: { es: "6.300 km · Río más largo de Eurasia · >450 millones hab. en cuenca", fr: "6 300 km · Plus long fleuve d'Eurasie · >450 millions hab.", en: "6,300 km · Longest river in Eurasia · >450 million basin pop." },
+        desc: {
+          es: "Principal arteria fluvial de Asia, desciende más de 5.000 metros desde los glaciares tibetanos hasta el mar de China Oriental.",
+          fr: "Principale artère fluviale d'Asie, descendant de plus de 5 000 m depuis les glaciers tibétains jusqu'à la mer de Chine orientale.",
+          en: "Asia's premier river artery, descending over 5,000 meters from Tibetan glaciers to the East China Sea."
+        },
+        source: "Natural Earth 1:10m Rivers + Lake Centerlines.",
+        doi: ""
+      },
+      {
+        id: "mississippi-river",
+        category: "physical_geo",
+        subcategory: "geo_rivers",
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [-95.20, 47.23], [-90.19, 38.62], [-90.05, 35.14],
+            [-91.18, 30.45], [-89.25, 29.15]
+          ]
+        },
+        center: [36.50, -90.50],
+        zoom: 4,
+        title: { es: "Sistema Fluvial Misisipi-Misuri", fr: "Système Fluvial Mississippi-Missouri", en: "Mississippi-Missouri River System" },
+        location: { es: "Estados Unidos (Norteamérica)", fr: "États-Unis (Amérique du Nord)", en: "United States (North America)" },
+        era: { es: "Cuaternario – Presente", fr: "Quaternaire – Présent", en: "Quaternary – Present" },
+        metric: { es: "6.275 km (con Misuri) · Drena el 41 % de EE. UU. continental", fr: "6 275 km (avec Missouri) · Draine 41 % des États-Unis", en: "6,275 km (with Missouri) · Drains 41% of contiguous US" },
+        desc: {
+          es: "Red de navegación interior más extensa de América del Norte, clave en el transporte agrícola y la formación del delta de Luisiana.",
+          fr: "Plus vaste réseau de navigation intérieure d'Amérique du Nord, essentiel au transport agricole et au delta de Louisiane.",
+          en: "North America's largest inland navigation network, vital for agricultural transport and the Louisiana bird-foot delta."
+        },
+        source: "Natural Earth 1:10m Physical Vectors.",
+        doi: ""
+      },
+      {
+        id: "congo-river",
+        category: "physical_geo",
+        subcategory: "geo_rivers",
+        geometry: {
+          type: "LineString",
+          coordinates: [
+            [27.50, -10.50], [25.19, 0.51], [18.26, 0.04],
+            [15.26, -4.32], [12.45, -6.05]
+          ]
+        },
+        center: [-1.50, 20.00],
+        zoom: 4,
+        title: { es: "Río Congo (Río Más Profundo del Mundo)", fr: "Fleuve Congo (Fleuve le Plus Profond au Monde)", en: "Congo River (World's Deepest River)" },
+        location: { es: "República Democrática del Congo / Rep. del Congo", fr: "République Démocratique du Congo / Rép. du Congo", en: "Democratic Republic of the Congo / Rep. of Congo" },
+        era: { es: "Cenozoico – Presente", fr: "Cénozoïque – Présent", en: "Cenozoic – Present" },
+        metric: { es: ">220 m de profundidad en gargantas inferiores · 41.200 m³/s caudal", fr: ">220 m de profondeur dans les gorges · 41 200 m³/s débit", en: ">220 m depth in lower gorges · 41,200 m³/s discharge" },
+        desc: {
+          es: "Único gran río que cruza dos veces el ecuador, manteniendo un caudal notablemente constante durante todo el año gracias a las lluvias alternas de ambos hemisferios.",
+          fr: "Seul grand fleuve traversant deux fois l'équateur, conservant un débit régulier grâce aux pluies alternées des deux hémisphères.",
+          en: "Only major river crossing the equator twice, maintaining remarkably steady discharge year-round from alternating hemispheric rains."
+        },
+        source: "Runge, J. (2007). The Congo River, Central Africa. Large Rivers: Geomorphology and Management, Wiley.",
+        doi: "10.1002/9780470723722.ch14"
+      },
+      {
+        id: "amazon-rainforest",
+        category: "physical_geo",
+        subcategory: "geo_forests",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [-77.0, 2.0], [-65.0, 4.5], [-52.0, 1.5], [-48.0, -3.5],
+            [-55.0, -12.5], [-68.0, -13.0], [-75.5, -7.0], [-77.0, 2.0]
+          ]]
+        },
+        center: [-4.5, -63.0],
+        zoom: 4,
+        title: { es: "Bioma de la Selva Amazónica", fr: "Biome de la Forêt Amazonienne", en: "Amazon Rainforest Biome" },
+        location: { es: "Sudamérica Ecuatorial (9 países)", fr: "Amérique du Sud Équatoriale (9 pays)", en: "Equatorial South America (9 nations)" },
+        era: { es: "Eoceno (~55 Ma) – Presente", fr: "Éocène (~55 Ma) – Présent", en: "Eocene (~55 Ma) – Present" },
+        metric: { es: "~5,5 millones km² · ~390.000 millones de árboles · 'Ríos voladores'", fr: "~5,5 millions km² · ~390 milliards d'arbres · « Rivières volantes »", en: "~5.5 million km² · ~390 billion trees · 'Flying rivers'" },
+        desc: {
+          es: "Mayor selva tropical del mundo; recicla millones de toneladas de vapor de agua mediante evapotranspiración e irriga el centro-sur de Sudamérica.",
+          fr: "Plus grande forêt tropicale au monde ; recycle des millions de tonnes de vapeur d'eau par évapotranspiration.",
+          en: "Earth's largest tropical rainforest; recycles millions of tons of water vapor via evapotranspiration to irrigate South America."
+        },
+        source: "ter Steege, H. et al. (2013). Hyperdominance in the Amazonian Tree Flora. Science, 342(6156).",
+        doi: "10.1126/science.1243092"
+      },
+      {
+        id: "congo-rainforest",
+        category: "physical_geo",
+        subcategory: "geo_forests",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [11.0, 3.5], [27.0, 3.5], [28.5, -4.5], [14.0, -5.0], [11.0, 3.5]
+          ]]
+        },
+        center: [-0.5, 20.0],
+        zoom: 4,
+        title: { es: "Selva Tropical de la Cuenca del Congo", fr: "Forêt Tropicale du Bassin du Congo", en: "Congo Basin Tropical Rainforest" },
+        location: { es: "África Central (6 países)", fr: "Afrique Centrale (6 pays)", en: "Central Africa (6 nations)" },
+        era: { es: "Cenozoico – Presente", fr: "Cénozoïque – Présent", en: "Cenozoic – Present" },
+        metric: { es: "Segunda mayor selva tropical (~2 millones km²) · Turberas de Cuvette Centrale", fr: "Deuxième forêt tropicale (~2 millions km²) · Tourbières de Cuvette Centrale", en: "Second-largest rainforest (~2 million km²) · Cuvette Centrale peatlands" },
+        desc: {
+          es: "Alberga el mayor complejo de turberas tropicales del mundo (145.500 km²), que almacena alrededor de 30.000 millones de toneladas de carbono.",
+          fr: "Abrite le plus grand complexe de tourbières tropicales au monde (145 500 km²), stockant ~30 milliards de tonnes de carbone.",
+          en: "Houses the world's largest tropical peatland complex (145,500 km²), storing roughly 30 billion metric tons of carbon."
+        },
+        source: "Dargie, G. C. et al. (2017). Age, extent and carbon storage of the central Congo Basin peatland complex. Nature, 542, 86-90.",
+        doi: "10.1038/nature21048"
+      },
+      {
+        id: "borneo-rainforest",
+        category: "physical_geo",
+        subcategory: "geo_forests",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [109.2, 1.5], [116.5, 6.5], [118.5, 1.0], [115.0, -3.5], [110.5, -2.5], [109.2, 1.5]
+          ]]
+        },
+        center: [1.0, 114.0],
+        zoom: 5,
+        title: { es: "Selva Tropical de Borneo (Sondalandia)", fr: "Forêt Tropicale de Bornéo (Sondaland)", en: "Borneo Tropical Rainforest (Sundaland)" },
+        location: { es: "Indonesia, Malasia, Brunéi", fr: "Indonésie, Malaisie, Brunei", en: "Indonesia, Malaysia, Brunei" },
+        era: { es: "Eoceno (~130 Ma de historia evolutiva)", fr: "Éocène (~130 Ma d'histoire évolutive)", en: "Eocene (~130 Ma evolutionary continuity)" },
+        metric: { es: "Mayor densidad de árboles dipterocarpáceos (>70 m de altura)", fr: "Plus forte densité d'arbres diptérocarpacées (>70 m de haut)", en: "Highest density of dipterocarp trees (>70 m canopy height)" },
+        desc: {
+          es: "Uno de los puntos calientes de biodiversidad más ricos del planeta, con árboles tropicales que superan los 90 metros de altura en Sabah.",
+          fr: "L'un des points chauds de biodiversité les plus riches de la planète, avec des arbres dépassant 90 mètres de hauteur.",
+          en: "One of Earth's richest biodiversity hotspots, featuring tropical trees exceeding 90 meters in height in Sabah."
+        },
+        source: "Shenkin, A. et al. (2019). The World's Tallest Tropical Tree in Three Dimensions. Frontiers in Forests and Global Change.",
+        doi: "10.3389/ffgc.2019.00032"
+      },
+      {
+        id: "boreal-taiga",
+        category: "physical_geo",
+        subcategory: "geo_forests",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [25.0, 60.0], [60.0, 56.0], [105.0, 54.0], [140.0, 55.0],
+            [142.0, 67.0], [95.0, 68.0], [45.0, 66.0], [25.0, 60.0]
+          ]]
+        },
+        center: [62.0, 88.0],
+        zoom: 3,
+        title: { es: "Taiga Boreal Euroasiática", fr: "Taïga Boréale Eurasienne", en: "Eurasian Boreal Taiga" },
+        location: { es: "Escandinavia y Siberia (Rusia)", fr: "Scandinavie et Sibérie (Russie)", en: "Scandinavia & Siberia (Russia)" },
+        era: { es: "Holoceno (~11.700 años – Presente)", fr: "Holocène (~11 700 ans – Présent)", en: "Holocene (~11,700 years – Present)" },
+        metric: { es: "Mayor bioma forestal continuo de la Tierra · Sumidero clave de carbono", fr: "Plus grand biome forestier continu · Puits majeur de carbone", en: "Largest continuous forest biome · Major terrestrial carbon sink" },
+        desc: {
+          es: "Dominada por coníferas resistentes al frío extremo, sus suelos helados y turberas almacenan más carbono que toda la atmósfera terrestre.",
+          fr: "Dominée par des conifères résistants au froid extrême, ses tourbières stockent plus de carbone que toute l'atmosphère.",
+          en: "Dominated by cold-hardy conifers, its peatlands and permafrost soils store more carbon than the entire atmosphere."
+        },
+        source: "Crowther, T. W. et al. (2015). Mapping tree density at a global scale. Nature, 525, 201-205.",
+        doi: "10.1038/nature14967"
+      },
+      {
+        id: "sahara-desert",
+        category: "physical_geo",
+        subcategory: "geo_deserts",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [-16.0, 21.0], [-12.0, 30.0], [10.0, 33.0], [32.0, 30.0],
+            [34.0, 22.0], [25.0, 16.0], [0.0, 16.5], [-16.0, 21.0]
+          ]]
+        },
+        center: [24.0, 11.0],
+        zoom: 4,
+        title: { es: "Desierto del Sáhara", fr: "Désert du Sahara", en: "Sahara Desert" },
+        location: { es: "Norte de África (11 países)", fr: "Afrique du Nord (11 pays)", en: "North Africa (11 nations)" },
+        era: { es: "Plioceno (~4,5 Ma) – Presente", fr: "Pliocène (~4,5 Ma) – Présent", en: "Pliocene (~4.5 Ma) – Present" },
+        metric: { es: "9,2 millones km² · Mayor desierto cálido del mundo", fr: "9,2 millions km² · Plus grand désert chaud du monde", en: "9.2 million km² · World's largest hot desert" },
+        desc: {
+          es: "La depresión de Bodélé en Chad exporta ~180 millones de toneladas anuales de polvo mineral rico en fósforo que fertiliza la selva amazónica a través del Atlántico.",
+          fr: "La dépression du Bodélé exporte ~180 millions de tonnes par an de poussières riches en phosphore fertilisant l'Amazonie.",
+          en: "Chad's Bodélé Depression exports ~180 million tons/yr of phosphorus-rich dust across the Atlantic to fertilize the Amazon rainforest."
+        },
+        source: "Yu, H. et al. (2015). The fertilizing role of African dust in the Amazon rainforest. Geophysical Research Letters, 42(6).",
+        doi: "10.1002/2015GL063040"
+      },
+      {
+        id: "arabian-desert",
+        category: "physical_geo",
+        subcategory: "geo_deserts",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [37.0, 30.0], [48.0, 29.0], [55.5, 23.0], [52.0, 16.0],
+            [44.0, 14.0], [39.0, 21.0], [37.0, 30.0]
+          ]]
+        },
+        center: [22.0, 46.0],
+        zoom: 4,
+        title: { es: "Desierto de Arabia (Rub al-Jali / Cuarto Vacío)", fr: "Désert d'Arabie (Rub al-Khali / Quart Vide)", en: "Arabian Desert (Rub' al Khali / Empty Quarter)" },
+        location: { es: "Arabia Saudí, Omán, EAU, Yemen", fr: "Arabie Saoudite, Oman, EAU, Yémen", en: "Saudi Arabia, Oman, UAE, Yemen" },
+        era: { es: "Pleistoceno – Holoceno", fr: "Pléistocène – Holocène", en: "Pleistocene – Holocene" },
+        metric: { es: "2,3 millones km² · Mayor mar continuo de dunas de arena (erg)", fr: "2,3 millions km² · Plus grande mer de dunes continue (erg)", en: "2.3 million km² · Largest continuous sand sea (erg) on Earth" },
+        desc: {
+          es: "El Rub al-Jali ocupa 650.000 km² con dunas estrella de hasta 250 metros de altura, constituyendo uno de los mayores vacíos demográficos de Eurasia.",
+          fr: "Le Rub al-Khali couvre 650 000 km² avec des dunes étoiles atteignant 250 mètres de hauteur.",
+          en: "The Rub' al Khali spans 650,000 km² with star dunes reaching 250 meters high, forming one of Eurasia's starkest demographic voids."
+        },
+        source: "Edgell, H. S. (2006). Arabian Deserts: Nature, Origin and Evolution. Springer.",
+        doi: "10.1007/1-4020-3970-0"
+      },
+      {
+        id: "atacama-desert",
+        category: "physical_geo",
+        subcategory: "geo_deserts",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [-70.8, -18.5], [-68.2, -19.0], [-68.8, -27.5], [-71.0, -27.0], [-70.8, -18.5]
+          ]]
+        },
+        center: [-23.5, -69.5],
+        zoom: 5,
+        title: { es: "Desierto de Atacama", fr: "Désert d'Atacama", en: "Atacama Desert" },
+        location: { es: "Norte de Chile / Sur de Perú", fr: "Nord du Chili / Sud du Pérou", en: "Northern Chile / Southern Peru" },
+        era: { es: "Mioceno (~15 Ma) – Presente", fr: "Miocène (~15 Ma) – Présent", en: "Miocene (~15 Ma) – Present" },
+        metric: { es: "Desierto no polar más árido (<1 mm/año en Yungay)", fr: "Désert non polaire le plus aride (<1 mm/an à Yungay)", en: "Driest non-polar desert (<1 mm/yr in Yungay core)" },
+        desc: {
+          es: "La sombra pluviométrica de los Andes y la corriente fría de Humboldt lo convierten en el principal análogo terrestre de Marte para astrobiología.",
+          fr: "L'ombre pluviométrique des Andes et le courant froid de Humboldt en font le principal analogue terrestre de Mars.",
+          en: "Andean rain-shadow and the cold Humboldt Current make it Earth's premier astrobiological analog to Mars."
+        },
+        source: "Navarro-González, R. et al. (2003). Mars-Like Soils in the Atacama Desert, Chile. Science, 302(5647).",
+        doi: "10.1126/science.1089143"
+      },
+      {
+        id: "antarctica-polar-desert",
+        category: "physical_geo",
+        subcategory: "geo_deserts",
+        geometry: {
+          type: "Polygon",
+          coordinates: [[
+            [-170.0, -72.0], [-90.0, -73.0], [-10.0, -71.0], [70.0, -69.0],
+            [150.0, -70.0], [170.0, -85.0], [-170.0, -85.0], [-170.0, -72.0]
+          ]]
+        },
+        center: [-82.0, 20.0],
+        zoom: 2,
+        title: { es: "Desierto Polar Antártico", fr: "Désert Polaire Antarctique", en: "Antarctic Polar Desert" },
+        location: { es: "Antártida", fr: "Antarctique", en: "Antarctica" },
+        era: { es: "~34 Ma – Presente", fr: "~34 Ma – Présent", en: "~34 Ma – Present" },
+        metric: { es: "14,2 millones km² · Mayor desierto de la Tierra · 61 % del agua dulce", fr: "14,2 millions km² · Plus grand désert de la Terre · 61 % de l'eau douce", en: "14.2 million km² · Largest desert on Earth · 61% of freshwater" },
+        desc: {
+          es: "Al poseer aire gélido incapaz de retener humedad, sus valles secos de McMurdo llevan millones de años sin precipitaciones líquidas significativas.",
+          fr: "L'air glacial ne pouvant retenir d'humidité, ses vallées sèches de McMurdo n'ont pas reçu de précipitations notables depuis des millions d'années.",
+          en: "Because frigid air holds negligible water vapor, its McMurdo Dry Valleys have seen virtually no precipitation for millions of years."
+        },
+        source: "Fretwell, P. et al. (2013). Bedmap2: improved ice bed, surface and thickness datasets for Antarctica. The Cryosphere, 7.",
+        doi: "10.5194/tc-7-375-2013"
+      },
+      {
+        id: "himalayas-everest",
+        category: "physical_geo",
+        subcategory: "geo_relief",
+        geometry: { type: "Point", coordinates: [86.9250, 27.9881] },
+        center: [27.9881, 86.9250],
+        zoom: 6,
+        title: { es: "Cordillera del Himalaya — Monte Everest", fr: "Chaîne de l'Himalaya — Mont Everest", en: "Himalayan Range — Mount Everest" },
+        location: { es: "Nepal / Tíbet (China)", fr: "Népal / Tibet (Chine)", en: "Nepal / Tibet (China)" },
+        era: { es: "Orogenia Himalaya (~50 Ma – Presente)", fr: "Orogenèse Himalayenne (~50 Ma – Présent)", en: "Himalayan Orogeny (~50 Ma – Present)" },
+        metric: { es: "8.848,86 msnm · Techo del mundo · Elevación activa ~4 mm/año", fr: "8 848,86 m d'altitude · Toit du monde · Soulèvement ~4 mm/an", en: "8,848.86 m asl · Roof of the World · Active uplift ~4 mm/yr" },
+        desc: {
+          es: "Creado por la colisión de las placas Índica y Euroasiática; alimenta los grandes sistemas fluviales que abastecen a más de 1.500 millones de personas.",
+          fr: "Créé par la collision des plaques Indienne et Eurasienne ; alimente les grands fleuves de plus de 1,5 milliard d'habitants.",
+          en: "Uplifted by the India–Eurasia continental collision; feeds the great river systems sustaining over 1.5 billion people."
+        },
+        source: "Immerzeel, W. W. et al. (2020). Importance and vulnerability of the world's water towers. Nature, 577.",
+        doi: "10.1038/s41586-019-1822-y"
+      },
+      {
+        id: "andes-aconcagua",
+        category: "physical_geo",
+        subcategory: "geo_relief",
+        geometry: { type: "Point", coordinates: [-70.0109, -32.6532] },
+        center: [-32.6532, -70.0109],
+        zoom: 6,
+        title: { es: "Cordillera de los Andes — Cerro Aconcagua", fr: "Cordillère des Andes — Mont Aconcagua", en: "Andes Mountain Range — Mount Aconcagua" },
+        location: { es: "Mendoza, Argentina (Sudamérica)", fr: "Mendoza, Argentine (Amérique du Sud)", en: "Mendoza, Argentina (South America)" },
+        era: { es: "Orogenia Andina (Cretácico – Cenozoico)", fr: "Orogenèse Andine (Crétacé – Cénozoïque)", en: "Andean Orogeny (Cretaceous – Cenozoic)" },
+        metric: { es: "6.961 msnm (Cumbre más alta fuera de Asia) · >7.000 km de longitud", fr: "6 961 m (Plus haut sommet hors Asie) · >7 000 km de long", en: "6,961 m asl (Highest peak outside Asia) · >7,000 km length" },
+        desc: {
+          es: "Cadena montañosa continental más larga del mundo, originada por la subducción de la placa oceánica de Nazca bajo Sudamérica.",
+          fr: "Plus longue chaîne montagneuse continentale au monde, formée par la subduction de la plaque de Nazca sous l'Amérique du Sud.",
+          en: "World's longest continental mountain chain, formed by subduction of the oceanic Nazca Plate beneath South America."
+        },
+        source: "Ramos, V. A. (2009). Anatomy and global context of the Andes. GSA Memoirs, 204.",
+        doi: "10.1130/2009.1204(02)"
+      },
+      {
+        id: "mariana-trench",
+        category: "physical_geo",
+        subcategory: "geo_relief",
+        geometry: { type: "Point", coordinates: [142.5917, 11.3733] },
+        center: [11.3733, 142.5917],
+        zoom: 5,
+        title: { es: "Fosa de las Marianas (Abismo Challenger)", fr: "Fosse des Mariannes (Abysse Challenger)", en: "Mariana Trench (Challenger Deep)" },
+        location: { es: "Océano Pacífico Occidental", fr: "Océan Pacifique Occidental", en: "Western Pacific Ocean" },
+        era: { es: "Zona de Subducción Pacífico – Marianas", fr: "Zone de Subduction Pacifique – Mariannes", en: "Pacific – Mariana Subduction Zone" },
+        metric: { es: "-10.924 m de profundidad · Presión hidrostática >1.086 bares", fr: "-10 924 m de profondeur · Pression hydrostatique >1 086 bars", en: "-10,924 m depth · Hydrostatic pressure >1,086 bar" },
+        desc: {
+          es: "Mayor profundidad abisal de los océanos terrestres; supera en más de 2 kilómetros la altitud total del Monte Everest invertido.",
+          fr: "Plus grande profondeur abyssale des océans terrestres ; dépasse de plus de 2 km la hauteur du mont Everest inversé.",
+          en: "Greatest abyssal depth in Earth's oceans; exceeds the inverted height of Mount Everest by more than 2 kilometers."
+        },
+        source: "Gardner, J. V. et al. (2014). So, How Deep Is the Mariana Trench? Marine Geodesy, 37(1), 1-13.",
+        doi: "10.1080/01490419.2013.837849"
+      }
+    ];
+
+    // =========================================================================
+    // 4. ESTADO DE LA APLICACIÓN E INICIALIZACIÓN DE MAPA LEAFLET LIBRE
+    // =========================================================================
+    let currentLang = "es";
+    let selectedFeature = null;
+    let catalogOpen = false; // Inicia plegado por defecto
+    const activeSubcategories = new Set(
+      CATEGORIES.flatMap((cat) => cat.subcategories.map((sub) => sub.id))
+    );
+
+    const map = L.map("map", {
+      center: [20, 15],
+      zoom: 2,
+      minZoom: 2,
+      maxZoom: 18,
+      worldCopyJump: true,
+      zoomControl: true
+    });
+
+    // Capas base libres sin clave de API ni marca de agua
+    const BASEMAPS = {
+      esri_street: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri",
+        maxZoom: 19
+      }),
+      esri_topo: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+        attribution: "Tiles &copy; Esri, USGS, NOAA",
+        maxZoom: 19
+      }),
+      wikimedia: L.tileLayer("https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors, Wikimedia Maps",
+        maxZoom: 19
+      })
+    };
+
+    let currentBasemap = BASEMAPS.esri_street;
+    currentBasemap.addTo(map);
+
+    const subLayerGroups = {};
+    CATEGORIES.forEach((cat) => {
+      cat.subcategories.forEach((sub) => {
+        subLayerGroups[sub.id] = L.layerGroup().addTo(map);
+      });
+    });
+
+    function getSubcategoryMeta(subId) {
+      for (const cat of CATEGORIES) {
+        const found = cat.subcategories.find((s) => s.id === subId);
+        if (found) return { cat, sub: found };
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 5. RENDERIZADO DE GEOMETRÍAS EN MAPA (PUNTOS SVG, LÍNEAS, POLÍGONOS)
+    // =========================================================================
+    function renderMapFeatures() {
+      Object.values(subLayerGroups).forEach((grp) => grp.clearLayers());
+      const t = I18N[currentLang];
+
+      ATLAS_FEATURES.forEach((feat) => {
+        const meta = getSubcategoryMeta(feat.subcategory);
+        if (!meta) return;
+        const { sub } = meta;
+        const group = subLayerGroups[sub.id];
+
+        const popupHtml = `
+          <div style="min-width: 220px; max-width: 280px;">
+            <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: ${sub.color}; margin-bottom: 2px;">
+              ${sub.name[currentLang]}
+            </div>
+            <div style="font-weight: 800; font-size: 13px; margin-bottom: 3px;">
+              ${feat.title[currentLang]}
+            </div>
+            <div style="font-size: 11px; opacity: 0.75; margin-bottom: 4px;">
+              📍 ${feat.location[currentLang]}
+            </div>
+            <div style="font-size: 11px; opacity: 0.88; margin-bottom: 8px;">
+              ${feat.metric[currentLang]}
+            </div>
+            <button
+              onclick="window.openFeatureDossier('${feat.id}')"
+              style="width: 100%; padding: 6px 10px; border-radius: 8px; background: rgba(34,211,238,0.18); color: #22d3ee; font-weight: 700; font-size: 11px; border: 1px solid rgba(34,211,238,0.45); cursor: pointer;">
+              ${t.openDossier}
+            </button>
+          </div>
+        `;
+
+        let layer;
+        if (feat.geometry.type === "Point") {
+          const [lon, lat] = feat.geometry.coordinates;
+          const icon = L.divIcon({
+            className: "custom-div-icon",
+            html: `
+              <div class="marker-badge" style="background-color: ${sub.color};">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="#ffffff">
+                  <circle cx="12" cy="12" r="5"></circle>
+                </svg>
+              </div>
+            `,
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+          });
+          layer = L.marker([lat, lon], { icon });
+        } else {
+          const geoJsonFeature = {
+            type: "Feature",
+            geometry: feat.geometry,
+            properties: { id: feat.id }
+          };
+          layer = L.geoJSON(geoJsonFeature, {
+            style: () => ({
+              color: sub.color,
+              weight: feat.geometry.type === "LineString" ? 3.5 : 2,
+              opacity: 0.9,
+              fillColor: sub.color,
+              fillOpacity: feat.geometry.type === "Polygon" ? 0.17 : 0,
+              dashArray: feat.id.includes("circle") || feat.subcategory === "arch_civil" ? "6, 6" : null
+            })
+          });
+        }
+
+        layer.bindPopup(popupHtml);
+        layer.on("click", () => {
+          openFeatureDossier(feat.id, false);
+        });
+        layer.addTo(group);
+      });
+    }
+
+    // =========================================================================
+    // 6. PANEL DE CONTROL DE CAPAS (ÁRBOL INTERACTIVO)
+    // =========================================================================
+    function renderLayerTree() {
+      const container = document.getElementById("layer-tree");
+      container.innerHTML = "";
+
+      CATEGORIES.forEach((cat) => {
+        const catDiv = document.createElement("div");
+        catDiv.className = "rounded-xl border border-slate-500/20 p-2.5 bg-slate-500/5 space-y-2";
+
+        const allSubsActive = cat.subcategories.every((s) => activeSubcategories.has(s.id));
+
+        const header = document.createElement("div");
+        header.className = "flex items-center justify-between gap-2";
+        header.innerHTML = `
+          <label class="flex items-center gap-2 cursor-pointer font-bold text-xs">
+            <input type="checkbox" ${allSubsActive ? "checked" : ""} class="cat-master-cb accent-cyan-400 rounded cursor-pointer" data-cat="${cat.id}" />
+            <span style="color: ${cat.color};">${cat.name[currentLang]}</span>
+          </label>
+        `;
+        catDiv.appendChild(header);
+
+        const subList = document.createElement("div");
+        subList.className = "pl-4 space-y-1.5 border-l border-slate-500/25 ml-1.5";
+
+        cat.subcategories.forEach((sub) => {
+          const count = ATLAS_FEATURES.filter((f) => f.subcategory === sub.id).length;
+          const isChecked = activeSubcategories.has(sub.id);
+
+          let swatch = "";
+          if (sub.geom === "point") {
+            swatch = `<span class="w-2.5 h-2.5 rounded-full inline-block shrink-0 border border-white/80" style="background:${sub.color}"></span>`;
+          } else if (sub.geom === "line") {
+            swatch = `<span class="w-3.5 h-1 rounded inline-block shrink-0" style="background:${sub.color}"></span>`;
+          } else {
+            swatch = `<span class="w-3 h-3 rounded-sm inline-block shrink-0 border" style="background:${sub.color}33; border-color:${sub.color}"></span>`;
+          }
+
+          const row = document.createElement("label");
+          row.className = "flex items-center justify-between gap-2 text-[11px] cursor-pointer py-0.5 hover:opacity-100 opacity-90";
+          row.innerHTML = `
+            <span class="flex items-center gap-2 leading-tight">
+              <input type="checkbox" ${isChecked ? "checked" : ""} class="sub-cb accent-cyan-400 cursor-pointer" data-sub="${sub.id}" />
+              ${swatch}
+              <span>${sub.name[currentLang]}</span>
+            </span>
+            <span class="font-mono-tech text-[10px] px-1.5 py-0.2 rounded bg-slate-500/15 opacity-75">${count}</span>
+          `;
+          subList.appendChild(row);
+        });
+
+        catDiv.appendChild(subList);
+        container.appendChild(catDiv);
+      });
+
+      container.querySelectorAll(".cat-master-cb").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const catId = e.target.dataset.cat;
+          const catObj = CATEGORIES.find((c) => c.id === catId);
+          catObj.subcategories.forEach((s) => {
+            if (e.target.checked) {
+              activeSubcategories.add(s.id);
+              map.addLayer(subLayerGroups[s.id]);
+            } else {
+              activeSubcategories.delete(s.id);
+              map.removeLayer(subLayerGroups[s.id]);
+            }
+          });
+          renderLayerTree();
+          updateFeatureCounter();
+        });
+      });
+
+      container.querySelectorAll(".sub-cb").forEach((cb) => {
+        cb.addEventListener("change", (e) => {
+          const subId = e.target.dataset.sub;
+          if (e.target.checked) {
+            activeSubcategories.add(subId);
+            map.addLayer(subLayerGroups[subId]);
+          } else {
+            activeSubcategories.delete(subId);
+            map.removeLayer(subLayerGroups[subId]);
+          }
+          renderLayerTree();
+          updateFeatureCounter();
+        });
+      });
+    }
+
+    function updateFeatureCounter() {
+      const visibleCount = ATLAS_FEATURES.filter((f) => activeSubcategories.has(f.subcategory)).length;
+      document.getElementById("ui-layers-count").textContent = I18N[currentLang].featuresCount.replace("{n}", visibleCount);
+    }
+
+    // =========================================================================
+    // 7. CATÁLOGO DE DATOS Y ESTUDIO (TABLA INFERIOR PLEGABLE)
+    // =========================================================================
+    function populateCatalogCategoryOptions() {
+      const select = document.getElementById("catalog-cat-filter");
+      const prevVal = select.value || "all";
+      select.innerHTML = `<option value="all">${I18N[currentLang].allCategoriesOpt.replace("{n}", ATLAS_FEATURES.length)}</option>`;
+
+      CATEGORIES.forEach((cat) => {
+        const count = ATLAS_FEATURES.filter((f) => f.category === cat.id).length;
+        const opt = document.createElement("option");
+        opt.value = cat.id;
+        opt.textContent = `${cat.name[currentLang]} (${count})`;
+        select.appendChild(opt);
+      });
+      select.value = prevVal;
+    }
+
+    function renderCatalogTable() {
+      const tbody = document.getElementById("catalog-tbody");
+      const catFilter = document.getElementById("catalog-cat-filter").value;
+      const textFilter = document.getElementById("catalog-text-filter").value.trim().toLowerCase();
+      const t = I18N[currentLang];
+
+      const filtered = ATLAS_FEATURES.filter((f) => {
+        if (catFilter !== "all" && f.category !== catFilter) return false;
+        if (!textFilter) return true;
+        return (
+          f.title[currentLang].toLowerCase().includes(textFilter) ||
+          f.location[currentLang].toLowerCase().includes(textFilter) ||
+          f.era[currentLang].toLowerCase().includes(textFilter) ||
+          f.metric[currentLang].toLowerCase().includes(textFilter) ||
+          f.desc[currentLang].toLowerCase().includes(textFilter)
+        );
+      });
+
+      tbody.innerHTML = filtered
+        .map((feat) => {
+          const meta = getSubcategoryMeta(feat.subcategory);
+          const color = meta ? meta.sub.color : "#22d3ee";
+          const catLabel = meta ? meta.cat.name[currentLang] : feat.category;
+
+          return `
+            <tr class="hover:bg-cyan-500/10 transition cursor-pointer" onclick="window.openFeatureDossier('${feat.id}', true)">
+              <td class="py-2 px-3 font-bold">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+                  <span>${feat.title[currentLang]}</span>
+                </div>
+              </td>
+              <td class="py-2 px-3 opacity-90">${feat.location[currentLang]}</td>
+              <td class="py-2 px-3 hidden md:table-cell">
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" style="color:${color}; border-color:${color}55; background:${color}18;">
+                  ${catLabel}
+                </span>
+              </td>
+              <td class="py-2 px-3 hidden sm:table-cell opacity-85">${feat.era[currentLang]}</td>
+              <td class="py-2 px-3 hidden lg:table-cell opacity-85 max-w-md truncate" title="${feat.metric[currentLang]}">
+                ${feat.metric[currentLang]}
+              </td>
+              <td class="py-2 px-3 text-right whitespace-nowrap">
+                <button
+                  onclick="event.stopPropagation(); window.openFeatureDossier('${feat.id}', true)"
+                  class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 hover:bg-cyan-500/30 font-semibold text-[11px] border border-cyan-500/30 transition">
+                  🎯 ${t.viewOnMap}
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("catalog-cat-filter").addEventListener("change", renderCatalogTable);
+    document.getElementById("catalog-text-filter").addEventListener("input", renderCatalogTable);
+
+    const catalogDrawer = document.getElementById("catalog-drawer");
+    const catalogChevron = document.getElementById("catalog-chevron");
+
+    function setCatalogVisibility(open) {
+      catalogOpen = open;
+      if (catalogOpen) {
+        catalogDrawer.classList.remove("hidden");
+        catalogDrawer.classList.add("flex");
+        catalogChevron.textContent = "▼";
+      } else {
+        catalogDrawer.classList.add("hidden");
+        catalogDrawer.classList.remove("flex");
+        catalogChevron.textContent = "▲";
+      }
+      setTimeout(() => map.invalidateSize(), 250);
+    }
+
+    document.getElementById("toggle-catalog-btn").addEventListener("click", () => {
+      setCatalogVisibility(!catalogOpen);
+    });
+    document.getElementById("close-catalog-btn").addEventListener("click", () => {
+      setCatalogVisibility(false);
+    });
+
+    // =========================================================================
+    // 8. FICHA DIDÁCTICA (DOSSIER LATERAL) Y BUSCADOR GLOBAL
+    // =========================================================================
+    window.openFeatureDossier = function (featureId, flyTo = true) {
+      const feat = ATLAS_FEATURES.find((f) => f.id === featureId);
+      if (!feat) return;
+      selectedFeature = feat;
+
+      if (!activeSubcategories.has(feat.subcategory)) {
+        activeSubcategories.add(feat.subcategory);
+        map.addLayer(subLayerGroups[feat.subcategory]);
+        renderLayerTree();
+        updateFeatureCounter();
+      }
+
+      const meta = getSubcategoryMeta(feat.subcategory);
+      const panel = document.getElementById("dossier-panel");
+      panel.classList.remove("hidden");
+      panel.classList.add("flex");
+
+      const badge = document.getElementById("dossier-badge");
+      badge.textContent = meta ? meta.sub.name[currentLang] : feat.category;
+      badge.style.color = meta ? meta.sub.color : "#22d3ee";
+
+      document.getElementById("dossier-title").textContent = feat.title[currentLang];
+      document.getElementById("dossier-location").textContent = feat.location[currentLang];
+      document.getElementById("dossier-era").textContent = feat.era[currentLang];
+      document.getElementById("dossier-coords").textContent = `${feat.center[0].toFixed(4)}°, ${feat.center[1].toFixed(4)}°`;
+      document.getElementById("dossier-desc").textContent = feat.desc[currentLang];
+      document.getElementById("dossier-metric").textContent = feat.metric[currentLang];
+      document.getElementById("dossier-source").textContent = feat.source;
+
+      const doiLink = document.getElementById("dossier-doi-link");
+      if (feat.doi) {
+        doiLink.href = `https://doi.org/${feat.doi}`;
+        document.getElementById("dossier-doi-text").textContent = `DOI: ${feat.doi}`;
+        doiLink.classList.remove("hidden");
+      } else {
+        doiLink.classList.add("hidden");
+      }
+
+      if (flyTo) {
+        map.flyTo(feat.center, feat.zoom || 6, { duration: 1.15 });
+      }
+      setTimeout(() => map.invalidateSize(), 250);
+    };
+
+    document.getElementById("close-dossier").addEventListener("click", () => {
+      const panel = document.getElementById("dossier-panel");
+      panel.classList.add("hidden");
+      panel.classList.remove("flex");
+      selectedFeature = null;
+      setTimeout(() => map.invalidateSize(), 250);
+    });
+
+    document.getElementById("zoom-feature-btn").addEventListener("click", () => {
+      if (selectedFeature) {
+        map.flyTo(selectedFeature.center, selectedFeature.zoom || 7, { duration: 1.0 });
+      }
+    });
+
+    const searchInput = document.getElementById("search-input");
+    const searchResults = document.getElementById("search-results");
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.add("hidden");
+        return;
+      }
+
+      const matches = ATLAS_FEATURES.filter((f) => {
+        return (
+          f.title[currentLang].toLowerCase().includes(q) ||
+          f.location[currentLang].toLowerCase().includes(q) ||
+          f.desc[currentLang].toLowerCase().includes(q) ||
+          (f.doi && f.doi.toLowerCase().includes(q))
+        );
+      });
+
+      if (matches.length === 0) {
+        searchResults.classList.add("hidden");
+        return;
+      }
+
+      searchResults.innerHTML = matches
+        .slice(0, 8)
+        .map((m) => {
+          const meta = getSubcategoryMeta(m.subcategory);
+          return `
+            <button class="w-full text-left px-3 py-2 hover:bg-cyan-500/15 transition flex flex-col gap-0.5" onclick="window.selectSearchMatch('${m.id}')">
+              <span class="text-xs font-bold">${m.title[currentLang]}</span>
+              <span class="text-[10px] opacity-75" style="color:${meta?.sub.color || '#22d3ee'}">${meta?.sub.name[currentLang] || ''} · ${m.location[currentLang]}</span>
+            </button>
+          `;
+        })
+        .join("");
+      searchResults.classList.remove("hidden");
+    });
+
+    window.selectSearchMatch = function (id) {
+      searchResults.classList.add("hidden");
+      searchInput.value = "";
+      openFeatureDossier(id, true);
+    };
+
+    document.addEventListener("click", (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add("hidden");
+      }
+    });
+
+    // =========================================================================
+    // 9. INTERNACIONALIZACIÓN (ES / FR / EN) Y CAMBIO DE TEMA / MAPA BASE
+    // =========================================================================
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = I18N[lang];
+
+      document.title = t.title;
+      document.getElementById("ui-title").textContent = t.title;
+      document.getElementById("ui-subtitle").textContent = t.subtitle;
+      searchInput.placeholder = t.searchPlaceholder;
+      document.getElementById("ui-docs-btn").textContent = t.docsBtn;
+      document.getElementById("ui-layers-title").textContent = t.layersTitle;
+      document.getElementById("btn-show-all").textContent = t.showAll;
+      document.getElementById("btn-hide-all").textContent = t.hideAll;
+      document.getElementById("ui-legend-title").textContent = t.legendTitle;
+      document.getElementById("ui-sym-point").textContent = t.symPoint;
+      document.getElementById("ui-sym-line").textContent = t.symLine;
+      document.getElementById("ui-sym-poly").textContent = t.symPoly;
+      document.getElementById("ui-reset-view").textContent = t.resetView;
+      document.getElementById("ui-catalog-toggle").textContent = t.catalogToggle;
+      document.getElementById("ui-cat-drawer-title").textContent = t.catDrawerTitle;
+      document.getElementById("ui-cat-drawer-sub").textContent = t.catDrawerSub;
+      document.getElementById("catalog-text-filter").placeholder = t.catFilterPlaceholder;
+      document.getElementById("th-name").textContent = t.thName;
+      document.getElementById("th-country").textContent = t.thCountry;
+      document.getElementById("th-category").textContent = t.thCategory;
+      document.getElementById("th-era").textContent = t.thEra;
+      document.getElementById("th-summary").textContent = t.thSummary;
+      document.getElementById("th-action").textContent = t.thAction;
+      document.getElementById("ui-lbl-location").textContent = t.lblLocation;
+      document.getElementById("ui-lbl-era").textContent = t.lblEra;
+      document.getElementById("ui-lbl-coords").textContent = t.lblCoords;
+      document.getElementById("ui-zoom-btn").textContent = t.zoomBtn;
+      document.getElementById("ui-lbl-didactic").textContent = t.lblDidactic;
+      document.getElementById("ui-lbl-highlight").textContent = t.lblHighlight;
+      document.getElementById("ui-lbl-source").textContent = t.lblSource;
+      document.getElementById("ui-modal-title").textContent = t.modalTitle;
+      document.getElementById("ui-modal-body").innerHTML = t.modalBody;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        if (btn.dataset.lang === lang) {
+          btn.classList.add("bg-cyan-500", "text-slate-950");
+        } else {
+          btn.classList.remove("bg-cyan-500", "text-slate-950");
+        }
+      });
+
+      renderLayerTree();
+      updateFeatureCounter();
+      renderMapFeatures();
+      populateCatalogCategoryOptions();
+      renderCatalogTable();
+
+      if (selectedFeature) {
+        openFeatureDossier(selectedFeature.id, false);
+      }
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    // Cambio de mapa base (Esri World Street / Esri World Topo / Wikimedia)
+    document.getElementById("basemap-select").addEventListener("change", (e) => {
+      const key = e.target.value;
+      if (BASEMAPS[key]) {
+        map.removeLayer(currentBasemap);
+        currentBasemap = BASEMAPS[key];
+        currentBasemap.addTo(map);
+      }
+    });
+
+    // Cambio de tema oscuro / claro
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      const nextTheme = isDark ? "light" : "dark";
+      html.setAttribute("data-theme", nextTheme);
+      document.getElementById("theme-icon").textContent = nextTheme === "dark" ? "☀️" : "🌙";
+    });
+
+    // Controles auxiliares
+    document.getElementById("btn-show-all").addEventListener("click", () => {
+      CATEGORIES.forEach((cat) =>
+        cat.subcategories.forEach((s) => {
+          activeSubcategories.add(s.id);
+          map.addLayer(subLayerGroups[s.id]);
+        })
+      );
+      renderLayerTree();
+      updateFeatureCounter();
+    });
+
+    document.getElementById("btn-hide-all").addEventListener("click", () => {
+      CATEGORIES.forEach((cat) =>
+        cat.subcategories.forEach((s) => {
+          activeSubcategories.delete(s.id);
+          map.removeLayer(subLayerGroups[s.id]);
+        })
+      );
+      renderLayerTree();
+      updateFeatureCounter();
+    });
+
+    document.getElementById("reset-view-btn").addEventListener("click", () => {
+      map.flyTo([20, 15], 2, { duration: 1.1 });
+    });
+
+    const layersPanel = document.getElementById("layers-panel");
+    document.getElementById("toggle-layers-btn").addEventListener("click", () => {
+      layersPanel.classList.toggle("-translate-x-full");
+      layersPanel.classList.toggle("md:hidden");
+      setTimeout(() => map.invalidateSize(), 300);
+    });
+
+    document.getElementById("close-layers-mobile").addEventListener("click", () => {
+      layersPanel.classList.add("-translate-x-full");
+    });
+
+    const docsModal = document.getElementById("docs-modal");
+    document.getElementById("docs-btn").addEventListener("click", () => {
+      docsModal.classList.remove("hidden");
+    });
+    document.getElementById("close-docs-modal").addEventListener("click", () => {
+      docsModal.classList.add("hidden");
+    });
+    docsModal.addEventListener("click", (e) => {
+      if (e.target === docsModal) docsModal.classList.add("hidden");
+    });
+
+    window.addEventListener("load", () => {
+      applyLanguage("es");
+      setCatalogVisibility(false);
+      setTimeout(() => map.invalidateSize(), 200);
+    });
+  </script>
+</body>
+</html>
