@@ -1,1 +1,949 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"sacsayhuaman","name":"Sacsayhuamán","country":"Perú","period":"Siglo XV d. C.","category":"architecture","summary":"Complejo ceremonial inca con muros poligonales de piedra caliza encajados en seco de gran escala."},"geometry":{"type":"Point","coordinates":[-71.9818,-13.5078]}},{"type":"Feature","properties":{"id":"segovia-aqueduct","name":"Acueducto de Segovia","country":"España","period":"Siglo I - II d. C.","category":"architecture","summary":"Acueducto romano de sillería de granito en seco que transportaba agua desde la sierra del Guadarrama."},"geometry":{"type":"Point","coordinates":[-4.1185,40.9481]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "gobekli-tepe",
+        "category": "ancient_arch",
+        "subcategory": "arch_cyclopean",
+        "name": "Göbekli Tepe (Santuario Megalítico)",
+        "location": "Şanlıurfa, Turquía",
+        "period": "~9500 – 8000 a.C. (Neolítico Precerámico A)",
+        "metric": "Pilares monolíticos en T de hasta 5,5 m y 20 toneladas",
+        "summary": "Erigido por cazadores-recolectores antes de la invención de la cerámica, la metalurgia o la rueda, revolucionando la teoría sobre el origen de la arquitectura monumental.",
+        "source": "Dietrich, O. et al. (2012). The role of cult and feasting in the emergence of Neolithic communities. Antiquity, 86(333), 674-695.",
+        "doi": "10.1017/S0003598X00047840",
+        "view": {
+          "center": [
+            37.2232,
+            38.9224
+          ],
+          "zoom": 8
+        },
+        "i18n": {
+          "name": {
+            "es": "Göbekli Tepe (Santuario Megalítico)",
+            "fr": "Göbekli Tepe (Sanctuaire Mégalithique)",
+            "en": "Göbekli Tepe (Megalithic Sanctuary)"
+          },
+          "location": {
+            "es": "Şanlıurfa, Turquía",
+            "fr": "Şanlıurfa, Turquie",
+            "en": "Şanlıurfa, Turkey"
+          },
+          "period": {
+            "es": "~9500 – 8000 a.C. (Neolítico Precerámico A)",
+            "fr": "~9500 – 8000 av. J.-C. (Néolithique Précéramique A)",
+            "en": "~9500 – 8000 BCE (Pre-Pottery Neolithic A)"
+          },
+          "metric": {
+            "es": "Pilares monolíticos en T de hasta 5,5 m y 20 toneladas",
+            "fr": "Piliers monolithes en T jusqu'à 5,5 m et 20 tonnes",
+            "en": "Monolithic T-shaped pillars up to 5.5 m and 20 tons"
+          },
+          "summary": {
+            "es": "Erigido por cazadores-recolectores antes de la invención de la cerámica, la metalurgia o la rueda, revolucionando la teoría sobre el origen de la arquitectura monumental.",
+            "fr": "Érigé par des chasseurs-cueilleurs avant la céramique, la métallurgie ou la roue, bouleversant les théories sur l'architecture monumentale.",
+            "en": "Erected by hunter-gatherers before pottery, metallurgy, or the wheel, overturning theories on the emergence of monumental architecture."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38.9224,
+          37.2232
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sacsayhuaman",
+        "category": "ancient_arch",
+        "subcategory": "arch_cyclopean",
+        "name": "Sacsayhuamán (Mampostería Ciclópea)",
+        "location": "Cusco, Perú (3.700 msnm)",
+        "period": "Siglo XV d.C. (Imperio Inca)",
+        "metric": "Bloques de caliza de hasta 128 toneladas encajados sin mortero",
+        "summary": "Sus muros en zigzag de tres niveles emplean sillares poligonales encajados con precisión milimétrica que disipan eficazmente las ondas sísmicas andinas.",
+        "source": "Protzen, J.-P. (1993). Inca Architecture and Construction at Ollantaytambo. Oxford University Press.",
+        "view": {
+          "center": [
+            -13.5078,
+            -71.9817
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Sacsayhuamán (Mampostería Ciclópea)",
+            "fr": "Sacsayhuamán (Maçonnerie Cyclopéenne)",
+            "en": "Sacsayhuamán (Cyclopean Masonry)"
+          },
+          "location": {
+            "es": "Cusco, Perú (3.700 msnm)",
+            "fr": "Cusco, Pérou (3 700 m)",
+            "en": "Cusco, Peru (3,700 m asl)"
+          },
+          "period": {
+            "es": "Siglo XV d.C. (Imperio Inca)",
+            "fr": "XVe siècle apr. J.-C. (Empire Inca)",
+            "en": "15th Century CE (Inca Empire)"
+          },
+          "metric": {
+            "es": "Bloques de caliza de hasta 128 toneladas encajados sin mortero",
+            "fr": "Blocs de calcaire jusqu'à 128 tonnes ajustés sans mortier",
+            "en": "Limestone blocks up to 128 tons fitted without mortar"
+          },
+          "summary": {
+            "es": "Sus muros en zigzag de tres niveles emplean sillares poligonales encajados con precisión milimétrica que disipan eficazmente las ondas sísmicas andinas.",
+            "fr": "Ses murs en zigzag utilisent des blocs polygonaux ajustés au millimètre qui dissipent efficacement l'énergie des séismes andins.",
+            "en": "Its three-tiered zigzag walls use interlocking polygonal blocks fitted to millimeter precision that dissipate Andean seismic waves."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.9817,
+          -13.5078
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mycenae-citadel",
+        "category": "ancient_arch",
+        "subcategory": "arch_cyclopean",
+        "name": "Ciudadela de Micenas y Puerta de los Leones",
+        "location": "Argólida, Peloponeso, Grecia",
+        "period": "~1350 – 1250 a.C. (Edad del Bronce Tardía)",
+        "metric": "Dintel monolítico de 20 toneladas con triángulo de descarga",
+        "summary": "Epónima de la arquitectura 'ciclópea' (llamada así por los griegos clásicos que creían que solo los cíclopes podían mover tales bloques). Introduce el triángulo de descarga estructural.",
+        "source": "UNESCO World Heritage Centre — Archaeological Sites of Mycenae and Tiryns (Ref. 941).",
+        "view": {
+          "center": [
+            37.7308,
+            22.7561
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Ciudadela de Micenas y Puerta de los Leones",
+            "fr": "Citadelle de Mycènes et Porte des Lionnes",
+            "en": "Citadel of Mycenae & Lion Gate"
+          },
+          "location": {
+            "es": "Argólida, Peloponeso, Grecia",
+            "fr": "Argolide, Péloponnèse, Grèce",
+            "en": "Argolis, Peloponnese, Greece"
+          },
+          "period": {
+            "es": "~1350 – 1250 a.C. (Edad del Bronce Tardía)",
+            "fr": "~1350 – 1250 av. J.-C. (Âge du Bronze Récent)",
+            "en": "~1350 – 1250 BCE (Late Bronze Age)"
+          },
+          "metric": {
+            "es": "Dintel monolítico de 20 toneladas con triángulo de descarga",
+            "fr": "Linteau monolithe de 20 tonnes avec triangle de décharge",
+            "en": "20-ton monolithic lintel with relieving triangle"
+          },
+          "summary": {
+            "es": "Epónima de la arquitectura 'ciclópea' (llamada así por los griegos clásicos que creían que solo los cíclopes podían mover tales bloques). Introduce el triángulo de descarga estructural.",
+            "fr": "Éponyme de l'architecture « cyclopéenne », introduisant le triangle de décharge au-dessus du linteau monumental.",
+            "en": "Eponymous site of 'Cyclopean' masonry, introducing the structural relieving triangle above its monumental gate lintel."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.7561,
+          37.7308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tarragona-walls",
+        "category": "ancient_arch",
+        "subcategory": "arch_cyclopean",
+        "name": "Muralla Ciclópea de Tarragona (Tarraco)",
+        "location": "Tarragona, Cataluña, España",
+        "period": "Finales siglo III – II a.C.",
+        "metric": "Zócalo megalítico de bloques de hasta 4 m y 30 toneladas",
+        "summary": "La construcción arquitectónica romana más antigua fuera de Italia, cimentada sobre un basamento ciclópeo sin argamasa de tradición mediterránea.",
+        "source": "UNESCO World Heritage Centre — Archaeological Ensemble of Tárraco (Ref. 875).",
+        "view": {
+          "center": [
+            41.119,
+            1.2581
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Muralla Ciclópea de Tarragona (Tarraco)",
+            "fr": "Muraille Cyclopéenne de Tarragone (Tarraco)",
+            "en": "Cyclopean Wall of Tarragona (Tarraco)"
+          },
+          "location": {
+            "es": "Tarragona, Cataluña, España",
+            "fr": "Tarragone, Catalogne, Espagne",
+            "en": "Tarragona, Catalonia, Spain"
+          },
+          "period": {
+            "es": "Finales siglo III – II a.C.",
+            "fr": "Fin IIIe – IIe siècle av. J.-C.",
+            "en": "Late 3rd – 2nd Century BCE"
+          },
+          "metric": {
+            "es": "Zócalo megalítico de bloques de hasta 4 m y 30 toneladas",
+            "fr": "Soubassement mégalithique de blocs jusqu'à 4 m et 30 tonnes",
+            "en": "Megalithic plinth with blocks up to 4 m and 30 tons"
+          },
+          "summary": {
+            "es": "La construcción arquitectónica romana más antigua fuera de Italia, cimentada sobre un basamento ciclópeo sin argamasa de tradición mediterránea.",
+            "fr": "Le plus ancien ouvrage architectural romain hors d'Italie, fondé sur un soubassement cyclopéen sans mortier.",
+            "en": "The oldest surviving Roman architectural work outside Italy, founded upon a dry-stone megalithic cyclopean plinth."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.2581,
+          41.119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "giza-pyramids",
+        "category": "ancient_arch",
+        "subcategory": "arch_monuments",
+        "name": "Complejo Piramidal de Guiza (Keops)",
+        "location": "El Cairo, Egipto",
+        "period": "~2580 – 2560 a.C. (IV Dinastía)",
+        "metric": "146,6 m altura · 2,3 millones de bloques · Error cardinal <0,06°",
+        "summary": "Estructura más alta de la Tierra durante 3.800 años, con cámaras de descarga de granito de Asuán sobre la cámara funeraria y nivelación de base milimétrica.",
+        "source": "Lehner, M. & Hawass, Z. (2017). Giza and the Pyramids. Thames & Hudson.",
+        "view": {
+          "center": [
+            29.9792,
+            31.1342
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Complejo Piramidal de Guiza (Keops)",
+            "fr": "Complexe Pyramidal de Gizeh (Khéops)",
+            "en": "Giza Pyramid Complex (Khufu)"
+          },
+          "location": {
+            "es": "El Cairo, Egipto",
+            "fr": "Le Caire, Égypte",
+            "en": "Cairo, Egypt"
+          },
+          "period": {
+            "es": "~2580 – 2560 a.C. (IV Dinastía)",
+            "fr": "~2580 – 2560 av. J.-C. (IVe Dynastie)",
+            "en": "~2580 – 2560 BCE (4th Dynasty)"
+          },
+          "metric": {
+            "es": "146,6 m altura · 2,3 millones de bloques · Error cardinal <0,06°",
+            "fr": "146,6 m hauteur · 2,3 millions de blocs · Écart cardinal <0,06°",
+            "en": "146.6 m height · 2.3 million blocks · Cardinal error <0.06°"
+          },
+          "summary": {
+            "es": "Estructura más alta de la Tierra durante 3.800 años, con cámaras de descarga de granito de Asuán sobre la cámara funeraria y nivelación de base milimétrica.",
+            "fr": "Plus haute structure sur Terre pendant 3 800 ans, dotée de chambres de décharge en granit d'Assouan.",
+            "en": "Tallest human structure on Earth for 3,800 years, featuring Aswan granite relieving chambers above the King's Chamber."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.1342,
+          29.9792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "teotihuacan",
+        "category": "ancient_arch",
+        "subcategory": "arch_monuments",
+        "name": "Teotihuacán (Pirámides del Sol y la Luna)",
+        "location": "Estado de México, México",
+        "period": "~100 a.C. – 550 d.C. (Período Clásico)",
+        "metric": "Pirámide del Sol: 65 m de altura · Trazado urbano de 20 km²",
+        "summary": "Una de las mayores metrópolis del mundo antiguo (>125.000 habitantes), articulada en torno a la Calzada de los Muertos con orientación astronómica.",
+        "source": "Cowgill, G. L. (2015). Ancient Teotihuacan: Early Urbanism in Central Mexico. Cambridge University Press.",
+        "doi": "10.1017/CBO9781139046817",
+        "view": {
+          "center": [
+            19.6925,
+            -98.8438
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Teotihuacán (Pirámides del Sol y la Luna)",
+            "fr": "Teotihuacán (Pyramides du Soleil et de la Lune)",
+            "en": "Teotihuacán (Pyramids of the Sun & Moon)"
+          },
+          "location": {
+            "es": "Estado de México, México",
+            "fr": "État de Mexico, Mexique",
+            "en": "State of Mexico, Mexico"
+          },
+          "period": {
+            "es": "~100 a.C. – 550 d.C. (Período Clásico)",
+            "fr": "~100 av. J.-C. – 550 apr. J.-C. (Période Classique)",
+            "en": "~100 BCE – 550 CE (Classic Period)"
+          },
+          "metric": {
+            "es": "Pirámide del Sol: 65 m de altura · Trazado urbano de 20 km²",
+            "fr": "Pyramide du Soleil : 65 m de haut · Tracé urbain de 20 km²",
+            "en": "Pyramid of the Sun: 65 m height · 20 km² planned urban grid"
+          },
+          "summary": {
+            "es": "Una de las mayores metrópolis del mundo antiguo (>125.000 habitantes), articulada en torno a la Calzada de los Muertos con orientación astronómica.",
+            "fr": "L'une des plus grandes métropoles du monde antique (>125 000 habitants), articulée autour de l'Allée des Morts.",
+            "en": "One of the ancient world's largest metropolises (>125,000 inhabitants), organized along the astronomically aligned Avenue of the Dead."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.8438,
+          19.6925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tikal",
+        "category": "ancient_arch",
+        "subcategory": "arch_monuments",
+        "name": "Tikal (Metrópoli Maya en Selva Tropical)",
+        "location": "Petén, Guatemala",
+        "period": "~200 – 900 d.C. (Período Clásico Maya)",
+        "metric": "Templo IV: 70 m de altura · Sistema de captación pluvial kárstico",
+        "summary": "Ingeniería hidráulica ejemplar en un entorno sin ríos permanentes: pavimentaron plazas inclinadas para canalizar la lluvia hacia diez grandes embalses filtrados con zeolita.",
+        "source": "Scarborough, V. L. et al. (2012). Water and sustainable land use at the ancient tropical city of Tikal. PNAS, 109(31).",
+        "doi": "10.1073/pnas.1202881109",
+        "view": {
+          "center": [
+            17.222,
+            -89.6237
+          ],
+          "zoom": 8
+        },
+        "i18n": {
+          "name": {
+            "es": "Tikal (Metrópoli Maya en Selva Tropical)",
+            "fr": "Tikal (Métropole Maya en Forêt Tropicale)",
+            "en": "Tikal (Tropical Forest Maya Metropolis)"
+          },
+          "location": {
+            "es": "Petén, Guatemala",
+            "fr": "Petén, Guatemala",
+            "en": "Petén, Guatemala"
+          },
+          "period": {
+            "es": "~200 – 900 d.C. (Período Clásico Maya)",
+            "fr": "~200 – 900 apr. J.-C. (Période Classique Maya)",
+            "en": "~200 – 900 CE (Classic Maya Period)"
+          },
+          "metric": {
+            "es": "Templo IV: 70 m de altura · Sistema de captación pluvial kárstico",
+            "fr": "Temple IV : 70 m de haut · Système de captage pluvial karstique",
+            "en": "Temple IV: 70 m height · Karst rainwater reservoir system"
+          },
+          "summary": {
+            "es": "Ingeniería hidráulica ejemplar en un entorno sin ríos permanentes: pavimentaron plazas inclinadas para canalizar la lluvia hacia diez grandes embalses filtrados con zeolita.",
+            "fr": "Ingénierie hydraulique exemplaire sans fleuves permanents : places pavées inclinées canalisant la pluie vers dix grands réservoirs.",
+            "en": "Exemplary hydraulic engineering without permanent rivers: paved sloped plazas channeled rainwater into ten large zeolite-filtered reservoirs."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.6237,
+          17.222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "angkor-wat",
+        "category": "ancient_arch",
+        "subcategory": "arch_monuments",
+        "name": "Angkor Wat y Ciudad Hidráulica Jemer",
+        "location": "Siem Reap, Camboya",
+        "period": "Siglo XII d.C. (Imperio Jemer)",
+        "metric": "162,6 hectáreas · Mayor complejo religioso del mundo",
+        "summary": "Núcleo de una megaciudad preindustrial de 1.000 km² revelada por LiDAR, dotada de embalses (barays) y canales para gestionar el régimen monzónico.",
+        "source": "Evans, D. et al. (2013). Uncovering archaeological landscapes at Angkor using lidar. PNAS, 110(31), 12595-12600.",
+        "doi": "10.1073/pnas.1306539110",
+        "view": {
+          "center": [
+            13.4125,
+            103.867
+          ],
+          "zoom": 8
+        },
+        "i18n": {
+          "name": {
+            "es": "Angkor Wat y Ciudad Hidráulica Jemer",
+            "fr": "Angkor Vat et Cité Hydraulique Khmère",
+            "en": "Angkor Wat & Khmer Hydraulic City"
+          },
+          "location": {
+            "es": "Siem Reap, Camboya",
+            "fr": "Siem Reap, Cambodge",
+            "en": "Siem Reap, Cambodia"
+          },
+          "period": {
+            "es": "Siglo XII d.C. (Imperio Jemer)",
+            "fr": "XIIe siècle apr. J.-C. (Empire Khmer)",
+            "en": "12th Century CE (Khmer Empire)"
+          },
+          "metric": {
+            "es": "162,6 hectáreas · Mayor complejo religioso del mundo",
+            "fr": "162,6 hectares · Plus grand complexe religieux au monde",
+            "en": "162.6 hectares · Largest religious monument on Earth"
+          },
+          "summary": {
+            "es": "Núcleo de una megaciudad preindustrial de 1.000 km² revelada por LiDAR, dotada de embalses (barays) y canales para gestionar el régimen monzónico.",
+            "fr": "Cœur d'une mégapole préindustrielle de 1 000 km² révélée par LiDAR, dotée de réservoirs (barays) régulant la mousson.",
+            "en": "Core of a 1,000 km² pre-industrial megacity revealed by LiDAR, equipped with massive reservoirs (barays) to manage monsoon floods."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.867,
+          13.4125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "petra",
+        "category": "ancient_arch",
+        "subcategory": "arch_monuments",
+        "name": "Petra (Arquitectura Rupestre e Hidráulica Nabatea)",
+        "location": "Gobernación de Ma'an, Jordania",
+        "period": "~300 a.C. – 106 d.C. (Reino Nabateo)",
+        "metric": "Fachadas talladas en arenisca (Al-Khazneh, 40 m) y tuberías presurizadas",
+        "summary": "Los nabateos transformaron un cañón desértico en un oasis urbano mediante presas de retención, cisternas subterráneas y conducciones cerámicas de alta eficiencia.",
+        "source": "Ortloff, C. R. (2005). The Water Supply and Distribution System of the Nabataean City of Petra. Cambridge Archaeological Journal.",
+        "doi": "10.1017/S0959774305000053",
+        "view": {
+          "center": [
+            30.3285,
+            35.4444
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Petra (Arquitectura Rupestre e Hidráulica Nabatea)",
+            "fr": "Pétra (Architecture Rupestre et Hydraulique Nabatéenne)",
+            "en": "Petra (Nabataean Rock-Cut & Hydraulic Engineering)"
+          },
+          "location": {
+            "es": "Gobernación de Ma'an, Jordania",
+            "fr": "Gouvernorat de Ma'an, Jordanie",
+            "en": "Ma'an Governorate, Jordan"
+          },
+          "period": {
+            "es": "~300 a.C. – 106 d.C. (Reino Nabateo)",
+            "fr": "~300 av. J.-C. – 106 apr. J.-C. (Royaume Nabatéen)",
+            "en": "~300 BCE – 106 CE (Nabataean Kingdom)"
+          },
+          "metric": {
+            "es": "Fachadas talladas en arenisca (Al-Khazneh, 40 m) y tuberías presurizadas",
+            "fr": "Façades taillées dans le grès (40 m) et conduites sous pression",
+            "en": "Sandstone rock-cut facades (40 m) & pressurized ceramic pipelines"
+          },
+          "summary": {
+            "es": "Los nabateos transformaron un cañón desértico en un oasis urbano mediante presas de retención, cisternas subterráneas y conducciones cerámicas de alta eficiencia.",
+            "fr": "Les Nabatéens ont transformé un canyon désertique en oasis urbaine grâce à des barrages, citernes et conduites en céramique.",
+            "en": "The Nabataeans transformed a desert canyon into an urban oasis via flash-flood dams, subterranean cisterns, and ceramic pipelines."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.4444,
+          30.3285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "borobudur",
+        "category": "ancient_arch",
+        "subcategory": "arch_monuments",
+        "name": "Templo de Borobudur (Mandala Arquitectónico)",
+        "location": "Magelang, Java Central, Indonesia",
+        "period": "Siglo IX d.C. (Dinastía Sailendra)",
+        "metric": "2 millones de bloques de andesita volcánica sin mortero · 504 estatuas",
+        "summary": "Construido sobre una colina natural con piedra volcánica encajada a hueso y un sistema de 100 gárgolas de drenaje para resistir las lluvias tropicales de Java.",
+        "source": "UNESCO World Heritage Centre — Borobudur Temple Compounds (Ref. 592).",
+        "view": {
+          "center": [
+            -7.6079,
+            110.2038
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Templo de Borobudur (Mandala Arquitectónico)",
+            "fr": "Temple de Borobudur (Mandala Architectural)",
+            "en": "Borobudur Temple (Architectural Mandala)"
+          },
+          "location": {
+            "es": "Magelang, Java Central, Indonesia",
+            "fr": "Magelang, Java Central, Indonésie",
+            "en": "Magelang, Central Java, Indonesia"
+          },
+          "period": {
+            "es": "Siglo IX d.C. (Dinastía Sailendra)",
+            "fr": "IXe siècle apr. J.-C. (Dynastie Sailendra)",
+            "en": "9th Century CE (Sailendra Dynasty)"
+          },
+          "metric": {
+            "es": "2 millones de bloques de andesita volcánica sin mortero · 504 estatuas",
+            "fr": "2 millions de blocs d'andésite volcanique sans mortier · 504 statues",
+            "en": "2 million interlocking volcanic andesite blocks · 504 statues"
+          },
+          "summary": {
+            "es": "Construido sobre una colina natural con piedra volcánica encajada a hueso y un sistema de 100 gárgolas de drenaje para resistir las lluvias tropicales de Java.",
+            "fr": "Bâti en pierre volcanique emboîtée sans mortier avec un système de 100 gargouilles de drainage contre les pluies tropicales.",
+            "en": "Built of interlocking volcanic stone without mortar, incorporating 100 drainage gargoyles to withstand Java's torrential rains."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          110.2038,
+          -7.6079
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "upano-lidar",
+        "category": "ancient_arch",
+        "subcategory": "arch_lidar",
+        "name": "Ciudades Jardín del Valle de Upano (LiDAR)",
+        "location": "Alta Amazonía, Morona Santiago, Ecuador",
+        "period": "~500 a.C. – 600 d.C. (Descubrimiento 2024)",
+        "metric": ">6.000 plataformas de tierra y calzadas rectas de hasta 20 km",
+        "summary": "El escaneo láser aerotransportado (LiDAR) atravesó el dosel selvático revelando el urbanismo agrario más antiguo y extenso conocido en la Amazonía.",
+        "source": "Rostain, S. et al. (2024). Two thousand years of garden urbanism in the Upper Amazon. Science, 383(6679), 183-189.",
+        "doi": "10.1126/science.adi6317",
+        "view": {
+          "center": [
+            -2.26,
+            -78.12
+          ],
+          "zoom": 8
+        },
+        "i18n": {
+          "name": {
+            "es": "Ciudades Jardín del Valle de Upano (LiDAR)",
+            "fr": "Cités-Jardins de la Vallée de l'Upano (LiDAR)",
+            "en": "Upano Valley Garden Cities (LiDAR)"
+          },
+          "location": {
+            "es": "Alta Amazonía, Morona Santiago, Ecuador",
+            "fr": "Haute Amazonie, Morona Santiago, Équateur",
+            "en": "Upper Amazon, Morona Santiago, Ecuador"
+          },
+          "period": {
+            "es": "~500 a.C. – 600 d.C. (Descubrimiento 2024)",
+            "fr": "~500 av. J.-C. – 600 apr. J.-C. (Découverte 2024)",
+            "en": "~500 BCE – 600 CE (2024 Discovery)"
+          },
+          "metric": {
+            "es": ">6.000 plataformas de tierra y calzadas rectas de hasta 20 km",
+            "fr": ">6 000 plateformes en terre et chaussées droites jusqu'à 20 km",
+            "en": ">6,000 earthen platforms & straight roads up to 20 km long"
+          },
+          "summary": {
+            "es": "El escaneo láser aerotransportado (LiDAR) atravesó el dosel selvático revelando el urbanismo agrario más antiguo y extenso conocido en la Amazonía.",
+            "fr": "Le balayage laser aéroporté (LiDAR) a percé la canopée révélant le plus ancien urbanisme agraire connu en Amazonie.",
+            "en": "Airborne LiDAR penetrated the forest canopy to uncover the oldest and largest known agrarian urban network in the Amazon."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.12,
+          -2.26
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "casarabe-lidar",
+        "category": "ancient_arch",
+        "subcategory": "arch_lidar",
+        "name": "Urbanismo de la Cultura Casarabe (LiDAR)",
+        "location": "Llanos de Moxos, Beni, Bolivia",
+        "period": "~500 – 1400 d.C. (Descubrimiento 2022)",
+        "metric": "Pirámides escalonadas de tierra de 22 m, canales y calzadas radiales",
+        "summary": "Demostró la existencia de urbanismo complejo de baja densidad con ingeniería hidráulica avanzada en las sabanas estacionalmente inundables de Bolivia.",
+        "source": "Prümers, H. et al. (2022). Lidar reveals pre-Hispanic low-density urbanism in the Bolivian Amazon. Nature, 606, 325-328.",
+        "doi": "10.1038/s41586-022-04780-4",
+        "view": {
+          "center": [
+            -14.85,
+            -64.65
+          ],
+          "zoom": 7
+        },
+        "i18n": {
+          "name": {
+            "es": "Urbanismo de la Cultura Casarabe (LiDAR)",
+            "fr": "Urbanisme de la Culture Casarabe (LiDAR)",
+            "en": "Casarabe Culture Urbanism (LiDAR)"
+          },
+          "location": {
+            "es": "Llanos de Moxos, Beni, Bolivia",
+            "fr": "Llanos de Moxos, Beni, Bolivie",
+            "en": "Llanos de Moxos, Beni, Bolivia"
+          },
+          "period": {
+            "es": "~500 – 1400 d.C. (Descubrimiento 2022)",
+            "fr": "~500 – 1400 apr. J.-C. (Découverte 2022)",
+            "en": "~500 – 1400 CE (2022 Discovery)"
+          },
+          "metric": {
+            "es": "Pirámides escalonadas de tierra de 22 m, canales y calzadas radiales",
+            "fr": "Pyramides à degrés en terre de 22 m, canaux et chaussées radiales",
+            "en": "22 m stepped earthen pyramids, canals & radial causeways"
+          },
+          "summary": {
+            "es": "Demostró la existencia de urbanismo complejo de baja densidad con ingeniería hidráulica avanzada en las sabanas estacionalmente inundables de Bolivia.",
+            "fr": "A démontré l'existence d'un urbanisme complexe à faible densité doté d'une ingénierie hydraulique avancée en Amazonie bolivienne.",
+            "en": "Demonstrated complex low-density urbanism with advanced hydraulic engineering in Bolivia's seasonally flooded savannas."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.65,
+          -14.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "segovia-aqueduct",
+        "category": "ancient_arch",
+        "subcategory": "arch_civil",
+        "name": "Acueducto Romano de Segovia",
+        "location": "Segovia, Castilla y León, España",
+        "period": "Finales siglo I – II d.C. (Trajano)",
+        "metric": "167 arcos · 28,5 m altura · ~20.400 sillares de granito sin argamasa",
+        "summary": "Transporta agua desde la sierra de Guadarrama a lo largo de 15 km manteniendo un gradiente hidráulico constante calculado con precisión topográfica romana.",
+        "source": "UNESCO World Heritage Centre — Old Town of Segovia and its Aqueduct (Ref. 311).",
+        "view": {
+          "center": [
+            40.9481,
+            -4.1177
+          ],
+          "zoom": 11
+        },
+        "i18n": {
+          "name": {
+            "es": "Acueducto Romano de Segovia",
+            "fr": "Aqueduc Romain de Ségovie",
+            "en": "Roman Aqueduct of Segovia"
+          },
+          "location": {
+            "es": "Segovia, Castilla y León, España",
+            "fr": "Ségovie, Castille-et-León, Espagne",
+            "en": "Segovia, Castile and León, Spain"
+          },
+          "period": {
+            "es": "Finales siglo I – II d.C. (Trajano)",
+            "fr": "Fin Ier – IIe siècle apr. J.-C. (Trajan)",
+            "en": "Late 1st – 2nd Century CE (Trajan)"
+          },
+          "metric": {
+            "es": "167 arcos · 28,5 m altura · ~20.400 sillares de granito sin argamasa",
+            "fr": "167 arcs · 28,5 m hauteur · ~20 400 blocs de granit sans mortier",
+            "en": "167 arches · 28.5 m height · ~20,400 dry-stone granite blocks"
+          },
+          "summary": {
+            "es": "Transporta agua desde la sierra de Guadarrama a lo largo de 15 km manteniendo un gradiente hidráulico constante calculado con precisión topográfica romana.",
+            "fr": "Achemine l'eau depuis la sierra de Guadarrama sur 15 km avec une pente hydraulique constante calculée avec précision.",
+            "en": "Conveys water from the Guadarrama mountains over 15 km along a constant hydraulic gradient surveyed with Roman precision."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -4.06,
+            40.91
+          ],
+          [
+            -4.095,
+            40.935
+          ],
+          [
+            -4.1177,
+            40.9481
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pont-du-gard",
+        "category": "ancient_arch",
+        "subcategory": "arch_civil",
+        "name": "Pont du Gard (Acueducto de Nîmes)",
+        "location": "Vers-Pont-du-Gard, Occitania, Francia",
+        "period": "~40 – 60 d.C. (Imperio Romano)",
+        "metric": "48,8 m altura (puente-acueducto romano más alto) · Pendiente 24 cm/km",
+        "summary": "Parte del acueducto de 50 km que abastecía Nemausus (Nîmes) con un desnivel total de apenas 12 metros en todo su recorrido.",
+        "source": "UNESCO World Heritage Centre — Pont du Gard (Roman Aqueduct) (Ref. 344).",
+        "view": {
+          "center": [
+            43.9476,
+            4.535
+          ],
+          "zoom": 11
+        },
+        "i18n": {
+          "name": {
+            "es": "Pont du Gard (Acueducto de Nîmes)",
+            "fr": "Pont du Gard (Aqueduc de Nîmes)",
+            "en": "Pont du Gard (Nîmes Aqueduct)"
+          },
+          "location": {
+            "es": "Vers-Pont-du-Gard, Occitania, Francia",
+            "fr": "Vers-Pont-du-Gard, Occitanie, France",
+            "en": "Vers-Pont-du-Gard, Occitanie, France"
+          },
+          "period": {
+            "es": "~40 – 60 d.C. (Imperio Romano)",
+            "fr": "~40 – 60 apr. J.-C. (Empire Romain)",
+            "en": "~40 – 60 CE (Roman Empire)"
+          },
+          "metric": {
+            "es": "48,8 m altura (puente-acueducto romano más alto) · Pendiente 24 cm/km",
+            "fr": "48,8 m hauteur (plus haut pont-aqueduc romain) · Pente 24 cm/km",
+            "en": "48.8 m height (tallest Roman aqueduct bridge) · 24 cm/km slope"
+          },
+          "summary": {
+            "es": "Parte del acueducto de 50 km que abastecía Nemausus (Nîmes) con un desnivel total de apenas 12 metros en todo su recorrido.",
+            "fr": "Élément de l'aqueduc de 50 km alimentant Nemausus (Nîmes) avec un dénivelé total de seulement 12 mètres.",
+            "en": "Part of the 50 km aqueduct supplying Nemausus (Nîmes) with a total elevation drop of just 12 meters along its entire course."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            4.525,
+            43.952
+          ],
+          [
+            4.535,
+            43.9476
+          ],
+          [
+            4.545,
+            43.943
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "via-appia",
+        "category": "ancient_arch",
+        "subcategory": "arch_civil",
+        "name": "Vía Apia (Regina Viarum — Calzada Romana)",
+        "location": "Roma a Brindisi, Italia",
+        "period": "312 a.C. (Apio Claudio Ciego)",
+        "metric": "~540 km · Cimentación multicapa drenante con losas de basalto",
+        "summary": "Prototipo de la ingeniería viaria romana: cimentación profunda en estratos (statumen, rudus, nucleus, pavimentum) con peralte convexo para evacuar el agua de lluvia.",
+        "source": "UNESCO World Heritage Centre — Via Appia. Regina Viarum (Ref. 1708).",
+        "view": {
+          "center": [
+            41.26,
+            14.5
+          ],
+          "zoom": 6
+        },
+        "i18n": {
+          "name": {
+            "es": "Vía Apia (Regina Viarum — Calzada Romana)",
+            "fr": "Voie Appienne (Regina Viarum — Chaussée Romaine)",
+            "en": "Appian Way (Regina Viarum — Roman Road)"
+          },
+          "location": {
+            "es": "Roma a Brindisi, Italia",
+            "fr": "Rome à Brindisi, Italie",
+            "en": "Rome to Brindisi, Italy"
+          },
+          "period": {
+            "es": "312 a.C. (Apio Claudio Ciego)",
+            "fr": "312 av. J.-C. (Appius Claudius Caecus)",
+            "en": "312 BCE (Appius Claudius Caecus)"
+          },
+          "metric": {
+            "es": "~540 km · Cimentación multicapa drenante con losas de basalto",
+            "fr": "~540 km · Fondation multicouche drainante en dalles de basalte",
+            "en": "~540 km · Multi-layered drained roadbed with basalt paving"
+          },
+          "summary": {
+            "es": "Prototipo de la ingeniería viaria romana: cimentación profunda en estratos (statumen, rudus, nucleus, pavimentum) con peralte convexo para evacuar el agua de lluvia.",
+            "fr": "Prototype du génie routier romain : fondation profonde en strates avec profil bombé pour l'évacuation des eaux de pluie.",
+            "en": "Prototype of Roman highway engineering: deep stratified foundations with cambered basalt paving to shed rainwater."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            12.513,
+            41.86
+          ],
+          [
+            13.59,
+            41.26
+          ],
+          [
+            15.78,
+            40.98
+          ],
+          [
+            17.9417,
+            40.6383
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "great-wall-china",
+        "category": "ancient_arch",
+        "subcategory": "arch_civil",
+        "name": "Gran Muralla China (Sistema Ming)",
+        "location": "Norte de China (Jiayuguan – Shanhaiguan)",
+        "period": "Siglo VII a.C. – XVII d.C.",
+        "metric": "21.196 km de longitud acumulada · Mortero de cal y arroz glutinoso",
+        "summary": "La mayor estructura lineal construida por el ser humano, empleando mortero orgánico-inorgánico de amilopectina y cal de extraordinaria resistencia sísmica.",
+        "source": "Yang, F. et al. (2010). Sticky Rice-Lime Mortar: Ancient Chinese Building Material. Accounts of Chemical Research.",
+        "doi": "10.1021/ar9001944",
+        "view": {
+          "center": [
+            40.3598,
+            116.0169
+          ],
+          "zoom": 5
+        },
+        "i18n": {
+          "name": {
+            "es": "Gran Muralla China (Sistema Ming)",
+            "fr": "Grande Muraille de Chine (Système Ming)",
+            "en": "Great Wall of China (Ming System)"
+          },
+          "location": {
+            "es": "Norte de China (Jiayuguan – Shanhaiguan)",
+            "fr": "Nord de la Chine (Jiayuguan – Shanhaiguan)",
+            "en": "Northern China (Jiayuguan – Shanhaiguan)"
+          },
+          "period": {
+            "es": "Siglo VII a.C. – XVII d.C.",
+            "fr": "VIIe siècle av. J.-C. – XVIIe siècle apr. J.-C.",
+            "en": "7th Century BCE – 17th Century CE"
+          },
+          "metric": {
+            "es": "21.196 km de longitud acumulada · Mortero de cal y arroz glutinoso",
+            "fr": "21 196 km de longueur cumulée · Mortier de chaux et riz gluant",
+            "en": "21,196 km cumulative length · Sticky-rice lime mortar"
+          },
+          "summary": {
+            "es": "La mayor estructura lineal construida por el ser humano, empleando mortero orgánico-inorgánico de amilopectina y cal de extraordinaria resistencia sísmica.",
+            "fr": "La plus grande structure linéaire bâtie par l'homme, utilisant un mortier à la chaux et au riz gluant d'une résistance exceptionnelle.",
+            "en": "The longest linear structure built by humankind, utilizing high-strength amylopectin-lime mortar along Eurasian steppe ridgelines."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.288,
+            39.8015
+          ],
+          [
+            105.17,
+            37.56
+          ],
+          [
+            111.45,
+            40.12
+          ],
+          [
+            116.0169,
+            40.3598
+          ],
+          [
+            117.243,
+            40.676
+          ],
+          [
+            119.796,
+            40.008
+          ]
+        ]
+      }
+    }
+  ]
+}

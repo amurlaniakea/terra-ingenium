@@ -1,1 +1,1221 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"atacama-desert","name":"Desierto de Atacama","country":"Chile","period":"Mioceno - Actualidad","category":"geography","summary":"Desierto costero hiperárido entre los Andes y la cordillera de la Costa con extrema sequedad atmosférica."},"geometry":{"type":"Point","coordinates":[-69.2,-24.5]}},{"type":"Feature","properties":{"id":"mariana-trench","name":"Fosa de las Marianas","country":"Océano Pacífico Occidental","period":"Cenozoico - Actualidad","category":"geography","summary":"Fosa oceánica más profunda conocida de la Tierra, alcanzando cerca de 11.000 m en el abismo Challenger."},"geometry":{"type":"Point","coordinates":[142.2,11.35]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "amazon-river",
+        "category": "physical_geo",
+        "subcategory": "geo_rivers",
+        "name": "Río Amazonas",
+        "location": "Perú, Colombia, Brasil",
+        "period": "Mioceno (~11 Ma) – Presente",
+        "metric": "Caudal medio: 209.000 m³/s (~20 % del agua dulce fluvial global)",
+        "summary": "Con una cuenca de 7,05 millones de km², descarga más agua en el Atlántico que los siete siguientes ríos más caudalosos combinados.",
+        "source": "Latrubesse, E. M. et al. (2017). Damming the rivers of the Amazon basin. Nature, 546, 363-369.",
+        "doi": "10.1038/nature22333",
+        "view": {
+          "center": [
+            -3.13,
+            -60.02
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Río Amazonas",
+            "fr": "Fleuve Amazone",
+            "en": "Amazon River"
+          },
+          "location": {
+            "es": "Perú, Colombia, Brasil",
+            "fr": "Pérou, Colombie, Brésil",
+            "en": "Peru, Colombia, Brazil"
+          },
+          "period": {
+            "es": "Mioceno (~11 Ma) – Presente",
+            "fr": "Miocène (~11 Ma) – Présent",
+            "en": "Miocene (~11 Ma) – Present"
+          },
+          "metric": {
+            "es": "Caudal medio: 209.000 m³/s (~20 % del agua dulce fluvial global)",
+            "fr": "Débit moyen : 209 000 m³/s (~20 % de l'eau douce fluviale mondiale)",
+            "en": "Mean discharge: 209,000 m³/s (~20% of global riverine freshwater)"
+          },
+          "summary": {
+            "es": "Con una cuenca de 7,05 millones de km², descarga más agua en el Atlántico que los siete siguientes ríos más caudalosos combinados.",
+            "fr": "Avec un bassin de 7,05 millions de km², il déverse plus d'eau dans l'Atlantique que les sept fleuves suivants réunis.",
+            "en": "Draining a 7.05 million km² basin, it discharges more water into the Atlantic than the next seven largest rivers combined."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -71.69,
+            -15.51
+          ],
+          [
+            -73.25,
+            -4.45
+          ],
+          [
+            -69.94,
+            -4.22
+          ],
+          [
+            -60.02,
+            -3.13
+          ],
+          [
+            -54.7,
+            -2.42
+          ],
+          [
+            -49.5,
+            -0.5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "nile-river",
+        "category": "physical_geo",
+        "subcategory": "geo_rivers",
+        "name": "Río Nilo",
+        "location": "África Oriental y Nororiental (11 países)",
+        "period": "Oligoceno (~30 Ma) – Presente",
+        "metric": "6.650 km longitud · Cuenca de 3,25 millones de km²",
+        "summary": "Río alóctono que cruza el desierto del Sáhara alimentado por las lluvias monzónicas de Etiopía (Nilo Azul) y África Ecuatorial (Nilo Blanco).",
+        "source": "Faccenna, C. et al. (2019). Role of dynamic topography in sustaining the Nile River over 30 million years. Nature Geoscience, 12.",
+        "doi": "10.1038/s41561-019-0472-x",
+        "view": {
+          "center": [
+            15.6,
+            32.53
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Río Nilo",
+            "fr": "Fleuve Nil",
+            "en": "Nile River"
+          },
+          "location": {
+            "es": "África Oriental y Nororiental (11 países)",
+            "fr": "Afrique Orientale et Nord-Orientale (11 pays)",
+            "en": "East & Northeast Africa (11 nations)"
+          },
+          "period": {
+            "es": "Oligoceno (~30 Ma) – Presente",
+            "fr": "Oligocène (~30 Ma) – Présent",
+            "en": "Oligocene (~30 Ma) – Present"
+          },
+          "metric": {
+            "es": "6.650 km longitud · Cuenca de 3,25 millones de km²",
+            "fr": "6 650 km longueur · Bassin de 3,25 millions de km²",
+            "en": "6,650 km length · 3.25 million km² basin"
+          },
+          "summary": {
+            "es": "Río alóctono que cruza el desierto del Sáhara alimentado por las lluvias monzónicas de Etiopía (Nilo Azul) y África Ecuatorial (Nilo Blanco).",
+            "fr": "Fleuve allochtone traversant le Sahara grâce aux pluies de mousson d'Éthiopie (Nil Bleu) et d'Afrique équatoriale (Nil Blanc).",
+            "en": "Allochthonous river crossing the Sahara sustained by monsoon rains in Ethiopia (Blue Nile) and Equatorial Africa (White Nile)."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            32.58,
+            0.42
+          ],
+          [
+            31.58,
+            4.85
+          ],
+          [
+            32.53,
+            15.6
+          ],
+          [
+            32.88,
+            24.08
+          ],
+          [
+            31.23,
+            30.04
+          ],
+          [
+            30.9,
+            31.45
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yangtze-river",
+        "category": "physical_geo",
+        "subcategory": "geo_rivers",
+        "name": "Río Yangtsé (Chang Jiang)",
+        "location": "China (Meseta Tibetana a Shanghái)",
+        "period": "Cuaternario – Presente",
+        "metric": "6.300 km · Río más largo de Eurasia · >450 millones hab. en cuenca",
+        "summary": "Principal arteria fluvial de Asia, desciende más de 5.000 metros desde los glaciares tibetanos hasta el mar de China Oriental.",
+        "source": "Natural Earth 1:10m Rivers + Lake Centerlines.",
+        "view": {
+          "center": [
+            30.59,
+            114.3
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Río Yangtsé (Chang Jiang)",
+            "fr": "Fleuve Yangtsé (Chang Jiang)",
+            "en": "Yangtze River (Chang Jiang)"
+          },
+          "location": {
+            "es": "China (Meseta Tibetana a Shanghái)",
+            "fr": "Chine (Plateau Tibétain à Shanghai)",
+            "en": "China (Tibetan Plateau to Shanghai)"
+          },
+          "period": {
+            "es": "Cuaternario – Presente",
+            "fr": "Quaternaire – Présent",
+            "en": "Quaternary – Present"
+          },
+          "metric": {
+            "es": "6.300 km · Río más largo de Eurasia · >450 millones hab. en cuenca",
+            "fr": "6 300 km · Plus long fleuve d'Eurasie · >450 millions hab.",
+            "en": "6,300 km · Longest river in Eurasia · >450 million basin pop."
+          },
+          "summary": {
+            "es": "Principal arteria fluvial de Asia, desciende más de 5.000 metros desde los glaciares tibetanos hasta el mar de China Oriental.",
+            "fr": "Principale artère fluviale d'Asie, descendant de plus de 5 000 m depuis les glaciers tibétains jusqu'à la mer de Chine orientale.",
+            "en": "Asia's premier river artery, descending over 5,000 meters from Tibetan glaciers to the East China Sea."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            91.1,
+            33.4
+          ],
+          [
+            99.1,
+            28.5
+          ],
+          [
+            106.55,
+            29.56
+          ],
+          [
+            111,
+            30.82
+          ],
+          [
+            114.3,
+            30.59
+          ],
+          [
+            121.8,
+            31.35
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mississippi-river",
+        "category": "physical_geo",
+        "subcategory": "geo_rivers",
+        "name": "Sistema Fluvial Misisipi-Misuri",
+        "location": "Estados Unidos (Norteamérica)",
+        "period": "Cuaternario – Presente",
+        "metric": "6.275 km (con Misuri) · Drena el 41 % de EE. UU. continental",
+        "summary": "Red de navegación interior más extensa de América del Norte, clave en el transporte agrícola y la formación del delta de Luisiana.",
+        "source": "Natural Earth 1:10m Physical Vectors.",
+        "view": {
+          "center": [
+            36.5,
+            -90.5
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Sistema Fluvial Misisipi-Misuri",
+            "fr": "Système Fluvial Mississippi-Missouri",
+            "en": "Mississippi-Missouri River System"
+          },
+          "location": {
+            "es": "Estados Unidos (Norteamérica)",
+            "fr": "États-Unis (Amérique du Nord)",
+            "en": "United States (North America)"
+          },
+          "period": {
+            "es": "Cuaternario – Presente",
+            "fr": "Quaternaire – Présent",
+            "en": "Quaternary – Present"
+          },
+          "metric": {
+            "es": "6.275 km (con Misuri) · Drena el 41 % de EE. UU. continental",
+            "fr": "6 275 km (avec Missouri) · Draine 41 % des États-Unis",
+            "en": "6,275 km (with Missouri) · Drains 41% of contiguous US"
+          },
+          "summary": {
+            "es": "Red de navegación interior más extensa de América del Norte, clave en el transporte agrícola y la formación del delta de Luisiana.",
+            "fr": "Plus vaste réseau de navigation intérieure d'Amérique du Nord, essentiel au transport agricole et au delta de Louisiane.",
+            "en": "North America's largest inland navigation network, vital for agricultural transport and the Louisiana bird-foot delta."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -95.2,
+            47.23
+          ],
+          [
+            -90.19,
+            38.62
+          ],
+          [
+            -90.05,
+            35.14
+          ],
+          [
+            -91.18,
+            30.45
+          ],
+          [
+            -89.25,
+            29.15
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "congo-river",
+        "category": "physical_geo",
+        "subcategory": "geo_rivers",
+        "name": "Río Congo (Río Más Profundo del Mundo)",
+        "location": "República Democrática del Congo / Rep. del Congo",
+        "period": "Cenozoico – Presente",
+        "metric": ">220 m de profundidad en gargantas inferiores · 41.200 m³/s caudal",
+        "summary": "Único gran río que cruza dos veces el ecuador, manteniendo un caudal notablemente constante durante todo el año gracias a las lluvias alternas de ambos hemisferios.",
+        "source": "Runge, J. (2007). The Congo River, Central Africa. Large Rivers: Geomorphology and Management, Wiley.",
+        "doi": "10.1002/9780470723722.ch14",
+        "view": {
+          "center": [
+            -1.5,
+            20
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Río Congo (Río Más Profundo del Mundo)",
+            "fr": "Fleuve Congo (Fleuve le Plus Profond au Monde)",
+            "en": "Congo River (World's Deepest River)"
+          },
+          "location": {
+            "es": "República Democrática del Congo / Rep. del Congo",
+            "fr": "République Démocratique du Congo / Rép. du Congo",
+            "en": "Democratic Republic of the Congo / Rep. of Congo"
+          },
+          "period": {
+            "es": "Cenozoico – Presente",
+            "fr": "Cénozoïque – Présent",
+            "en": "Cenozoic – Present"
+          },
+          "metric": {
+            "es": ">220 m de profundidad en gargantas inferiores · 41.200 m³/s caudal",
+            "fr": ">220 m de profondeur dans les gorges · 41 200 m³/s débit",
+            "en": ">220 m depth in lower gorges · 41,200 m³/s discharge"
+          },
+          "summary": {
+            "es": "Único gran río que cruza dos veces el ecuador, manteniendo un caudal notablemente constante durante todo el año gracias a las lluvias alternas de ambos hemisferios.",
+            "fr": "Seul grand fleuve traversant deux fois l'équateur, conservant un débit régulier grâce aux pluies alternées des deux hémisphères.",
+            "en": "Only major river crossing the equator twice, maintaining remarkably steady discharge year-round from alternating hemispheric rains."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            27.5,
+            -10.5
+          ],
+          [
+            25.19,
+            0.51
+          ],
+          [
+            18.26,
+            0.04
+          ],
+          [
+            15.26,
+            -4.32
+          ],
+          [
+            12.45,
+            -6.05
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "amazon-rainforest",
+        "category": "physical_geo",
+        "subcategory": "geo_forests",
+        "name": "Bioma de la Selva Amazónica",
+        "location": "Sudamérica Ecuatorial (9 países)",
+        "period": "Eoceno (~55 Ma) – Presente",
+        "metric": "~5,5 millones km² · ~390.000 millones de árboles · 'Ríos voladores'",
+        "summary": "Mayor selva tropical del mundo; recicla millones de toneladas de vapor de agua mediante evapotranspiración e irriga el centro-sur de Sudamérica.",
+        "source": "ter Steege, H. et al. (2013). Hyperdominance in the Amazonian Tree Flora. Science, 342(6156).",
+        "doi": "10.1126/science.1243092",
+        "view": {
+          "center": [
+            -4.5,
+            -63
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Bioma de la Selva Amazónica",
+            "fr": "Biome de la Forêt Amazonienne",
+            "en": "Amazon Rainforest Biome"
+          },
+          "location": {
+            "es": "Sudamérica Ecuatorial (9 países)",
+            "fr": "Amérique du Sud Équatoriale (9 pays)",
+            "en": "Equatorial South America (9 nations)"
+          },
+          "period": {
+            "es": "Eoceno (~55 Ma) – Presente",
+            "fr": "Éocène (~55 Ma) – Présent",
+            "en": "Eocene (~55 Ma) – Present"
+          },
+          "metric": {
+            "es": "~5,5 millones km² · ~390.000 millones de árboles · 'Ríos voladores'",
+            "fr": "~5,5 millions km² · ~390 milliards d'arbres · « Rivières volantes »",
+            "en": "~5.5 million km² · ~390 billion trees · 'Flying rivers'"
+          },
+          "summary": {
+            "es": "Mayor selva tropical del mundo; recicla millones de toneladas de vapor de agua mediante evapotranspiración e irriga el centro-sur de Sudamérica.",
+            "fr": "Plus grande forêt tropicale au monde ; recycle des millions de tonnes de vapeur d'eau par évapotranspiration.",
+            "en": "Earth's largest tropical rainforest; recycles millions of tons of water vapor via evapotranspiration to irrigate South America."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -77,
+              2
+            ],
+            [
+              -65,
+              4.5
+            ],
+            [
+              -52,
+              1.5
+            ],
+            [
+              -48,
+              -3.5
+            ],
+            [
+              -55,
+              -12.5
+            ],
+            [
+              -68,
+              -13
+            ],
+            [
+              -75.5,
+              -7
+            ],
+            [
+              -77,
+              2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "congo-rainforest",
+        "category": "physical_geo",
+        "subcategory": "geo_forests",
+        "name": "Selva Tropical de la Cuenca del Congo",
+        "location": "África Central (6 países)",
+        "period": "Cenozoico – Presente",
+        "metric": "Segunda mayor selva tropical (~2 millones km²) · Turberas de Cuvette Centrale",
+        "summary": "Alberga el mayor complejo de turberas tropicales del mundo (145.500 km²), que almacena alrededor de 30.000 millones de toneladas de carbono.",
+        "source": "Dargie, G. C. et al. (2017). Age, extent and carbon storage of the central Congo Basin peatland complex. Nature, 542, 86-90.",
+        "doi": "10.1038/nature21048",
+        "view": {
+          "center": [
+            -0.5,
+            20
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Selva Tropical de la Cuenca del Congo",
+            "fr": "Forêt Tropicale du Bassin du Congo",
+            "en": "Congo Basin Tropical Rainforest"
+          },
+          "location": {
+            "es": "África Central (6 países)",
+            "fr": "Afrique Centrale (6 pays)",
+            "en": "Central Africa (6 nations)"
+          },
+          "period": {
+            "es": "Cenozoico – Presente",
+            "fr": "Cénozoïque – Présent",
+            "en": "Cenozoic – Present"
+          },
+          "metric": {
+            "es": "Segunda mayor selva tropical (~2 millones km²) · Turberas de Cuvette Centrale",
+            "fr": "Deuxième forêt tropicale (~2 millions km²) · Tourbières de Cuvette Centrale",
+            "en": "Second-largest rainforest (~2 million km²) · Cuvette Centrale peatlands"
+          },
+          "summary": {
+            "es": "Alberga el mayor complejo de turberas tropicales del mundo (145.500 km²), que almacena alrededor de 30.000 millones de toneladas de carbono.",
+            "fr": "Abrite le plus grand complexe de tourbières tropicales au monde (145 500 km²), stockant ~30 milliards de tonnes de carbone.",
+            "en": "Houses the world's largest tropical peatland complex (145,500 km²), storing roughly 30 billion metric tons of carbon."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11,
+              3.5
+            ],
+            [
+              27,
+              3.5
+            ],
+            [
+              28.5,
+              -4.5
+            ],
+            [
+              14,
+              -5
+            ],
+            [
+              11,
+              3.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "borneo-rainforest",
+        "category": "physical_geo",
+        "subcategory": "geo_forests",
+        "name": "Selva Tropical de Borneo (Sondalandia)",
+        "location": "Indonesia, Malasia, Brunéi",
+        "period": "Eoceno (~130 Ma de historia evolutiva)",
+        "metric": "Mayor densidad de árboles dipterocarpáceos (>70 m de altura)",
+        "summary": "Uno de los puntos calientes de biodiversidad más ricos del planeta, con árboles tropicales que superan los 90 metros de altura en Sabah.",
+        "source": "Shenkin, A. et al. (2019). The World's Tallest Tropical Tree in Three Dimensions. Frontiers in Forests and Global Change.",
+        "doi": "10.3389/ffgc.2019.00032",
+        "view": {
+          "center": [
+            1,
+            114
+          ],
+          "zoom": 5
+        },
+        "i18n": {
+          "name": {
+            "es": "Selva Tropical de Borneo (Sondalandia)",
+            "fr": "Forêt Tropicale de Bornéo (Sondaland)",
+            "en": "Borneo Tropical Rainforest (Sundaland)"
+          },
+          "location": {
+            "es": "Indonesia, Malasia, Brunéi",
+            "fr": "Indonésie, Malaisie, Brunei",
+            "en": "Indonesia, Malaysia, Brunei"
+          },
+          "period": {
+            "es": "Eoceno (~130 Ma de historia evolutiva)",
+            "fr": "Éocène (~130 Ma d'histoire évolutive)",
+            "en": "Eocene (~130 Ma evolutionary continuity)"
+          },
+          "metric": {
+            "es": "Mayor densidad de árboles dipterocarpáceos (>70 m de altura)",
+            "fr": "Plus forte densité d'arbres diptérocarpacées (>70 m de haut)",
+            "en": "Highest density of dipterocarp trees (>70 m canopy height)"
+          },
+          "summary": {
+            "es": "Uno de los puntos calientes de biodiversidad más ricos del planeta, con árboles tropicales que superan los 90 metros de altura en Sabah.",
+            "fr": "L'un des points chauds de biodiversité les plus riches de la planète, avec des arbres dépassant 90 mètres de hauteur.",
+            "en": "One of Earth's richest biodiversity hotspots, featuring tropical trees exceeding 90 meters in height in Sabah."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              109.2,
+              1.5
+            ],
+            [
+              116.5,
+              6.5
+            ],
+            [
+              118.5,
+              1
+            ],
+            [
+              115,
+              -3.5
+            ],
+            [
+              110.5,
+              -2.5
+            ],
+            [
+              109.2,
+              1.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "boreal-taiga",
+        "category": "physical_geo",
+        "subcategory": "geo_forests",
+        "name": "Taiga Boreal Euroasiática",
+        "location": "Escandinavia y Siberia (Rusia)",
+        "period": "Holoceno (~11.700 años – Presente)",
+        "metric": "Mayor bioma forestal continuo de la Tierra · Sumidero clave de carbono",
+        "summary": "Dominada por coníferas resistentes al frío extremo, sus suelos helados y turberas almacenan más carbono que toda la atmósfera terrestre.",
+        "source": "Crowther, T. W. et al. (2015). Mapping tree density at a global scale. Nature, 525, 201-205.",
+        "doi": "10.1038/nature14967",
+        "view": {
+          "center": [
+            62,
+            88
+          ],
+          "zoom": 3
+        },
+        "i18n": {
+          "name": {
+            "es": "Taiga Boreal Euroasiática",
+            "fr": "Taïga Boréale Eurasienne",
+            "en": "Eurasian Boreal Taiga"
+          },
+          "location": {
+            "es": "Escandinavia y Siberia (Rusia)",
+            "fr": "Scandinavie et Sibérie (Russie)",
+            "en": "Scandinavia & Siberia (Russia)"
+          },
+          "period": {
+            "es": "Holoceno (~11.700 años – Presente)",
+            "fr": "Holocène (~11 700 ans – Présent)",
+            "en": "Holocene (~11,700 years – Present)"
+          },
+          "metric": {
+            "es": "Mayor bioma forestal continuo de la Tierra · Sumidero clave de carbono",
+            "fr": "Plus grand biome forestier continu · Puits majeur de carbone",
+            "en": "Largest continuous forest biome · Major terrestrial carbon sink"
+          },
+          "summary": {
+            "es": "Dominada por coníferas resistentes al frío extremo, sus suelos helados y turberas almacenan más carbono que toda la atmósfera terrestre.",
+            "fr": "Dominée par des conifères résistants au froid extrême, ses tourbières stockent plus de carbone que toute l'atmosphère.",
+            "en": "Dominated by cold-hardy conifers, its peatlands and permafrost soils store more carbon than the entire atmosphere."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25,
+              60
+            ],
+            [
+              60,
+              56
+            ],
+            [
+              105,
+              54
+            ],
+            [
+              140,
+              55
+            ],
+            [
+              142,
+              67
+            ],
+            [
+              95,
+              68
+            ],
+            [
+              45,
+              66
+            ],
+            [
+              25,
+              60
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sahara-desert",
+        "category": "physical_geo",
+        "subcategory": "geo_deserts",
+        "name": "Desierto del Sáhara",
+        "location": "Norte de África (11 países)",
+        "period": "Plioceno (~4,5 Ma) – Presente",
+        "metric": "9,2 millones km² · Mayor desierto cálido del mundo",
+        "summary": "La depresión de Bodélé en Chad exporta ~180 millones de toneladas anuales de polvo mineral rico en fósforo que fertiliza la selva amazónica a través del Atlántico.",
+        "source": "Yu, H. et al. (2015). The fertilizing role of African dust in the Amazon rainforest. Geophysical Research Letters, 42(6).",
+        "doi": "10.1002/2015GL063040",
+        "view": {
+          "center": [
+            24,
+            11
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Desierto del Sáhara",
+            "fr": "Désert du Sahara",
+            "en": "Sahara Desert"
+          },
+          "location": {
+            "es": "Norte de África (11 países)",
+            "fr": "Afrique du Nord (11 pays)",
+            "en": "North Africa (11 nations)"
+          },
+          "period": {
+            "es": "Plioceno (~4,5 Ma) – Presente",
+            "fr": "Pliocène (~4,5 Ma) – Présent",
+            "en": "Pliocene (~4.5 Ma) – Present"
+          },
+          "metric": {
+            "es": "9,2 millones km² · Mayor desierto cálido del mundo",
+            "fr": "9,2 millions km² · Plus grand désert chaud du monde",
+            "en": "9.2 million km² · World's largest hot desert"
+          },
+          "summary": {
+            "es": "La depresión de Bodélé en Chad exporta ~180 millones de toneladas anuales de polvo mineral rico en fósforo que fertiliza la selva amazónica a través del Atlántico.",
+            "fr": "La dépression du Bodélé exporte ~180 millions de tonnes par an de poussières riches en phosphore fertilisant l'Amazonie.",
+            "en": "Chad's Bodélé Depression exports ~180 million tons/yr of phosphorus-rich dust across the Atlantic to fertilize the Amazon rainforest."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -16,
+              21
+            ],
+            [
+              -12,
+              30
+            ],
+            [
+              10,
+              33
+            ],
+            [
+              32,
+              30
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              25,
+              16
+            ],
+            [
+              0,
+              16.5
+            ],
+            [
+              -16,
+              21
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "arabian-desert",
+        "category": "physical_geo",
+        "subcategory": "geo_deserts",
+        "name": "Desierto de Arabia (Rub al-Jali / Cuarto Vacío)",
+        "location": "Arabia Saudí, Omán, EAU, Yemen",
+        "period": "Pleistoceno – Holoceno",
+        "metric": "2,3 millones km² · Mayor mar continuo de dunas de arena (erg)",
+        "summary": "El Rub al-Jali ocupa 650.000 km² con dunas estrella de hasta 250 metros de altura, constituyendo uno de los mayores vacíos demográficos de Eurasia.",
+        "source": "Edgell, H. S. (2006). Arabian Deserts: Nature, Origin and Evolution. Springer.",
+        "doi": "10.1007/1-4020-3970-0",
+        "view": {
+          "center": [
+            22,
+            46
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Desierto de Arabia (Rub al-Jali / Cuarto Vacío)",
+            "fr": "Désert d'Arabie (Rub al-Khali / Quart Vide)",
+            "en": "Arabian Desert (Rub' al Khali / Empty Quarter)"
+          },
+          "location": {
+            "es": "Arabia Saudí, Omán, EAU, Yemen",
+            "fr": "Arabie Saoudite, Oman, EAU, Yémen",
+            "en": "Saudi Arabia, Oman, UAE, Yemen"
+          },
+          "period": {
+            "es": "Pleistoceno – Holoceno",
+            "fr": "Pléistocène – Holocène",
+            "en": "Pleistocene – Holocene"
+          },
+          "metric": {
+            "es": "2,3 millones km² · Mayor mar continuo de dunas de arena (erg)",
+            "fr": "2,3 millions km² · Plus grande mer de dunes continue (erg)",
+            "en": "2.3 million km² · Largest continuous sand sea (erg) on Earth"
+          },
+          "summary": {
+            "es": "El Rub al-Jali ocupa 650.000 km² con dunas estrella de hasta 250 metros de altura, constituyendo uno de los mayores vacíos demográficos de Eurasia.",
+            "fr": "Le Rub al-Khali couvre 650 000 km² avec des dunes étoiles atteignant 250 mètres de hauteur.",
+            "en": "The Rub' al Khali spans 650,000 km² with star dunes reaching 250 meters high, forming one of Eurasia's starkest demographic voids."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              37,
+              30
+            ],
+            [
+              48,
+              29
+            ],
+            [
+              55.5,
+              23
+            ],
+            [
+              52,
+              16
+            ],
+            [
+              44,
+              14
+            ],
+            [
+              39,
+              21
+            ],
+            [
+              37,
+              30
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "atacama-desert",
+        "category": "physical_geo",
+        "subcategory": "geo_deserts",
+        "name": "Desierto de Atacama",
+        "location": "Norte de Chile / Sur de Perú",
+        "period": "Mioceno (~15 Ma) – Presente",
+        "metric": "Desierto no polar más árido (<1 mm/año en Yungay)",
+        "summary": "La sombra pluviométrica de los Andes y la corriente fría de Humboldt lo convierten en el principal análogo terrestre de Marte para astrobiología.",
+        "source": "Navarro-González, R. et al. (2003). Mars-Like Soils in the Atacama Desert, Chile. Science, 302(5647).",
+        "doi": "10.1126/science.1089143",
+        "view": {
+          "center": [
+            -23.5,
+            -69.5
+          ],
+          "zoom": 5
+        },
+        "i18n": {
+          "name": {
+            "es": "Desierto de Atacama",
+            "fr": "Désert d'Atacama",
+            "en": "Atacama Desert"
+          },
+          "location": {
+            "es": "Norte de Chile / Sur de Perú",
+            "fr": "Nord du Chili / Sud du Pérou",
+            "en": "Northern Chile / Southern Peru"
+          },
+          "period": {
+            "es": "Mioceno (~15 Ma) – Presente",
+            "fr": "Miocène (~15 Ma) – Présent",
+            "en": "Miocene (~15 Ma) – Present"
+          },
+          "metric": {
+            "es": "Desierto no polar más árido (<1 mm/año en Yungay)",
+            "fr": "Désert non polaire le plus aride (<1 mm/an à Yungay)",
+            "en": "Driest non-polar desert (<1 mm/yr in Yungay core)"
+          },
+          "summary": {
+            "es": "La sombra pluviométrica de los Andes y la corriente fría de Humboldt lo convierten en el principal análogo terrestre de Marte para astrobiología.",
+            "fr": "L'ombre pluviométrique des Andes et le courant froid de Humboldt en font le principal analogue terrestre de Mars.",
+            "en": "Andean rain-shadow and the cold Humboldt Current make it Earth's premier astrobiological analog to Mars."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -70.8,
+              -18.5
+            ],
+            [
+              -68.2,
+              -19
+            ],
+            [
+              -68.8,
+              -27.5
+            ],
+            [
+              -71,
+              -27
+            ],
+            [
+              -70.8,
+              -18.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "antarctica-polar-desert",
+        "category": "physical_geo",
+        "subcategory": "geo_deserts",
+        "name": "Desierto Polar Antártico",
+        "location": "Antártida",
+        "period": "~34 Ma – Presente",
+        "metric": "14,2 millones km² · Mayor desierto de la Tierra · 61 % del agua dulce",
+        "summary": "Al poseer aire gélido incapaz de retener humedad, sus valles secos de McMurdo llevan millones de años sin precipitaciones líquidas significativas.",
+        "source": "Fretwell, P. et al. (2013). Bedmap2: improved ice bed, surface and thickness datasets for Antarctica. The Cryosphere, 7.",
+        "doi": "10.5194/tc-7-375-2013",
+        "view": {
+          "center": [
+            -82,
+            20
+          ],
+          "zoom": 2
+        },
+        "i18n": {
+          "name": {
+            "es": "Desierto Polar Antártico",
+            "fr": "Désert Polaire Antarctique",
+            "en": "Antarctic Polar Desert"
+          },
+          "location": {
+            "es": "Antártida",
+            "fr": "Antarctique",
+            "en": "Antarctica"
+          },
+          "period": {
+            "es": "~34 Ma – Presente",
+            "fr": "~34 Ma – Présent",
+            "en": "~34 Ma – Present"
+          },
+          "metric": {
+            "es": "14,2 millones km² · Mayor desierto de la Tierra · 61 % del agua dulce",
+            "fr": "14,2 millions km² · Plus grand désert de la Terre · 61 % de l'eau douce",
+            "en": "14.2 million km² · Largest desert on Earth · 61% of freshwater"
+          },
+          "summary": {
+            "es": "Al poseer aire gélido incapaz de retener humedad, sus valles secos de McMurdo llevan millones de años sin precipitaciones líquidas significativas.",
+            "fr": "L'air glacial ne pouvant retenir d'humidité, ses vallées sèches de McMurdo n'ont pas reçu de précipitations notables depuis des millions d'années.",
+            "en": "Because frigid air holds negligible water vapor, its McMurdo Dry Valleys have seen virtually no precipitation for millions of years."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -170,
+              -72
+            ],
+            [
+              -90,
+              -73
+            ],
+            [
+              -10,
+              -71
+            ],
+            [
+              70,
+              -69
+            ],
+            [
+              150,
+              -70
+            ],
+            [
+              170,
+              -85
+            ],
+            [
+              -170,
+              -85
+            ],
+            [
+              -170,
+              -72
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "himalayas-everest",
+        "category": "physical_geo",
+        "subcategory": "geo_relief",
+        "name": "Cordillera del Himalaya — Monte Everest",
+        "location": "Nepal / Tíbet (China)",
+        "period": "Orogenia Himalaya (~50 Ma – Presente)",
+        "metric": "8.848,86 msnm · Techo del mundo · Elevación activa ~4 mm/año",
+        "summary": "Creado por la colisión de las placas Índica y Euroasiática; alimenta los grandes sistemas fluviales que abastecen a más de 1.500 millones de personas.",
+        "source": "Immerzeel, W. W. et al. (2020). Importance and vulnerability of the world's water towers. Nature, 577.",
+        "doi": "10.1038/s41586-019-1822-y",
+        "view": {
+          "center": [
+            27.9881,
+            86.925
+          ],
+          "zoom": 6
+        },
+        "i18n": {
+          "name": {
+            "es": "Cordillera del Himalaya — Monte Everest",
+            "fr": "Chaîne de l'Himalaya — Mont Everest",
+            "en": "Himalayan Range — Mount Everest"
+          },
+          "location": {
+            "es": "Nepal / Tíbet (China)",
+            "fr": "Népal / Tibet (Chine)",
+            "en": "Nepal / Tibet (China)"
+          },
+          "period": {
+            "es": "Orogenia Himalaya (~50 Ma – Presente)",
+            "fr": "Orogenèse Himalayenne (~50 Ma – Présent)",
+            "en": "Himalayan Orogeny (~50 Ma – Present)"
+          },
+          "metric": {
+            "es": "8.848,86 msnm · Techo del mundo · Elevación activa ~4 mm/año",
+            "fr": "8 848,86 m d'altitude · Toit du monde · Soulèvement ~4 mm/an",
+            "en": "8,848.86 m asl · Roof of the World · Active uplift ~4 mm/yr"
+          },
+          "summary": {
+            "es": "Creado por la colisión de las placas Índica y Euroasiática; alimenta los grandes sistemas fluviales que abastecen a más de 1.500 millones de personas.",
+            "fr": "Créé par la collision des plaques Indienne et Eurasienne ; alimente les grands fleuves de plus de 1,5 milliard d'habitants.",
+            "en": "Uplifted by the India–Eurasia continental collision; feeds the great river systems sustaining over 1.5 billion people."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          86.925,
+          27.9881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "andes-aconcagua",
+        "category": "physical_geo",
+        "subcategory": "geo_relief",
+        "name": "Cordillera de los Andes — Cerro Aconcagua",
+        "location": "Mendoza, Argentina (Sudamérica)",
+        "period": "Orogenia Andina (Cretácico – Cenozoico)",
+        "metric": "6.961 msnm (Cumbre más alta fuera de Asia) · >7.000 km de longitud",
+        "summary": "Cadena montañosa continental más larga del mundo, originada por la subducción de la placa oceánica de Nazca bajo Sudamérica.",
+        "source": "Ramos, V. A. (2009). Anatomy and global context of the Andes. GSA Memoirs, 204.",
+        "doi": "10.1130/2009.1204(02)",
+        "view": {
+          "center": [
+            -32.6532,
+            -70.0109
+          ],
+          "zoom": 6
+        },
+        "i18n": {
+          "name": {
+            "es": "Cordillera de los Andes — Cerro Aconcagua",
+            "fr": "Cordillère des Andes — Mont Aconcagua",
+            "en": "Andes Mountain Range — Mount Aconcagua"
+          },
+          "location": {
+            "es": "Mendoza, Argentina (Sudamérica)",
+            "fr": "Mendoza, Argentine (Amérique du Sud)",
+            "en": "Mendoza, Argentina (South America)"
+          },
+          "period": {
+            "es": "Orogenia Andina (Cretácico – Cenozoico)",
+            "fr": "Orogenèse Andine (Crétacé – Cénozoïque)",
+            "en": "Andean Orogeny (Cretaceous – Cenozoic)"
+          },
+          "metric": {
+            "es": "6.961 msnm (Cumbre más alta fuera de Asia) · >7.000 km de longitud",
+            "fr": "6 961 m (Plus haut sommet hors Asie) · >7 000 km de long",
+            "en": "6,961 m asl (Highest peak outside Asia) · >7,000 km length"
+          },
+          "summary": {
+            "es": "Cadena montañosa continental más larga del mundo, originada por la subducción de la placa oceánica de Nazca bajo Sudamérica.",
+            "fr": "Plus longue chaîne montagneuse continentale au monde, formée par la subduction de la plaque de Nazca sous l'Amérique du Sud.",
+            "en": "World's longest continental mountain chain, formed by subduction of the oceanic Nazca Plate beneath South America."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.0109,
+          -32.6532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "mariana-trench",
+        "category": "physical_geo",
+        "subcategory": "geo_relief",
+        "name": "Fosa de las Marianas (Abismo Challenger)",
+        "location": "Océano Pacífico Occidental",
+        "period": "Zona de Subducción Pacífico – Marianas",
+        "metric": "-10.924 m de profundidad · Presión hidrostática >1.086 bares",
+        "summary": "Mayor profundidad abisal de los océanos terrestres; supera en más de 2 kilómetros la altitud total del Monte Everest invertido.",
+        "source": "Gardner, J. V. et al. (2014). So, How Deep Is the Mariana Trench? Marine Geodesy, 37(1), 1-13.",
+        "doi": "10.1080/01490419.2013.837849",
+        "view": {
+          "center": [
+            11.3733,
+            142.5917
+          ],
+          "zoom": 5
+        },
+        "i18n": {
+          "name": {
+            "es": "Fosa de las Marianas (Abismo Challenger)",
+            "fr": "Fosse des Mariannes (Abysse Challenger)",
+            "en": "Mariana Trench (Challenger Deep)"
+          },
+          "location": {
+            "es": "Océano Pacífico Occidental",
+            "fr": "Océan Pacifique Occidental",
+            "en": "Western Pacific Ocean"
+          },
+          "period": {
+            "es": "Zona de Subducción Pacífico – Marianas",
+            "fr": "Zone de Subduction Pacifique – Mariannes",
+            "en": "Pacific – Mariana Subduction Zone"
+          },
+          "metric": {
+            "es": "-10.924 m de profundidad · Presión hidrostática >1.086 bares",
+            "fr": "-10 924 m de profondeur · Pression hydrostatique >1 086 bars",
+            "en": "-10,924 m depth · Hydrostatic pressure >1,086 bar"
+          },
+          "summary": {
+            "es": "Mayor profundidad abisal de los océanos terrestres; supera en más de 2 kilómetros la altitud total del Monte Everest invertido.",
+            "fr": "Plus grande profondeur abyssale des océans terrestres ; dépasse de plus de 2 km la hauteur du mont Everest inversé.",
+            "en": "Greatest abyssal depth in Earth's oceans; exceeds the inverted height of Mount Everest by more than 2 kilometers."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.5917,
+          11.3733
+        ]
+      }
+    }
+  ]
+}

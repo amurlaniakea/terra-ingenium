@@ -1,1 +1,1199 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"valeriepieris-circle","name":"Círculo de Valeriepieris","country":"Asia Oriental / Sur / Sudeste","period":"Actual","category":"demography","summary":"Círculo centrado en el mar de China Meridional que concentra más de la mitad de la población mundial."},"geometry":{"type":"Point","coordinates":[104.5,25.0]}},{"type":"Feature","properties":{"id":"nile-delta","name":"Delta del Nilo","country":"Egipto","period":"~3100 a. C. - Actualidad","category":"demography","summary":"Valle fluvial fértil que sostuvo el Antiguo Egipto y concentra hoy alta densidad agrícola y urbana."},"geometry":{"type":"Point","coordinates":[31.15,30.95]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "valeriepieris-circle",
+        "category": "demography",
+        "subcategory": "demo_circles",
+        "name": "Círculo de Valeriepieris",
+        "location": "Asia Meridional y Oriental (centro: Mong Khet, Myanmar)",
+        "period": "Demografía Contemporánea (Siglo XXI)",
+        "metric": "Radio ~3.300 km (~6,7 % superficie terrestre) alberga >50 % de la humanidad",
+        "summary": "Dentro de este círculo viven más seres humanos que en todo el resto del planeta combinado, impulsado por la fertilidad aluvial de los grandes ríos monzónicos (Ganges, Indo, Yangtsé, Río Amarillo y Mekong).",
+        "source": "Quah, D. (2015). The World's Tightest Cluster of People. Global Policy, 6(4), 464-467.",
+        "doi": "10.1111/1758-5899.12257",
+        "view": {
+          "center": [
+            20,
+            98.5
+          ],
+          "zoom": 3
+        },
+        "i18n": {
+          "name": {
+            "es": "Círculo de Valeriepieris",
+            "fr": "Cercle de Valeriepieris",
+            "en": "Valeriepieris Circle"
+          },
+          "location": {
+            "es": "Asia Meridional y Oriental (centro: Mong Khet, Myanmar)",
+            "fr": "Asie du Sud et de l'Est (centre : Mong Khet, Myanmar)",
+            "en": "South & East Asia (center: Mong Khet, Myanmar)"
+          },
+          "period": {
+            "es": "Demografía Contemporánea (Siglo XXI)",
+            "fr": "Démographie Contemporaine (XXIe siècle)",
+            "en": "Contemporary Demographics (21st Century)"
+          },
+          "metric": {
+            "es": "Radio ~3.300 km (~6,7 % superficie terrestre) alberga >50 % de la humanidad",
+            "fr": "Rayon ~3 300 km (~6,7 % surface) abrite >50 % de l'humanité",
+            "en": "~3,300 km radius (~6.7% surface) holds >50% of humanity"
+          },
+          "summary": {
+            "es": "Dentro de este círculo viven más seres humanos que en todo el resto del planeta combinado, impulsado por la fertilidad aluvial de los grandes ríos monzónicos (Ganges, Indo, Yangtsé, Río Amarillo y Mekong).",
+            "fr": "À l'intérieur de ce cercle vivent plus d'êtres humains que dans tout le reste de la planète réuni, grâce aux plaines alluviales des grands fleuves de mousson.",
+            "en": "More humans live inside this circle than outside it combined, driven by the agricultural carrying capacity of monsoon river basins (Ganges, Indus, Yangtze, Yellow, Mekong)."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              98.5,
+              49.67761
+            ],
+            [
+              102.31146,
+              49.5211
+            ],
+            [
+              106.03876,
+              49.05572
+            ],
+            [
+              109.60513,
+              48.29346
+            ],
+            [
+              112.94699,
+              47.25291
+            ],
+            [
+              116.01713,
+              45.9575
+            ],
+            [
+              118.78512,
+              44.43363
+            ],
+            [
+              121.23563,
+              42.70893
+            ],
+            [
+              123.36555,
+              40.81096
+            ],
+            [
+              125.18066,
+              38.76621
+            ],
+            [
+              126.69265,
+              36.59958
+            ],
+            [
+              127.91656,
+              34.33411
+            ],
+            [
+              128.86888,
+              31.99097
+            ],
+            [
+              129.5662,
+              29.58953
+            ],
+            [
+              130.02438,
+              27.14757
+            ],
+            [
+              130.258,
+              24.6815
+            ],
+            [
+              130.28014,
+              22.20659
+            ],
+            [
+              130.10232,
+              19.73716
+            ],
+            [
+              129.73452,
+              17.28685
+            ],
+            [
+              129.18533,
+              14.86874
+            ],
+            [
+              128.46212,
+              12.49557
+            ],
+            [
+              127.57129,
+              10.17979
+            ],
+            [
+              126.51847,
+              7.93372
+            ],
+            [
+              125.30883,
+              5.7696
+            ],
+            [
+              123.94733,
+              3.69962
+            ],
+            [
+              122.43902,
+              1.73596
+            ],
+            [
+              120.78934,
+              -0.1093
+            ],
+            [
+              119.00442,
+              -1.82419
+            ],
+            [
+              117.09138,
+              -3.397
+            ],
+            [
+              115.05855,
+              -4.81639
+            ],
+            [
+              112.91575,
+              -6.0716
+            ],
+            [
+              110.67437,
+              -7.15263
+            ],
+            [
+              108.34749,
+              -8.05049
+            ],
+            [
+              105.94982,
+              -8.75739
+            ],
+            [
+              103.49757,
+              -9.26703
+            ],
+            [
+              101.00819,
+              -9.57472
+            ],
+            [
+              98.5,
+              -9.67761
+            ],
+            [
+              95.99181,
+              -9.57472
+            ],
+            [
+              93.50243,
+              -9.26703
+            ],
+            [
+              91.05018,
+              -8.75739
+            ],
+            [
+              88.65251,
+              -8.05049
+            ],
+            [
+              86.32563,
+              -7.15263
+            ],
+            [
+              84.08425,
+              -6.0716
+            ],
+            [
+              81.94145,
+              -4.81639
+            ],
+            [
+              79.90862,
+              -3.397
+            ],
+            [
+              77.99558,
+              -1.82419
+            ],
+            [
+              76.21066,
+              -0.1093
+            ],
+            [
+              74.56098,
+              1.73596
+            ],
+            [
+              73.05267,
+              3.69962
+            ],
+            [
+              71.69117,
+              5.7696
+            ],
+            [
+              70.48153,
+              7.93372
+            ],
+            [
+              69.42871,
+              10.17979
+            ],
+            [
+              68.53788,
+              12.49557
+            ],
+            [
+              67.81467,
+              14.86874
+            ],
+            [
+              67.26548,
+              17.28685
+            ],
+            [
+              66.89768,
+              19.73716
+            ],
+            [
+              66.71986,
+              22.20659
+            ],
+            [
+              66.742,
+              24.6815
+            ],
+            [
+              66.97562,
+              27.14757
+            ],
+            [
+              67.4338,
+              29.58953
+            ],
+            [
+              68.13112,
+              31.99097
+            ],
+            [
+              69.08344,
+              34.33411
+            ],
+            [
+              70.30735,
+              36.59958
+            ],
+            [
+              71.81934,
+              38.76621
+            ],
+            [
+              73.63445,
+              40.81096
+            ],
+            [
+              75.76437,
+              42.70893
+            ],
+            [
+              78.21488,
+              44.43363
+            ],
+            [
+              80.98287,
+              45.9575
+            ],
+            [
+              84.05301,
+              47.25291
+            ],
+            [
+              87.39487,
+              48.29346
+            ],
+            [
+              90.96124,
+              49.05572
+            ],
+            [
+              94.68854,
+              49.5211
+            ],
+            [
+              98.5,
+              49.67761
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "yuxi-circle",
+        "category": "demography",
+        "subcategory": "demo_circles",
+        "name": "Círculo Demográfico de Yuxi",
+        "location": "Yuxi, Yunnan, China",
+        "period": "Optimización Geodésica (2022)",
+        "metric": "Radio geodésico mínimo (~3.280 km) con >50 % de la población mundial",
+        "summary": "Refinamiento esférico exacto que corrige las distorsiones de la proyección de Robinson y desplaza el centro demográfico hacia Yuxi (Yunnan).",
+        "source": "Liang, J. et al. (2022). Refining the Valeriepieris Circle on the Globe. Journal of Geographical Sciences.",
+        "doi": "10.1007/s11442-022-1980-y",
+        "view": {
+          "center": [
+            24.3,
+            102.5
+          ],
+          "zoom": 3
+        },
+        "i18n": {
+          "name": {
+            "es": "Círculo Demográfico de Yuxi",
+            "fr": "Cercle Démographique de Yuxi",
+            "en": "Yuxi Demographic Circle"
+          },
+          "location": {
+            "es": "Yuxi, Yunnan, China",
+            "fr": "Yuxi, Yunnan, Chine",
+            "en": "Yuxi, Yunnan, China"
+          },
+          "period": {
+            "es": "Optimización Geodésica (2022)",
+            "fr": "Optimisation Géodésique (2022)",
+            "en": "Geodesic Optimization (2022)"
+          },
+          "metric": {
+            "es": "Radio geodésico mínimo (~3.280 km) con >50 % de la población mundial",
+            "fr": "Rayon géodésique minimal (~3 280 km) avec >50 % de la population",
+            "en": "Minimum geodesic radius (~3,280 km) enclosing >50% of world population"
+          },
+          "summary": {
+            "es": "Refinamiento esférico exacto que corrige las distorsiones de la proyección de Robinson y desplaza el centro demográfico hacia Yuxi (Yunnan).",
+            "fr": "Raffinement sphérique exact corrigeant les distorsions cartographiques et déplaçant le centre démographique vers Yuxi (Yunnan).",
+            "en": "Exact spherical refinement correcting map projection distortions and shifting the demographic center to Yuxi (Yunnan)."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              102.5,
+              53.79775
+            ],
+            [
+              106.6503,
+              53.63242
+            ],
+            [
+              110.69497,
+              53.1415
+            ],
+            [
+              114.53929,
+              52.33958
+            ],
+            [
+              118.10761,
+              51.24897
+            ],
+            [
+              121.3472,
+              49.89732
+            ],
+            [
+              124.2279,
+              48.31514
+            ],
+            [
+              126.73885,
+              46.53368
+            ],
+            [
+              128.88376,
+              44.58334
+            ],
+            [
+              130.67624,
+              42.49274
+            ],
+            [
+              132.13564,
+              40.28819
+            ],
+            [
+              133.28401,
+              37.99357
+            ],
+            [
+              134.1439,
+              35.63041
+            ],
+            [
+              134.73699,
+              33.21815
+            ],
+            [
+              135.08328,
+              30.77437
+            ],
+            [
+              135.20077,
+              28.31514
+            ],
+            [
+              135.10527,
+              25.85525
+            ],
+            [
+              134.81055,
+              23.40852
+            ],
+            [
+              134.32846,
+              20.98796
+            ],
+            [
+              133.66915,
+              18.60605
+            ],
+            [
+              132.84137,
+              16.2748
+            ],
+            [
+              131.85271,
+              14.00596
+            ],
+            [
+              130.70988,
+              11.81106
+            ],
+            [
+              129.41903,
+              9.70151
+            ],
+            [
+              127.98597,
+              7.68861
+            ],
+            [
+              126.41653,
+              5.78355
+            ],
+            [
+              124.71678,
+              3.99739
+            ],
+            [
+              122.89331,
+              2.341
+            ],
+            [
+              120.95348,
+              0.82495
+            ],
+            [
+              118.90562,
+              -0.5406
+            ],
+            [
+              116.75921,
+              -1.74609
+            ],
+            [
+              114.525,
+              -2.78267
+            ],
+            [
+              112.21503,
+              -3.64243
+            ],
+            [
+              109.84263,
+              -4.31858
+            ],
+            [
+              107.42227,
+              -4.80563
+            ],
+            [
+              104.96936,
+              -5.09951
+            ],
+            [
+              102.5,
+              -5.19775
+            ],
+            [
+              100.03064,
+              -5.09951
+            ],
+            [
+              97.57773,
+              -4.80563
+            ],
+            [
+              95.15737,
+              -4.31858
+            ],
+            [
+              92.78497,
+              -3.64243
+            ],
+            [
+              90.475,
+              -2.78267
+            ],
+            [
+              88.24079,
+              -1.74609
+            ],
+            [
+              86.09438,
+              -0.5406
+            ],
+            [
+              84.04652,
+              0.82495
+            ],
+            [
+              82.10669,
+              2.341
+            ],
+            [
+              80.28322,
+              3.99739
+            ],
+            [
+              78.58347,
+              5.78355
+            ],
+            [
+              77.01403,
+              7.68861
+            ],
+            [
+              75.58097,
+              9.70151
+            ],
+            [
+              74.29012,
+              11.81106
+            ],
+            [
+              73.14729,
+              14.00596
+            ],
+            [
+              72.15863,
+              16.2748
+            ],
+            [
+              71.33085,
+              18.60605
+            ],
+            [
+              70.67154,
+              20.98796
+            ],
+            [
+              70.18945,
+              23.40852
+            ],
+            [
+              69.89473,
+              25.85525
+            ],
+            [
+              69.79923,
+              28.31514
+            ],
+            [
+              69.91672,
+              30.77437
+            ],
+            [
+              70.26301,
+              33.21815
+            ],
+            [
+              70.8561,
+              35.63041
+            ],
+            [
+              71.71599,
+              37.99357
+            ],
+            [
+              72.86436,
+              40.28819
+            ],
+            [
+              74.32376,
+              42.49274
+            ],
+            [
+              76.11624,
+              44.58334
+            ],
+            [
+              78.26115,
+              46.53368
+            ],
+            [
+              80.7721,
+              48.31514
+            ],
+            [
+              83.6528,
+              49.89732
+            ],
+            [
+              86.89239,
+              51.24897
+            ],
+            [
+              90.46071,
+              52.33958
+            ],
+            [
+              94.30503,
+              53.1415
+            ],
+            [
+              98.3497,
+              53.63242
+            ],
+            [
+              102.5,
+              53.79775
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tokyo-megacity",
+        "category": "demography",
+        "subcategory": "demo_cities",
+        "name": "Megaciudad de Tokio-Yokohama",
+        "location": "Llanura de Kantō, Japón",
+        "period": "Contemporáneo (~37,4 millones hab.)",
+        "metric": "Mayor aglomeración urbana continua del planeta (~13.500 km²)",
+        "summary": "Paradigma de hiperdensidad urbana resiliente frente a sismos y tifones, vertebrada por la red ferroviaria metropolitana de mayor capacidad del mundo.",
+        "source": "UN DESA (2024). World Urbanization Prospects.",
+        "view": {
+          "center": [
+            35.6762,
+            139.6503
+          ],
+          "zoom": 7
+        },
+        "i18n": {
+          "name": {
+            "es": "Megaciudad de Tokio-Yokohama",
+            "fr": "Mégapole de Tokyo-Yokohama",
+            "en": "Tokyo-Yokohama Megacity"
+          },
+          "location": {
+            "es": "Llanura de Kantō, Japón",
+            "fr": "Plaine du Kantō, Japon",
+            "en": "Kantō Plain, Japan"
+          },
+          "period": {
+            "es": "Contemporáneo (~37,4 millones hab.)",
+            "fr": "Contemporain (~37,4 millions hab.)",
+            "en": "Contemporary (~37.4 million pop.)"
+          },
+          "metric": {
+            "es": "Mayor aglomeración urbana continua del planeta (~13.500 km²)",
+            "fr": "Plus grande agglomération urbaine continue (~13 500 km²)",
+            "en": "Largest continuous urban agglomeration on Earth (~13,500 km²)"
+          },
+          "summary": {
+            "es": "Paradigma de hiperdensidad urbana resiliente frente a sismos y tifones, vertebrada por la red ferroviaria metropolitana de mayor capacidad del mundo.",
+            "fr": "Paradigme d'hyperdensité urbaine résiliente face aux séismes et typhons, articulée autour d'un réseau ferroviaire à haute capacité.",
+            "en": "Paradigm of resilient urban hyper-density facing earthquakes and typhoons, articulated by the world's highest-capacity commuter rail network."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          139.6503,
+          35.6762
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "delhi-megacity",
+        "category": "demography",
+        "subcategory": "demo_cities",
+        "name": "Territorio Capital Nacional de Delhi",
+        "location": "Llanura Indogangética, India",
+        "period": "Contemporáneo (~33,8 millones hab.)",
+        "metric": "Crecimiento demográfico metropolitano más rápido del mundo",
+        "summary": "Asentada en el corredor histórico entre el Indo y el Ganges, concentra una de las densidades urbanas más elevadas de Asia Meridional.",
+        "source": "UN DESA (2024). World Urbanization Prospects.",
+        "view": {
+          "center": [
+            28.6139,
+            77.209
+          ],
+          "zoom": 7
+        },
+        "i18n": {
+          "name": {
+            "es": "Territorio Capital Nacional de Delhi",
+            "fr": "Territoire de la Capitale Nationale de Delhi",
+            "en": "Delhi National Capital Territory"
+          },
+          "location": {
+            "es": "Llanura Indogangética, India",
+            "fr": "Plaine Indo-Gangétique, Inde",
+            "en": "Indo-Gangetic Plain, India"
+          },
+          "period": {
+            "es": "Contemporáneo (~33,8 millones hab.)",
+            "fr": "Contemporain (~33,8 millions hab.)",
+            "en": "Contemporary (~33.8 million pop.)"
+          },
+          "metric": {
+            "es": "Crecimiento demográfico metropolitano más rápido del mundo",
+            "fr": "Croissance démographique métropolitaine la plus rapide au monde",
+            "en": "Fastest-growing major metropolitan region globally"
+          },
+          "summary": {
+            "es": "Asentada en el corredor histórico entre el Indo y el Ganges, concentra una de las densidades urbanas más elevadas de Asia Meridional.",
+            "fr": "Située dans le corridor historique entre l'Indus et le Gange, elle concentre l'une des plus fortes densités urbaines d'Asie du Sud.",
+            "en": "Situated in the historic corridor between the Indus and Ganges basins, concentrating one of South Asia's highest urban densities."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.209,
+          28.6139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "shanghai-megacity",
+        "category": "demography",
+        "subcategory": "demo_cities",
+        "name": "Megaciudad de Shanghái (Delta del Yangtsé)",
+        "location": "Desembocadura del Yangtsé, China",
+        "period": "Contemporáneo (~29,9 millones hab.)",
+        "metric": "Puerto de contenedores con mayor tráfico mundial (>49 millones TEU/año)",
+        "summary": "Núcleo de la megalópolis del delta del Yangtsé, ilustra la transición acelerada de una economía agraria fluvial a un nodo global de comercio e ingeniería.",
+        "source": "UN DESA (2024). World Urbanization Prospects.",
+        "view": {
+          "center": [
+            31.2304,
+            121.4737
+          ],
+          "zoom": 7
+        },
+        "i18n": {
+          "name": {
+            "es": "Megaciudad de Shanghái (Delta del Yangtsé)",
+            "fr": "Mégapole de Shanghai (Delta du Yangtsé)",
+            "en": "Shanghai Megacity (Yangtze Delta)"
+          },
+          "location": {
+            "es": "Desembocadura del Yangtsé, China",
+            "fr": "Embouchure du Yangtsé, Chine",
+            "en": "Yangtze River Estuary, China"
+          },
+          "period": {
+            "es": "Contemporáneo (~29,9 millones hab.)",
+            "fr": "Contemporain (~29,9 millions hab.)",
+            "en": "Contemporary (~29.9 million pop.)"
+          },
+          "metric": {
+            "es": "Puerto de contenedores con mayor tráfico mundial (>49 millones TEU/año)",
+            "fr": "Premier port à conteneurs au monde (>49 millions EVP/an)",
+            "en": "World's busiest container port (>49 million TEU/yr)"
+          },
+          "summary": {
+            "es": "Núcleo de la megalópolis del delta del Yangtsé, ilustra la transición acelerada de una economía agraria fluvial a un nodo global de comercio e ingeniería.",
+            "fr": "Cœur de la mégalopole du delta du Yangtsé, illustrant la transition rapide d'une économie fluviale vers un pôle mondial.",
+            "en": "Core of the Yangtze Delta megalopolis, illustrating rapid transformation from riverine agriculture to a global engineering and trade hub."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.4737,
+          31.2304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cairo-nile",
+        "category": "demography",
+        "subcategory": "demo_cities",
+        "name": "Gran El Cairo (Vértice del Delta del Nilo)",
+        "location": "Egipto, África Nororiental",
+        "period": "Contemporáneo (~22,6 millones hab.)",
+        "metric": "95 % de la población egipcia vive a <20 km del río Nilo",
+        "summary": "Caso extremo de determinismo hidrológico: una megaciudad de más de 22 millones de habitantes incrustada en el oasis lineal del Nilo en pleno desierto del Sáhara.",
+        "source": "UN DESA (2024). World Urbanization Prospects.",
+        "view": {
+          "center": [
+            30.0444,
+            31.2357
+          ],
+          "zoom": 7
+        },
+        "i18n": {
+          "name": {
+            "es": "Gran El Cairo (Vértice del Delta del Nilo)",
+            "fr": "Le Grand Caire (Sommet du Delta du Nil)",
+            "en": "Greater Cairo (Nile Delta Apex)"
+          },
+          "location": {
+            "es": "Egipto, África Nororiental",
+            "fr": "Égypte, Afrique du Nord-Est",
+            "en": "Egypt, Northeast Africa"
+          },
+          "period": {
+            "es": "Contemporáneo (~22,6 millones hab.)",
+            "fr": "Contemporain (~22,6 millions hab.)",
+            "en": "Contemporary (~22.6 million pop.)"
+          },
+          "metric": {
+            "es": "95 % de la población egipcia vive a <20 km del río Nilo",
+            "fr": "95 % de la population égyptienne vit à <20 km du Nil",
+            "en": "95% of Egypt's population lives within 20 km of the Nile"
+          },
+          "summary": {
+            "es": "Caso extremo de determinismo hidrológico: una megaciudad de más de 22 millones de habitantes incrustada en el oasis lineal del Nilo en pleno desierto del Sáhara.",
+            "fr": "Cas extrême de déterminisme hydrologique : une mégapole de plus de 22 millions d'habitants ancrée dans l'oasis linéaire du Nil.",
+            "en": "Extreme case of hydrological determinism: a 22+ million megacity anchored in the linear Nile oasis amid the Sahara Desert."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.2357,
+          30.0444
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "tibet-void",
+        "category": "demography",
+        "subcategory": "demo_cities",
+        "name": "Vacío Demográfico: Meseta Tibetana (Changtang)",
+        "location": "Tíbet / Qinghai, China",
+        "period": "Cenozoico – Presente (>4.500 msnm)",
+        "metric": "2,5 millones km² · Altitud media >4.500 m · Hipoxia e hiperaridez fría",
+        "summary": "Conocida como el 'Tercer Polo', la baja presión parcial de oxígeno y el permafrost restringen severamente la densidad humana fuera de los valles fluviales.",
+        "source": "Immerzeel, W. W. et al. (2020). Importance and vulnerability of the world's water towers. Nature, 577, 364-369.",
+        "doi": "10.1038/s41586-019-1822-y",
+        "view": {
+          "center": [
+            32.5,
+            88
+          ],
+          "zoom": 5
+        },
+        "i18n": {
+          "name": {
+            "es": "Vacío Demográfico: Meseta Tibetana (Changtang)",
+            "fr": "Vide Démographique : Plateau Tibétain (Changtang)",
+            "en": "Demographic Void: Tibetan Plateau (Changtang)"
+          },
+          "location": {
+            "es": "Tíbet / Qinghai, China",
+            "fr": "Tibet / Qinghai, Chine",
+            "en": "Tibet / Qinghai, China"
+          },
+          "period": {
+            "es": "Cenozoico – Presente (>4.500 msnm)",
+            "fr": "Cénozoïque – Présent (>4 500 m)",
+            "en": "Cenozoic – Present (>4,500 m asl)"
+          },
+          "metric": {
+            "es": "2,5 millones km² · Altitud media >4.500 m · Hipoxia e hiperaridez fría",
+            "fr": "2,5 millions km² · Altitude moyenne >4 500 m · Hypoxie et froid",
+            "en": "2.5 million km² · Mean elevation >4,500 m · Hypoxia & cold aridity"
+          },
+          "summary": {
+            "es": "Conocida como el 'Tercer Polo', la baja presión parcial de oxígeno y el permafrost restringen severamente la densidad humana fuera de los valles fluviales.",
+            "fr": "Surnommée le « Troisième Pôle », la faible pression d'oxygène et le pergélisol limitent fortement le peuplement humain.",
+            "en": "Known as the 'Third Pole', low oxygen partial pressure and permafrost severely limit human settlement outside river valleys."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88,
+          32.5
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "greenland-void",
+        "category": "demography",
+        "subcategory": "demo_cities",
+        "name": "Vacío Demográfico: Indlandsis de Groenlandia",
+        "location": "Interior de Groenlandia (Reino de Dinamarca)",
+        "period": "Pleistoceno – Holoceno",
+        "metric": "Densidad: 0,026 hab./km² · Espesor de hielo >3.000 m",
+        "summary": "El segundo mayor cuerpo de hielo de la Tierra impone una barrera térmica absoluta, confinando los asentamientos inuit y modernos a los fiordos costeros.",
+        "source": "Bamber, J. L. et al. (2013). A new bed elevation dataset for Greenland. The Cryosphere, 7, 499-510.",
+        "doi": "10.5194/tc-7-499-2013",
+        "view": {
+          "center": [
+            72,
+            -40
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Vacío Demográfico: Indlandsis de Groenlandia",
+            "fr": "Vide Démographique : Inlandsis du Groenland",
+            "en": "Demographic Void: Greenland Ice Sheet"
+          },
+          "location": {
+            "es": "Interior de Groenlandia (Reino de Dinamarca)",
+            "fr": "Intérieur du Groenland (Royaume du Danemark)",
+            "en": "Interior Greenland (Kingdom of Denmark)"
+          },
+          "period": {
+            "es": "Pleistoceno – Holoceno",
+            "fr": "Pléistocène – Holocène",
+            "en": "Pleistocene – Holocene"
+          },
+          "metric": {
+            "es": "Densidad: 0,026 hab./km² · Espesor de hielo >3.000 m",
+            "fr": "Densité : 0,026 hab./km² · Épaisseur de glace >3 000 m",
+            "en": "Density: 0.026 pop./km² · Ice thickness >3,000 m"
+          },
+          "summary": {
+            "es": "El segundo mayor cuerpo de hielo de la Tierra impone una barrera térmica absoluta, confinando los asentamientos inuit y modernos a los fiordos costeros.",
+            "fr": "La deuxième plus grande calotte glaciaire de la Terre confine les établissements humains aux fjords côtiers.",
+            "en": "Earth's second-largest ice body imposes an absolute thermal barrier, confining human settlements to coastal fjords."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -40,
+          72
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cradle-mesopotamia",
+        "category": "demography",
+        "subcategory": "demo_cradles",
+        "name": "Cuna Fluvial: Mesopotamia (Uruk / Creciente Fértil)",
+        "location": "Cuenca Tigris-Éufrates, Irak",
+        "period": "~4000 – 3100 a.C. (Período de Uruk)",
+        "metric": "Primera metrópoli urbana (>50.000 hab.) y escritura cuneiforme",
+        "summary": "La ingeniería de canales de riego en la llanura aluvial del Éufrates permitió excedentes agrícolas que originaron el urbanismo y la escritura.",
+        "source": "Algaze, G. (2008). Ancient Mesopotamia at the Dawn of Civilization. University of Chicago Press.",
+        "view": {
+          "center": [
+            31.3222,
+            45.6361
+          ],
+          "zoom": 6
+        },
+        "i18n": {
+          "name": {
+            "es": "Cuna Fluvial: Mesopotamia (Uruk / Creciente Fértil)",
+            "fr": "Berceau Fluvial : Mésopotamie (Uruk / Croissant Fertile)",
+            "en": "River Cradle: Mesopotamia (Uruk / Fertile Crescent)"
+          },
+          "location": {
+            "es": "Cuenca Tigris-Éufrates, Irak",
+            "fr": "Bassin Tigre-Euphrate, Irak",
+            "en": "Tigris-Euphrates Basin, Iraq"
+          },
+          "period": {
+            "es": "~4000 – 3100 a.C. (Período de Uruk)",
+            "fr": "~4000 – 3100 av. J.-C. (Période d'Uruk)",
+            "en": "~4000 – 3100 BCE (Uruk Period)"
+          },
+          "metric": {
+            "es": "Primera metrópoli urbana (>50.000 hab.) y escritura cuneiforme",
+            "fr": "Première métropole urbaine (>50 000 hab.) et écriture cunéiforme",
+            "en": "First urban metropolis (>50,000 pop.) & cuneiform script"
+          },
+          "summary": {
+            "es": "La ingeniería de canales de riego en la llanura aluvial del Éufrates permitió excedentes agrícolas que originaron el urbanismo y la escritura.",
+            "fr": "L'ingénierie des canaux d'irrigation dans la plaine de l'Euphrate a permis les surplus agricoles à l'origine de l'urbanisme et de l'écriture.",
+            "en": "Irrigation canal engineering in the Euphrates alluvial plain generated agricultural surpluses that sparked urbanism and writing."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45.6361,
+          31.3222
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cradle-indus",
+        "category": "demography",
+        "subcategory": "demo_cradles",
+        "name": "Cuna Fluvial: Valle del Indo (Mohenjo-Daro)",
+        "location": "Sindh, Pakistán",
+        "period": "~2600 – 1900 a.C. (Civilización Harappense)",
+        "metric": "Planificación urbana ortogonal y primer alcantarillado cubierto",
+        "summary": "Destaca por su ingeniería sanitaria avanzada: ladrillos cocidos estandarizados, pozos domésticos y redes de drenaje subterráneo en cada calle.",
+        "source": "Kenoyer, J. M. (1998). Ancient Cities of the Indus Valley Civilization. Oxford University Press.",
+        "view": {
+          "center": [
+            27.3292,
+            68.1389
+          ],
+          "zoom": 6
+        },
+        "i18n": {
+          "name": {
+            "es": "Cuna Fluvial: Valle del Indo (Mohenjo-Daro)",
+            "fr": "Berceau Fluvial : Vallée de l'Indus (Mohenjo-Daro)",
+            "en": "River Cradle: Indus Valley (Mohenjo-Daro)"
+          },
+          "location": {
+            "es": "Sindh, Pakistán",
+            "fr": "Sindh, Pakistan",
+            "en": "Sindh, Pakistan"
+          },
+          "period": {
+            "es": "~2600 – 1900 a.C. (Civilización Harappense)",
+            "fr": "~2600 – 1900 av. J.-C. (Civilisation Harappéenne)",
+            "en": "~2600 – 1900 BCE (Harappan Civilization)"
+          },
+          "metric": {
+            "es": "Planificación urbana ortogonal y primer alcantarillado cubierto",
+            "fr": "Planification urbaine orthogonale et premiers égouts couverts",
+            "en": "Orthogonal urban grid & earliest covered municipal sanitation"
+          },
+          "summary": {
+            "es": "Destaca por su ingeniería sanitaria avanzada: ladrillos cocidos estandarizados, pozos domésticos y redes de drenaje subterráneo en cada calle.",
+            "fr": "Remarquable par son génie sanitaire : briques cuites standardisées, puits domestiques et réseaux d'égouts souterrains.",
+            "en": "Renowned for advanced sanitary engineering: standardized fired bricks, household wells, and covered street-level drainage networks."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68.1389,
+          27.3292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cradle-yellow-river",
+        "category": "demography",
+        "subcategory": "demo_cradles",
+        "name": "Cuna Fluvial: Río Amarillo (Yinxu / Anyang)",
+        "location": "Henan, Llanura del Norte de China",
+        "period": "~1600 – 1046 a.C. (Dinastía Shang)",
+        "metric": "Suelos de loess fértiles · Metalurgia del bronce y huesos oraculares",
+        "summary": "La meseta de loess y la cuenca del Huang He sustentaron el nacimiento de la escritura china y grandes obras de contención hidráulica.",
+        "source": "Liu, L. & Chen, X. (2012). The Archaeology of China. Cambridge University Press.",
+        "doi": "10.1017/CBO9781139015301",
+        "view": {
+          "center": [
+            36.1256,
+            114.349
+          ],
+          "zoom": 6
+        },
+        "i18n": {
+          "name": {
+            "es": "Cuna Fluvial: Río Amarillo (Yinxu / Anyang)",
+            "fr": "Berceau Fluvial : Fleuve Jaune (Yinxu / Anyang)",
+            "en": "River Cradle: Yellow River (Yinxu / Anyang)"
+          },
+          "location": {
+            "es": "Henan, Llanura del Norte de China",
+            "fr": "Henan, Plaine de Chine du Nord",
+            "en": "Henan, North China Plain"
+          },
+          "period": {
+            "es": "~1600 – 1046 a.C. (Dinastía Shang)",
+            "fr": "~1600 – 1046 av. J.-C. (Dynastie Shang)",
+            "en": "~1600 – 1046 BCE (Shang Dynasty)"
+          },
+          "metric": {
+            "es": "Suelos de loess fértiles · Metalurgia del bronce y huesos oraculares",
+            "fr": "Sols de lœss fertiles · Métallurgie du bronze et os oraculaires",
+            "en": "Fertile loess soils · Bronze casting & oracle bone script"
+          },
+          "summary": {
+            "es": "La meseta de loess y la cuenca del Huang He sustentaron el nacimiento de la escritura china y grandes obras de contención hidráulica.",
+            "fr": "Le plateau de lœss et le bassin du Huang He ont soutenu la naissance de l'écriture chinoise et des grands travaux hydrauliques.",
+            "en": "The Loess Plateau and Huang He basin sustained the birth of Chinese script and early large-scale flood-control works."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.349,
+          36.1256
+        ]
+      }
+    }
+  ]
+}

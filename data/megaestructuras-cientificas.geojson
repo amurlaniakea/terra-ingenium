@@ -1,1 +1,473 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":"cern-lhc","name":"Gran Colisionador de Hadrones (LHC)","country":"Suiza / Francia","period":"2008 - Actualidad","category":"megastructures","summary":"Acelerador circular subterráneo de 27 km en el CERN para colisiones protón-protón e iones pesados."},"geometry":{"type":"Point","coordinates":[6.0556,46.233]}},{"type":"Feature","properties":{"id":"alma-observatory","name":"Observatorio ALMA","country":"Chile","period":"2011 - Actualidad","category":"megastructures","summary":"Interferómetro milimétrico y submilimétrico en el Llano de Chajnantor a unos 5.000 m de altitud."},"geometry":{"type":"Point","coordinates":[-67.7539,-23.0234]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cern-lhc",
+        "category": "modern_eng",
+        "subcategory": "mod_science",
+        "name": "Gran Colisionador de Hadrones (LHC — CERN)",
+        "location": "Frontera Suiza – Francia (Ginebra)",
+        "period": "2008 – Presente (Física de Partículas)",
+        "metric": "Anillo de 26,7 km a 100 m bajo tierra · 1,9 K (-271,3 °C) · 13,6 TeV",
+        "summary": "Acelerador de partículas más grande y energético del mundo. Sus imanes superconductores refrigerados con helio superfluido permitieron descubrir el bosón de Higgs en 2012.",
+        "source": "Evans, L. & Bryant, P. (2008). LHC Machine. Journal of Instrumentation, 3(08), S08001.",
+        "doi": "10.1088/1748-0221/3/08/S08001",
+        "view": {
+          "center": [
+            46.233,
+            6.0557
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Gran Colisionador de Hadrones (LHC — CERN)",
+            "fr": "Grand Collisionneur de Hadrons (LHC — CERN)",
+            "en": "Large Hadron Collider (LHC — CERN)"
+          },
+          "location": {
+            "es": "Frontera Suiza – Francia (Ginebra)",
+            "fr": "Frontière Suisse – France (Genève)",
+            "en": "Swiss – French Border (Geneva)"
+          },
+          "period": {
+            "es": "2008 – Presente (Física de Partículas)",
+            "fr": "2008 – Présent (Physique des Particules)",
+            "en": "2008 – Present (Particle Physics)"
+          },
+          "metric": {
+            "es": "Anillo de 26,7 km a 100 m bajo tierra · 1,9 K (-271,3 °C) · 13,6 TeV",
+            "fr": "Anneau de 26,7 km à 100 m sous terre · 1,9 K (-271,3 °C) · 13,6 TeV",
+            "en": "26.7 km underground ring at 100 m depth · 1.9 K (-271.3 °C) · 13.6 TeV"
+          },
+          "summary": {
+            "es": "Acelerador de partículas más grande y energético del mundo. Sus imanes superconductores refrigerados con helio superfluido permitieron descubrir el bosón de Higgs en 2012.",
+            "fr": "Plus grand et puissant accélérateur de particules au monde, refroidi à l'hélium superfluide, ayant permis la découverte du boson de Higgs en 2012.",
+            "en": "World's largest and highest-energy particle collider, cooled with superfluid helium, enabling the 2012 discovery of the Higgs boson."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.0557,
+          46.233
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "icecube-southpole",
+        "category": "modern_eng",
+        "subcategory": "mod_science",
+        "name": "Observatorio de Neutrinos IceCube",
+        "location": "Polo Sur Geográfico, Antártida",
+        "period": "2010 – Presente (Astrofísica de Neutrinos)",
+        "metric": "1 km³ de hielo glacial instrumentado con 5.160 sensores ópticos",
+        "summary": "Transforma un kilómetro cúbico de hielo antártico ultratransparente (1.450–2.450 m de profundidad) en un telescopio Cherenkov para detectar neutrinos cósmicos.",
+        "source": "Aartsen, M. G. et al. (2017). The IceCube Neutrino Observatory: instrumentation and online systems. JINST, 12(03), P03012.",
+        "doi": "10.1088/1748-0221/12/03/P03012",
+        "view": {
+          "center": [
+            -89.99,
+            0
+          ],
+          "zoom": 4
+        },
+        "i18n": {
+          "name": {
+            "es": "Observatorio de Neutrinos IceCube",
+            "fr": "Observatoire de Neutrinos IceCube",
+            "en": "IceCube Neutrino Observatory"
+          },
+          "location": {
+            "es": "Polo Sur Geográfico, Antártida",
+            "fr": "Pôle Sud Géographique, Antarctique",
+            "en": "Geographic South Pole, Antarctica"
+          },
+          "period": {
+            "es": "2010 – Presente (Astrofísica de Neutrinos)",
+            "fr": "2010 – Présent (Astrophysique des Neutrinos)",
+            "en": "2010 – Present (Neutrino Astrophysics)"
+          },
+          "metric": {
+            "es": "1 km³ de hielo glacial instrumentado con 5.160 sensores ópticos",
+            "fr": "1 km³ de glace glaciaire instrumenté de 5 160 capteurs optiques",
+            "en": "1 km³ of glacial ice instrumented with 5,160 optical sensors"
+          },
+          "summary": {
+            "es": "Transforma un kilómetro cúbico de hielo antártico ultratransparente (1.450–2.450 m de profundidad) en un telescopio Cherenkov para detectar neutrinos cósmicos.",
+            "fr": "Transforme un kilomètre cube de glace antarctique ultra-transparente en télescope Tcherenkov pour détecter les neutrinos cosmiques.",
+            "en": "Transforms a cubic kilometer of ultra-clear Antarctic ice (1,450–2,450 m depth) into a Cherenkov telescope for cosmic neutrinos."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0,
+          -89.99
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "alma-observatory",
+        "category": "modern_eng",
+        "subcategory": "mod_science",
+        "name": "Observatorio ALMA (Atacama Large Millimeter Array)",
+        "location": "Llano de Chajnantor, Atacama, Chile (5.058 msnm)",
+        "period": "2013 – Presente (Interferometría Submilimétrica)",
+        "metric": "66 antenas de alta precisión a >5.000 m de altitud",
+        "summary": "Situado en uno de los enclaves más altos y secos de la Tierra para evitar el vapor de agua atmosférico, estudia el nacimiento de estrellas y agujeros negros supermasivos.",
+        "source": "Wootten, A. & Thompson, A. R. (2009). The Atacama Large Millimeter/Submillimeter Array. Proceedings of the IEEE, 97(8), 1463-1471.",
+        "doi": "10.1109/JPROC.2009.2020572",
+        "view": {
+          "center": [
+            -23.029,
+            -67.755
+          ],
+          "zoom": 7
+        },
+        "i18n": {
+          "name": {
+            "es": "Observatorio ALMA (Atacama Large Millimeter Array)",
+            "fr": "Observatoire ALMA (Atacama Large Millimeter Array)",
+            "en": "ALMA Observatory (Atacama Large Millimeter Array)"
+          },
+          "location": {
+            "es": "Llano de Chajnantor, Atacama, Chile (5.058 msnm)",
+            "fr": "Plateau de Chajnantor, Atacama, Chili (5 058 m)",
+            "en": "Chajnantor Plateau, Atacama, Chile (5,058 m asl)"
+          },
+          "period": {
+            "es": "2013 – Presente (Interferometría Submilimétrica)",
+            "fr": "2013 – Présent (Interférométrie Submillimétrique)",
+            "en": "2013 – Present (Submillimeter Interferometry)"
+          },
+          "metric": {
+            "es": "66 antenas de alta precisión a >5.000 m de altitud",
+            "fr": "66 antennes de haute précision à >5 000 m d'altitude",
+            "en": "66 high-precision antennas at >5,000 m elevation"
+          },
+          "summary": {
+            "es": "Situado en uno de los enclaves más altos y secos de la Tierra para evitar el vapor de agua atmosférico, estudia el nacimiento de estrellas y agujeros negros supermasivos.",
+            "fr": "Situé dans l'un des sites les plus hauts et secs de la Terre pour éviter la vapeur d'eau atmosphérique.",
+            "en": "Positioned in one of Earth's highest and driest plateaus to avoid atmospheric water vapor, imaging star birth and supermassive black holes."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -67.755,
+          -23.029
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "fast-telescope",
+        "category": "modern_eng",
+        "subcategory": "mod_science",
+        "name": "Radiotelescopio Esférico FAST (Tianyan)",
+        "location": "Guizhou, China",
+        "period": "2016 – Presente",
+        "metric": "500 m de apertura · 4.450 paneles reflectores activos",
+        "summary": "Aprovecha una depresión kárstica natural para albergar el radiotelescopio de plato único más grande y sensible del planeta.",
+        "source": "Nan, R. et al. (2011). The Five-Hundred-Meter Aperture Spherical Radio Telescope (FAST) Project. IJMPD, 20(06), 989-1024.",
+        "doi": "10.1142/S0218271811019335",
+        "view": {
+          "center": [
+            25.6529,
+            106.8566
+          ],
+          "zoom": 7
+        },
+        "i18n": {
+          "name": {
+            "es": "Radiotelescopio Esférico FAST (Tianyan)",
+            "fr": "Radiotélescope Sphérique FAST (Tianyan)",
+            "en": "FAST Spherical Radio Telescope (Tianyan)"
+          },
+          "location": {
+            "es": "Guizhou, China",
+            "fr": "Guizhou, Chine",
+            "en": "Guizhou, China"
+          },
+          "period": {
+            "es": "2016 – Presente",
+            "fr": "2016 – Présent",
+            "en": "2016 – Present"
+          },
+          "metric": {
+            "es": "500 m de apertura · 4.450 paneles reflectores activos",
+            "fr": "500 m d'ouverture · 4 450 panneaux réflecteurs actifs",
+            "en": "500 m aperture · 4,450 active reflector panels"
+          },
+          "summary": {
+            "es": "Aprovecha una depresión kárstica natural para albergar el radiotelescopio de plato único más grande y sensible del planeta.",
+            "fr": "Exploite une dépression karstique naturelle pour abriter le plus grand radiotélescope à parabole unique de la planète.",
+            "en": "Harnesses a natural karst depression to house the world's largest and most sensitive single-dish radio telescope."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          106.8566,
+          25.6529
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "burj-khalifa",
+        "category": "modern_eng",
+        "subcategory": "mod_mega",
+        "name": "Burj Khalifa (Núcleo Contrafuerte en Y)",
+        "location": "Dubái, Emiratos Árabes Unidos",
+        "period": "2004 – 2010",
+        "metric": "828 m de altura · 163 plantas · Estructura más alta construida",
+        "summary": "Su sistema estructural de núcleo hexagonal con tres alas escalonadas confunde los vórtices de viento del desierto y reduce las oscilaciones laterales.",
+        "source": "Baker, W. F. et al. (2007). Engineering the World's Tallest — Burj Dubai. CTBUH Journal.",
+        "view": {
+          "center": [
+            25.1972,
+            55.2744
+          ],
+          "zoom": 10
+        },
+        "i18n": {
+          "name": {
+            "es": "Burj Khalifa (Núcleo Contrafuerte en Y)",
+            "fr": "Burj Khalifa (Noyau Contrefort en Y)",
+            "en": "Burj Khalifa (Buttressed Core Architecture)"
+          },
+          "location": {
+            "es": "Dubái, Emiratos Árabes Unidos",
+            "fr": "Dubaï, Émirats Arabes Unis",
+            "en": "Dubai, United Arab Emirates"
+          },
+          "period": {
+            "es": "2004 – 2010",
+            "fr": "2004 – 2010",
+            "en": "2004 – 2010"
+          },
+          "metric": {
+            "es": "828 m de altura · 163 plantas · Estructura más alta construida",
+            "fr": "828 m de hauteur · 163 étages · Plus haute structure bâtie",
+            "en": "828 m height · 163 floors · Tallest structure ever built"
+          },
+          "summary": {
+            "es": "Su sistema estructural de núcleo hexagonal con tres alas escalonadas confunde los vórtices de viento del desierto y reduce las oscilaciones laterales.",
+            "fr": "Son système structurel à noyau hexagonal et trois ailes étagées brise les tourbillons de vent du désert.",
+            "en": "Its hexagonal buttressed-core system with stepped wings disrupts desert wind vortices and minimizes lateral sway."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          55.2744,
+          25.1972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "three-gorges-dam",
+        "category": "modern_eng",
+        "subcategory": "mod_mega",
+        "name": "Presa Hidroeléctrica de las Tres Gargantas",
+        "location": "Yichang, Hubei, China",
+        "period": "1994 – 2012",
+        "metric": "22.500 MW (22,5 GW) · 2.335 m longitud · 39,3 km³ embalse",
+        "summary": "Mayor central eléctrica del mundo por capacidad instalada. Controla las crecidas históricas del Yangtsé y cuenta con un ascensor vertical de buques de 113 m.",
+        "source": "International Hydropower Association & NASA Earth Observatory.",
+        "view": {
+          "center": [
+            30.8231,
+            111.0033
+          ],
+          "zoom": 8
+        },
+        "i18n": {
+          "name": {
+            "es": "Presa Hidroeléctrica de las Tres Gargantas",
+            "fr": "Barrage Hydroélectrique des Trois-Gorges",
+            "en": "Three Gorges Hydroelectric Dam"
+          },
+          "location": {
+            "es": "Yichang, Hubei, China",
+            "fr": "Yichang, Hubei, Chine",
+            "en": "Yichang, Hubei, China"
+          },
+          "period": {
+            "es": "1994 – 2012",
+            "fr": "1994 – 2012",
+            "en": "1994 – 2012"
+          },
+          "metric": {
+            "es": "22.500 MW (22,5 GW) · 2.335 m longitud · 39,3 km³ embalse",
+            "fr": "22 500 MW (22,5 GW) · 2 335 m longueur · 39,3 km³ réservoir",
+            "en": "22,500 MW (22.5 GW) · 2,335 m length · 39.3 km³ reservoir"
+          },
+          "summary": {
+            "es": "Mayor central eléctrica del mundo por capacidad instalada. Controla las crecidas históricas del Yangtsé y cuenta con un ascensor vertical de buques de 113 m.",
+            "fr": "Plus grande centrale électrique au monde en capacité installée, équipée d'un ascenseur à bateaux vertical de 113 m.",
+            "en": "World's largest power station by installed capacity, controlling Yangtze floods and featuring a 113 m vertical ship lift."
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          111.0033,
+          30.8231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "panama-canal",
+        "category": "modern_eng",
+        "subcategory": "mod_mega",
+        "name": "Canal Interoceánico de Panamá",
+        "location": "Panamá (Atlántico – Pacífico)",
+        "period": "1914 (Esclusas Neopanamax 2016)",
+        "metric": "82 km longitud · Esclusas elevan buques a 26 msnm (Lago Gatún)",
+        "summary": "Conecta los océanos Atlántico y Pacífico mediante esclusas hidráulicas alimentadas por gravedad desde el lago artificial Gatún.",
+        "source": "McCullough, D. (1977). The Path Between the Seas. Simon & Schuster.",
+        "view": {
+          "center": [
+            9.15,
+            -79.75
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Canal Interoceánico de Panamá",
+            "fr": "Canal Interocéanique de Panama",
+            "en": "Panama Interoceanic Canal"
+          },
+          "location": {
+            "es": "Panamá (Atlántico – Pacífico)",
+            "fr": "Panama (Atlantique – Pacifique)",
+            "en": "Panama (Atlantic – Pacific)"
+          },
+          "period": {
+            "es": "1914 (Esclusas Neopanamax 2016)",
+            "fr": "1914 (Écluses Neopanamax 2016)",
+            "en": "1914 (Neopanamax Locks 2016)"
+          },
+          "metric": {
+            "es": "82 km longitud · Esclusas elevan buques a 26 msnm (Lago Gatún)",
+            "fr": "82 km longueur · Écluses élevant les navires à 26 m (Lac Gatún)",
+            "en": "82 km length · Locks lift vessels 26 m asl (Lake Gatún)"
+          },
+          "summary": {
+            "es": "Conecta los océanos Atlántico y Pacífico mediante esclusas hidráulicas alimentadas por gravedad desde el lago artificial Gatún.",
+            "fr": "Relie les océans Atlantique et Pacifique grâce à des écluses hydrauliques alimentées par gravité depuis le lac Gatún.",
+            "en": "Connects the Atlantic and Pacific Oceans via gravity-fed hydraulic locks supplied by artificial Lake Gatún."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -79.566,
+            8.951
+          ],
+          [
+            -79.68,
+            9.05
+          ],
+          [
+            -79.82,
+            9.18
+          ],
+          [
+            -79.921,
+            9.372
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "channel-tunnel",
+        "category": "modern_eng",
+        "subcategory": "mod_mega",
+        "name": "Eurotúnel (Túnel Submarino del Canal de la Mancha)",
+        "location": "Folkestone (Reino Unido) – Coquelles (Francia)",
+        "period": "1988 – 1994",
+        "metric": "50,45 km longitud · Tramo submarino más largo del mundo (37,9 km)",
+        "summary": "Perforado a una profundidad media de 45 m bajo el lecho marino en el estrato impermeable de marga calcárea (Chalk Marl).",
+        "source": "Kirkland, C. J. (1995). Engineering the Channel Tunnel. CRC Press.",
+        "view": {
+          "center": [
+            51.01,
+            1.48
+          ],
+          "zoom": 9
+        },
+        "i18n": {
+          "name": {
+            "es": "Eurotúnel (Túnel Submarino del Canal de la Mancha)",
+            "fr": "Eurotunnel (Tunnel Sous-Marin sous la Manche)",
+            "en": "Channel Tunnel (Subsea Railway Tunnel)"
+          },
+          "location": {
+            "es": "Folkestone (Reino Unido) – Coquelles (Francia)",
+            "fr": "Folkestone (Royaume-Uni) – Coquelles (France)",
+            "en": "Folkestone (UK) – Coquelles (France)"
+          },
+          "period": {
+            "es": "1988 – 1994",
+            "fr": "1988 – 1994",
+            "en": "1988 – 1994"
+          },
+          "metric": {
+            "es": "50,45 km longitud · Tramo submarino más largo del mundo (37,9 km)",
+            "fr": "50,45 km longueur · Plus long tronçon sous-marin au monde (37,9 km)",
+            "en": "50.45 km length · Longest undersea tunnel section globally (37.9 km)"
+          },
+          "summary": {
+            "es": "Perforado a una profundidad media de 45 m bajo el lecho marino en el estrato impermeable de marga calcárea (Chalk Marl).",
+            "fr": "Foré à 45 m sous le fond marin dans la couche imperméable de craie bleue (Chalk Marl).",
+            "en": "Bored 45 m beneath the seabed within the impermeable Chalk Marl geological stratum."
+          }
+        }
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            1.15,
+            51.095
+          ],
+          [
+            1.48,
+            51.01
+          ],
+          [
+            1.785,
+            50.925
+          ]
+        ]
+      }
+    }
+  ]
+}
