@@ -41,3 +41,12 @@ test('las plantillas HTML con datos del atlas escapan el texto (esc)', () => {
   assert.doesNotMatch(html, /\$\{(feat|m)\.(title|location|metric|era)\[currentLang\]\}/);
   assert.doesNotMatch(html, /\('\$\{(feat|m)\.id\}'/);
 });
+
+test('el área del mapa está aislada (isolate) y ningún panel supera el z-index de la cabecera fija', () => {
+  assert.match(html, /<main class="[^"]*\bisolate\b/);
+  const header = Number(html.match(/<header[^>]*z-\[(\d+)\]/)?.[1]);
+  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const zs = [...main.matchAll(/\sz-\[(\d+)\]/g)].map((m) => Number(m[1]));
+  assert.ok(header >= 1000);
+  assert.ok(zs.length > 0 && zs.every((z) => z < header), `z-index dentro de <main> debe ser < ${header}: ${zs}`);
+});
