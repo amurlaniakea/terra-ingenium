@@ -141,9 +141,9 @@
 
   <!-- BARRA SUPERIOR / HEADER -->
   <header class="glass-panel sticky top-0 z-[1000] px-4 py-3 sm:px-6 border-b">
-    <div class="max-w-[1920px] mx-auto grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,1fr)_minmax(240px,26rem)_auto] items-center gap-x-4 gap-y-3">
+    <div class="max-w-[1920px] mx-auto grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-[minmax(0,1fr)_minmax(240px,26rem)_auto_auto] items-center gap-x-3 md:gap-x-4 gap-y-3">
       <!-- Identidad y título -->
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-3 min-w-0 col-start-1 row-start-1">
         <button id="toggle-layers-btn" class="shrink-0 p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition flex items-center justify-center" title="Capas / Layers" aria-label="Capas / Layers">
           <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
@@ -151,8 +151,8 @@
         </button>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="shrink-0 inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
-            <h1 id="ui-title" class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">
+            <span class="hidden sm:inline-block shrink-0 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+            <h1 id="ui-title" class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight sm:truncate">
               Terra Ingenium — Atlas Didáctico Mundial
             </h1>
           </div>
@@ -162,13 +162,8 @@
         </div>
       </div>
 
-      <!-- Controles: idioma, tema y documentación -->
-      <div class="flex items-center gap-2 md:order-3">
-        <div class="flex items-center rounded-xl border border-slate-500/30 overflow-hidden text-xs font-semibold" role="group" aria-label="Language switcher">
-          <button data-lang="es" class="lang-btn px-3 py-2 bg-cyan-500 text-slate-950 transition">ES</button>
-          <button data-lang="fr" class="lang-btn px-3 py-2 hover:bg-cyan-500/20 transition">FR</button>
-          <button data-lang="en" class="lang-btn px-3 py-2 hover:bg-cyan-500/20 transition">EN</button>
-        </div>
+      <!-- Tema y documentación -->
+      <div class="col-start-2 row-start-1 md:col-start-4 flex items-center gap-2">
         <button id="theme-toggle" class="p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition leading-none" title="Cambiar tema" aria-label="Cambiar tema">
           <span id="theme-icon">☀️</span>
         </button>
@@ -178,8 +173,15 @@
         </button>
       </div>
 
+      <!-- Idioma -->
+        <div class="col-start-2 row-start-2 md:col-start-3 md:row-start-1 flex items-center rounded-xl border border-slate-500/30 overflow-hidden text-xs font-semibold" role="group" aria-label="Language switcher">
+          <button data-lang="es" class="lang-btn px-2.5 py-2 bg-cyan-500 text-slate-950 transition">ES</button>
+          <button data-lang="fr" class="lang-btn px-2.5 py-2 hover:bg-cyan-500/20 transition">FR</button>
+          <button data-lang="en" class="lang-btn px-2.5 py-2 hover:bg-cyan-500/20 transition">EN</button>
+        </div>
+
       <!-- Buscador: segunda fila en móvil, columna central en escritorio -->
-      <div class="relative col-span-2 md:col-span-1 md:order-2">
+      <div class="relative col-start-1 row-start-2 md:col-start-2 md:row-start-1">
         <input
           id="search-input"
           type="text"
@@ -201,7 +203,7 @@
     <div class="relative flex-1 flex overflow-hidden" style="min-height: 580px;">
 
       <!-- PANEL IZQUIERDO: CONTROL DE CAPAS JERÁRQUICO -->
-      <aside id="layers-panel" class="glass-panel w-80 sm:w-88 max-w-[88vw] z-[900] flex flex-col border-r transition-transform duration-300 absolute md:relative inset-y-0 left-0 shadow-2xl md:shadow-none">
+      <aside id="layers-panel" class="glass-panel w-80 sm:w-88 max-w-[88vw] z-[1001] md:translate-x-0 flex flex-col border-r transition-transform duration-300 absolute md:relative inset-y-0 left-0 shadow-2xl md:shadow-none">
         <div class="p-3.5 border-b border-slate-500/20 flex items-center justify-between">
           <div>
             <h2 id="ui-layers-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">
@@ -2359,6 +2361,9 @@
     });
 
     const layersPanel = document.getElementById("layers-panel");
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      layersPanel.classList.add("-translate-x-full"); // en móvil el panel empieza cerrado
+    }
     document.getElementById("toggle-layers-btn").addEventListener("click", () => {
       layersPanel.classList.toggle("-translate-x-full");
       layersPanel.classList.toggle("md:hidden");
