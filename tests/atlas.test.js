@@ -1,10 +1,17 @@
+// SPDX-FileCopyrightText: 2026 Pedro Sordo Martínez <amurlaniakea@gmail.com>
+// SPDX-License-Identifier: AGPL-3.0-or-later
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const files = ['data/demografia.geojson','data/arquitectura-ingenieria.geojson','data/megaestructuras-cientificas.geojson','data/geografia-extrema.geojson'];
-test('index.html referencia los archivos GeoJSON y tiene autoría y licencia', () => {
-  const html = fs.readFileSync('index.html', 'utf8');
-  assert.match(html, /loadTerraIngeiumGeoJSON/);
+
+const html = fs.readFileSync('index.html', 'utf8');
+
+test('index.html tiene autoría y licencia', () => {
   assert.match(html, /Pedro Sordo Martínez/);
-  for (const f of files) assert.ok(html.includes(f));
+  assert.match(html, /AGPL-3\.0-or-later/);
+});
+
+test('no existe un segundo cargador GeoJSON que duplique las entidades del atlas', () => {
+  assert.doesNotMatch(html, /loadTerraIngeiumGeoJSON/);
+  assert.doesNotMatch(html, /fetch\(\s*file\s*\)/);
 });
