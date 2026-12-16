@@ -140,72 +140,58 @@
 <body class="flex flex-col min-h-screen">
 
   <!-- BARRA SUPERIOR / HEADER -->
-  <header class="glass-panel sticky top-0 z-[1000] px-3 py-2.5 sm:px-5 border-b">
-    <div class="max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Identidad y Título -->
-      <div class="flex items-center gap-3">
-        <button id="toggle-layers-btn" class="p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition flex items-center justify-center" title="Capas / Layers">
+  <header class="glass-panel sticky top-0 z-[1000] px-4 py-3 sm:px-6 border-b">
+    <div class="max-w-[1920px] mx-auto grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,1fr)_minmax(240px,26rem)_auto] items-center gap-x-4 gap-y-3">
+      <!-- Identidad y título -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="toggle-layers-btn" class="shrink-0 p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition flex items-center justify-center" title="Capas / Layers" aria-label="Capas / Layers">
           <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
         </button>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            <h1 id="ui-title" class="text-sm sm:text-lg font-extrabold tracking-tight">
+            <span class="shrink-0 inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+            <h1 id="ui-title" class="text-base sm:text-lg font-extrabold tracking-tight leading-tight truncate">
               Terra Ingenium — Atlas Didáctico Mundial
             </h1>
-            <span class="hidden xl:inline-block text-[11px] font-mono-tech px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-              Esri · Wikimedia · GeoJSON
-            </span>
           </div>
-          <p id="ui-subtitle" class="text-[11px] sm:text-xs opacity-75 hidden sm:block">
+          <p id="ui-subtitle" class="mt-0.5 text-xs opacity-75 leading-snug hidden sm:block truncate">
             Relación entre geografía extrema, demografía humana e ingeniería histórica y científica
           </p>
         </div>
       </div>
 
-      <!-- Buscador rápido -->
-      <div class="relative flex-1 max-w-xs lg:max-w-sm order-3 sm:order-2 w-full sm:w-auto">
+      <!-- Controles: idioma, tema y documentación -->
+      <div class="flex items-center gap-2 md:order-3">
+        <div class="flex items-center rounded-xl border border-slate-500/30 overflow-hidden text-xs font-semibold" role="group" aria-label="Language switcher">
+          <button data-lang="es" class="lang-btn px-3 py-2 bg-cyan-500 text-slate-950 transition">ES</button>
+          <button data-lang="fr" class="lang-btn px-3 py-2 hover:bg-cyan-500/20 transition">FR</button>
+          <button data-lang="en" class="lang-btn px-3 py-2 hover:bg-cyan-500/20 transition">EN</button>
+        </div>
+        <button id="theme-toggle" class="p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition leading-none" title="Cambiar tema" aria-label="Cambiar tema">
+          <span id="theme-icon">☀️</span>
+        </button>
+        <button id="docs-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 text-xs font-semibold transition" aria-label="Fuentes & GeoJSON">
+          <span aria-hidden="true">ⓘ</span>
+          <span id="ui-docs-btn" class="hidden lg:inline">Fuentes & GeoJSON</span>
+        </button>
+      </div>
+
+      <!-- Buscador: segunda fila en móvil, columna central en escritorio -->
+      <div class="relative col-span-2 md:col-span-1 md:order-2">
         <input
           id="search-input"
           type="text"
           autocomplete="off"
           placeholder="Buscar lugar, país, río, DOI..."
-          class="w-full text-xs sm:text-sm pl-8 pr-3 py-1.5 rounded-xl bg-slate-500/10 border border-slate-500/30 focus:outline-none focus:border-cyan-400 transition"
+          class="w-full text-sm pl-9 pr-3 py-2 rounded-xl bg-slate-500/10 border border-slate-500/30 focus:outline-none focus:border-cyan-400 transition"
         />
-        <svg class="w-4 h-4 opacity-60 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 opacity-60 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="M21 21l-4.35-4.35"></path>
         </svg>
         <div id="search-results" class="hidden absolute left-0 right-0 mt-1.5 glass-panel border rounded-xl shadow-2xl max-h-64 overflow-y-auto z-[1100] divide-y divide-slate-500/20"></div>
-      </div>
-
-      <!-- Controles: Mapa base (Esri World Street / Esri Topo / Wikimedia), Idioma (ES/FR/EN), Tema, Info -->
-      <div class="flex items-center gap-1.5 sm:gap-2 order-2 sm:order-3">
-        <!-- Selector Mapa Base Libre sin API Key -->
-        <select id="basemap-select" aria-label="Mapa base libre" class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-500/15 border border-slate-500/30 focus:outline-none focus:border-cyan-400 cursor-pointer font-medium">
-          <option value="esri_street">Esri World Street</option>
-          <option value="esri_topo">Esri World Topo</option>
-          <option value="wikimedia">Wikimedia Maps</option>
-        </select>
-
-        <!-- Selector Trilingüe ES / FR / EN -->
-        <div class="flex items-center rounded-xl border border-slate-500/30 overflow-hidden text-xs font-semibold" role="group" aria-label="Language switcher">
-          <button data-lang="es" class="lang-btn px-2.5 py-1.5 bg-cyan-500 text-slate-950 transition">ES</button>
-          <button data-lang="fr" class="lang-btn px-2.5 py-1.5 hover:bg-cyan-500/20 transition">FR</button>
-          <button data-lang="en" class="lang-btn px-2.5 py-1.5 hover:bg-cyan-500/20 transition">EN</button>
-        </div>
-
-        <!-- Botón Tema Oscuro / Claro -->
-        <button id="theme-toggle" class="p-1.5 sm:p-2 rounded-xl border border-slate-500/30 hover:border-cyan-400/60 transition" title="Cambiar tema">
-          <span id="theme-icon">☀️</span>
-        </button>
-
-        <!-- Botón Arquitectura GeoJSON -->
-        <button id="docs-btn" class="hidden md:inline-flex px-2.5 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 text-xs font-semibold transition">
-          <span id="ui-docs-btn">Fuentes & GeoJSON</span>
-        </button>
       </div>
     </div>
   </header>
@@ -221,7 +207,7 @@
             <h2 id="ui-layers-title" class="text-xs font-bold uppercase tracking-wider text-cyan-400">
               Capas Temáticas (GeoJSON)
             </h2>
-            <p id="ui-layers-count" class="text-[11px] opacity-75 mt-0.5">37 elementos georreferenciados</p>
+            <p id="ui-layers-count" class="text-[11px] opacity-75 mt-0.5">51 elementos georreferenciados</p>
           </div>
           <div class="flex items-center gap-1.5">
             <button id="btn-show-all" class="text-[11px] px-2 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 hover:bg-cyan-500/25 font-medium transition">
@@ -251,6 +237,15 @@
       <!-- ÁREA CENTRAL DEL MAPA LEAFLET -->
       <div class="relative flex-1 h-full min-h-[580px]">
         <div id="map" class="w-full h-full absolute inset-0"></div>
+
+        <!-- Selector de mapa base (flotante, sin clave de API) -->
+        <div class="absolute top-3 right-3 z-[800]">
+          <select id="basemap-select" aria-label="Mapa base libre" class="glass-panel border text-xs px-3 py-1.5 rounded-xl focus:outline-none focus:border-cyan-400 cursor-pointer font-medium shadow-lg">
+            <option value="esri_street">Esri World Street</option>
+            <option value="esri_topo">Esri World Topo</option>
+            <option value="osm">OpenStreetMap</option>
+          </select>
+        </div>
 
         <!-- Controles flotantes inferiores sobre el mapa (botón plegable inicia visible y catálogo plegado) -->
         <div class="absolute bottom-5 left-3 z-[800] flex flex-wrap items-center gap-2">
@@ -358,7 +353,7 @@
         <!-- Filtros del Catálogo -->
         <div class="flex flex-wrap items-center gap-2">
           <select id="catalog-cat-filter" class="text-xs px-2.5 py-1.5 rounded-xl bg-slate-500/15 border border-slate-500/30 focus:outline-none focus:border-cyan-400">
-            <option value="all">Todas las categorías (37)</option>
+            <option value="all">Todas las categorías (51)</option>
           </select>
 
           <input
@@ -421,7 +416,7 @@
         <span class="opacity-40">|</span>
         <span class="font-mono-tech text-[11px] opacity-75">AGPL-3.0-or-later</span>
         <span class="opacity-40">|</span>
-        <a href="https://dev.to/magopredator" target="_blank" rel="noopener noreferrer" class="font-bold tracking-wide hover:opacity-85 transition">
+        <a href="https://dev.to/magopredator" target="_blank" rel="noopener me" class="font-bold tracking-wide hover:opacity-85 transition">
           <span style="color: #10b981;">MagoPredator</span> <span style="color: #ef4444;">SPAIN</span>
         </a>
       </div>
@@ -485,7 +480,7 @@
             <div>├── data/physical_geography.geojson</div>
             <div>└── tests/atlas.test.js (Node 22 native test runner)</div>
           </div>
-          <p><strong>Cartografía base 100 % libre:</strong> Esri World Street, Esri World Topo y Wikimedia Maps sin claves de API ni marcas de agua. Geometrías verificadas en WGS84 (EPSG:4326) con bibliografía revisada por pares.</p>
+          <p><strong>Cartografía base 100 % libre:</strong> Esri World Street, Esri World Topo y OpenStreetMap sin claves de API ni marcas de agua. Geometrías verificadas en WGS84 (EPSG:4326) con bibliografía revisada por pares.</p>
         `
       },
       fr: {
@@ -534,7 +529,7 @@
             <div>├── data/physical_geography.geojson</div>
             <div>└── tests/atlas.test.js (Node 22 native test runner)</div>
           </div>
-          <p><strong>Fonds de carte 100 % libres :</strong> Esri World Street, Esri World Topo et Wikimedia Maps sans clé API ni filigrane. Géométries vérifiées en WGS84 (EPSG:4326).</p>
+          <p><strong>Fonds de carte 100 % libres :</strong> Esri World Street, Esri World Topo et OpenStreetMap sans clé API ni filigrane. Géométries vérifiées en WGS84 (EPSG:4326).</p>
         `
       },
       en: {
@@ -583,7 +578,7 @@
             <div>├── data/physical_geography.geojson</div>
             <div>└── tests/atlas.test.js (Node 22 native test runner)</div>
           </div>
-          <p><strong>100% Free Base Maps:</strong> Esri World Street, Esri World Topo, and Wikimedia Maps with zero API keys or watermarks. Geometries verified in WGS84 (EPSG:4326) and peer-reviewed literature.</p>
+          <p><strong>100% Free Base Maps:</strong> Esri World Street, Esri World Topo, and OpenStreetMap with zero API keys or watermarks. Geometries verified in WGS84 (EPSG:4326) and peer-reviewed literature.</p>
         `
       }
     };
@@ -739,7 +734,7 @@
     }
 
     // =========================================================================
-    // 3. DATASET GEORREFERENCIADO COMPLETO (37 HITOS VERIFICADOS)
+    // 3. DATASET GEORREFERENCIADO COMPLETO (51 HITOS VERIFICADOS)
     // =========================================================================
     const ATLAS_FEATURES = [
       // --- CATEGORÍA 1: DEMOGRAFÍA Y ASENTAMIENTOS HUMANOS ---
@@ -1845,8 +1840,8 @@
         attribution: "Tiles &copy; Esri, USGS, NOAA",
         maxZoom: 19
       }),
-      wikimedia: L.tileLayer("https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png", {
-        attribution: "&copy; OpenStreetMap contributors, Wikimedia Maps",
+      osm: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\" rel=\"noopener\">OpenStreetMap</a> contributors",
         maxZoom: 19
       })
     };
@@ -2317,7 +2312,7 @@
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
     });
 
-    // Cambio de mapa base (Esri World Street / Esri World Topo / Wikimedia)
+    // Cambio de mapa base (Esri World Street / Esri World Topo / OpenStreetMap)
     document.getElementById("basemap-select").addEventListener("change", (e) => {
       const key = e.target.value;
       if (BASEMAPS[key]) {
