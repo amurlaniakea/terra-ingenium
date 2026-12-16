@@ -26,6 +26,14 @@ export function extractFeatures(htmlPath = 'index.html') {
   return vm.runInNewContext(code, {}, { timeout: 5000 });
 }
 
+export function extractRoutes(htmlPath = 'index.html') {
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  const start = html.indexOf('const ROUTES = [');
+  const end = html.indexOf('\n    ];', start) + '\n    ];'.length;
+  if (start < 0 || end < start) throw new Error('No se encontró ROUTES en ' + htmlPath);
+  return vm.runInNewContext(html.slice(start, end) + '\nROUTES;', {}, { timeout: 5000 });
+}
+
 const round = (n) => Math.round(n * 1e5) / 1e5;
 function roundCoords(c) {
   return typeof c === 'number' ? round(c) : c.map(roundCoords);

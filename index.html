@@ -261,7 +261,16 @@
             <span id="ui-catalog-toggle">Catálogo de Datos y Estudio</span>
             <span id="catalog-chevron" class="text-[10px] ml-0.5">▲</span>
           </button>
+
+          <button id="routes-btn" class="glass-panel border border-amber-400/50 bg-amber-500/15 text-amber-400 px-3.5 py-1.5 rounded-xl text-xs font-bold hover:bg-amber-500/25 transition shadow-lg flex items-center gap-1.5" aria-expanded="false" aria-controls="routes-panel">
+            <span aria-hidden="true">🧭</span>
+            <span id="ui-routes-btn" class="hidden sm:inline">Rutas didácticas</span>
+            <span id="ui-routes-btn-short" class="sm:hidden">Rutas</span>
+          </button>
         </div>
+
+        <!-- Panel de rutas didácticas (recorridos guiados) -->
+        <section id="routes-panel" class="hidden absolute left-3 bottom-28 sm:bottom-16 z-[850] w-[min(24rem,calc(100%-1.5rem))] max-h-[60%] overflow-y-auto glass-panel border rounded-2xl shadow-2xl p-4" aria-live="polite"></section>
       </div>
 
       <!-- PANEL DERECHO: FICHA DIDÁCTICA DETALLADA (DOSSIER) -->
@@ -450,6 +459,17 @@
         symLine: "Traza / Eje",
         symPoly: "Bioma / Área",
         resetView: "Vista Mundial",
+        routesBtn: "Rutas didácticas",
+        routesBtnShort: "Rutas",
+        routesIntro: "Recorridos guiados que enlazan hitos del atlas con una pequeña historia.",
+        routeStops: "{n} paradas",
+        routeStep: "Parada {i} de {n}",
+        routePrev: "Anterior",
+        routeNext: "Siguiente",
+        routeFinish: "Finalizar",
+        routeBack: "Todas las rutas",
+        routeClose: "Cerrar",
+        routeOpenDossier: "Ver ficha completa",
         catalogToggle: "Catálogo de Datos y Estudio",
         catDrawerTitle: "Catálogo Didáctico de Construcciones, Demografía y Geografía Extrema",
         catDrawerSub: "Explora, filtra y compara todos los registros georreferenciados del atlas para estudio en aula",
@@ -499,6 +519,17 @@
         symLine: "Tracé / Axe",
         symPoly: "Biome / Zone",
         resetView: "Vue Mondiale",
+        routesBtn: "Parcours didactiques",
+        routesBtnShort: "Parcours",
+        routesIntro: "Itinéraires guidés reliant des sites de l'atlas par un court récit.",
+        routeStops: "{n} étapes",
+        routeStep: "Étape {i} sur {n}",
+        routePrev: "Précédent",
+        routeNext: "Suivant",
+        routeFinish: "Terminer",
+        routeBack: "Tous les parcours",
+        routeClose: "Fermer",
+        routeOpenDossier: "Voir la fiche complète",
         catalogToggle: "Catalogue de Données et d'Étude",
         catDrawerTitle: "Catalogue Didactique des Constructions, Démographie et Géographie Extrême",
         catDrawerSub: "Explorez, filtrez et comparez tous les enregistrements géoréférencés de l'atlas",
@@ -548,6 +579,17 @@
         symLine: "Trace / Axis",
         symPoly: "Biome / Area",
         resetView: "World View",
+        routesBtn: "Guided routes",
+        routesBtnShort: "Routes",
+        routesIntro: "Guided journeys linking atlas sites with a short story.",
+        routeStops: "{n} stops",
+        routeStep: "Stop {i} of {n}",
+        routePrev: "Previous",
+        routeNext: "Next",
+        routeFinish: "Finish",
+        routeBack: "All routes",
+        routeClose: "Close",
+        routeOpenDossier: "View full dossier",
         catalogToggle: "Data & Study Catalog",
         catDrawerTitle: "Didactic Catalog of Structures, Demographics & Extreme Geography",
         catDrawerSub: "Explore, filter, and compare all georeferenced atlas records for classroom study",
@@ -1819,6 +1861,140 @@
     ];
 
     // =========================================================================
+    // 3b. RUTAS DIDÁCTICAS (recorridos guiados entre hitos del atlas)
+    //     Cada parada referencia un id de ATLAS_FEATURES y añade un texto narrativo.
+    // =========================================================================
+    const ROUTES = [
+      {
+        id: "indo-valeriepieris",
+        title: {
+          es: "Del valle del Indo al Círculo de Valeriepieris",
+          fr: "De la vallée de l'Indus au cercle de Valeriepieris",
+          en: "From the Indus Valley to the Valeriepieris Circle"
+        },
+        summary: {
+          es: "Cómo los grandes ríos de Asia concentraron a la mitad de la humanidad.",
+          fr: "Comment les grands fleuves d'Asie ont rassemblé la moitié de l'humanité.",
+          en: "How Asia's great rivers gathered half of humanity."
+        },
+        steps: [
+          {
+            id: "cradle-indus",
+            text: {
+              es: "Hacia el 2600 a. C. la civilización harappense ya planificaba sus ciudades con calles ortogonales y drenaje subterráneo cubierto. Un gran río no solo daba agua: organizaba la ciudad.",
+              fr: "Vers 2600 av. J.-C., la civilisation harappéenne planifiait déjà ses villes avec des rues orthogonales et un drainage souterrain couvert. Un grand fleuve ne fournissait pas seulement de l'eau : il organisait la ville.",
+              en: "Around 2600 BCE the Harappan civilization was already planning its cities with orthogonal streets and covered underground drainage. A great river did not just supply water: it organized the city."
+            }
+          },
+          {
+            id: "himalayas-everest",
+            text: {
+              es: "Al norte, la colisión de las placas Índica y Euroasiática levantó el Himalaya. Esa cordillera alimenta los grandes sistemas fluviales que abastecen a más de 1.500 millones de personas.",
+              fr: "Au nord, la collision des plaques indienne et eurasiatique a soulevé l'Himalaya. Cette chaîne alimente les grands systèmes fluviaux qui approvisionnent plus de 1,5 milliard de personnes.",
+              en: "To the north, the collision of the Indian and Eurasian plates raised the Himalayas. The range feeds the great river systems that supply more than 1.5 billion people."
+            }
+          },
+          {
+            id: "cradle-yellow-river",
+            text: {
+              es: "Más al este, el loess del río Amarillo sostuvo, en tiempos de la dinastía Shang, el nacimiento de la escritura china y grandes obras de contención hidráulica.",
+              fr: "Plus à l'est, le loess du fleuve Jaune a soutenu, sous la dynastie Shang, la naissance de l'écriture chinoise et de grands ouvrages de contention hydraulique.",
+              en: "Further east, the loess of the Yellow River supported, in Shang times, the birth of Chinese writing and major hydraulic containment works."
+            }
+          },
+          {
+            id: "yangtze-river",
+            text: {
+              es: "El Yangtsé, principal arteria fluvial de Asia, desciende más de 5.000 metros desde los glaciares tibetanos hasta el mar de China Oriental, y su cuenca reúne a más de 450 millones de habitantes.",
+              fr: "Le Yangtsé, principale artère fluviale d'Asie, descend de plus de 5 000 mètres depuis les glaciers tibétains jusqu'à la mer de Chine orientale ; son bassin compte plus de 450 millions d'habitants.",
+              en: "The Yangtze, Asia's main river artery, drops more than 5,000 metres from the Tibetan glaciers to the East China Sea, and its basin holds more than 450 million people."
+            }
+          },
+          {
+            id: "valeriepieris-circle",
+            text: {
+              es: "Un círculo de unos 3.300 km de radio, apenas el 6,7 % de la superficie terrestre, reúne a más de la mitad de la humanidad, empujado por la fertilidad aluvial de los grandes ríos monzónicos.",
+              fr: "Un cercle d'environ 3 300 km de rayon, soit seulement 6,7 % de la surface terrestre, rassemble plus de la moitié de l'humanité, porté par la fertilité alluviale des grands fleuves de mousson.",
+              en: "A circle of about 3,300 km radius, just 6.7% of Earth's surface, gathers more than half of humanity, driven by the alluvial fertility of the great monsoon rivers."
+            }
+          },
+          {
+            id: "yuxi-circle",
+            text: {
+              es: "En 2022 una optimización geodésica exacta afinó el círculo y desplazó su centro hacia Yuxi, en Yunnan. Del drenaje de la antigüedad al reparto actual de la población: los ríos ayudaron a dibujar dónde vivimos.",
+              fr: "En 2022, une optimisation géodésique exacte a affiné le cercle et déplacé son centre vers Yuxi, au Yunnan. Du drainage antique à la répartition actuelle de la population : les fleuves ont aidé à dessiner où nous vivons.",
+              en: "In 2022 an exact geodesic optimization refined the circle and moved its centre to Yuxi, in Yunnan. From ancient drainage to today's population map: rivers helped draw where we live."
+            }
+          }
+        ]
+      },
+      {
+        id: "murallas-lhc",
+        title: {
+          es: "De las murallas ciclópeas al LHC",
+          fr: "Des murailles cyclopéennes au LHC",
+          en: "From Cyclopean Walls to the LHC"
+        },
+        summary: {
+          es: "Más de tres mil años de ingeniería: de mover bloques gigantes a ajustar la materia con precisión.",
+          fr: "Plus de trois mille ans d'ingénierie : du déplacement de blocs géants à l'ajustement précis de la matière.",
+          en: "Over three thousand years of engineering: from moving giant blocks to tuning matter with precision."
+        },
+        steps: [
+          {
+            id: "mycenae-citadel",
+            text: {
+              es: "Hacia 1350–1250 a. C., Micenas dio nombre a la arquitectura «ciclópea»: los griegos clásicos creían que solo los cíclopes podían mover tales bloques. Su Puerta de los Leones introduce el triángulo de descarga, que desvía el peso del dintel.",
+              fr: "Vers 1350–1250 av. J.-C., Mycènes a donné son nom à l'architecture « cyclopéenne » : les Grecs classiques pensaient que seuls des cyclopes pouvaient déplacer de tels blocs. Sa Porte des Lions introduit le triangle de décharge, qui détourne le poids du linteau.",
+              en: "Around 1350–1250 BCE, Mycenae gave its name to 'Cyclopean' architecture: classical Greeks believed only Cyclopes could move such blocks. Its Lion Gate introduces the relieving triangle, which diverts the weight of the lintel."
+            }
+          },
+          {
+            id: "tarragona-walls",
+            text: {
+              es: "Un milenio después, en Tarraco, Roma levantó su construcción más antigua fuera de Italia sobre un zócalo megalítico sin argamasa, con bloques de hasta 4 m: la tradición ciclópea mediterránea seguía viva.",
+              fr: "Un millénaire plus tard, à Tarraco, Rome a élevé sa plus ancienne construction hors d'Italie sur un socle mégalithique sans mortier, aux blocs atteignant 4 m : la tradition cyclopéenne méditerranéenne restait vivante.",
+              en: "A millennium later, at Tarraco, Rome raised its oldest construction outside Italy on a mortarless megalithic base with blocks up to 4 m: the Mediterranean Cyclopean tradition was still alive."
+            }
+          },
+          {
+            id: "sacsayhuaman",
+            text: {
+              es: "En el siglo XV, al otro lado del mundo, los incas encajaron sin mortero bloques de caliza de hasta 128 toneladas en muros en zigzag que disipan las ondas sísmicas andinas.",
+              fr: "Au XVe siècle, de l'autre côté du monde, les Incas ont assemblé sans mortier des blocs de calcaire pesant jusqu'à 128 tonnes en murs en zigzag qui dissipent les ondes sismiques andines.",
+              en: "In the 15th century, on the other side of the world, the Incas fitted limestone blocks of up to 128 tonnes without mortar into zigzag walls that dissipate Andean seismic waves."
+            }
+          },
+          {
+            id: "segovia-aqueduct",
+            text: {
+              es: "Roma llevó la precisión topográfica a gran escala: el acueducto de Segovia, con 167 arcos y unos 20.400 sillares de granito sin argamasa, conduce el agua 15 km con un gradiente constante.",
+              fr: "Rome a porté la précision topographique à grande échelle : l'aqueduc de Ségovie, avec 167 arches et environ 20 400 blocs de granit sans mortier, conduit l'eau sur 15 km avec une pente constante.",
+              en: "Rome took topographic precision to a large scale: the Segovia aqueduct, with 167 arches and about 20,400 granite blocks without mortar, carries water 15 km at a constant gradient."
+            }
+          },
+          {
+            id: "channel-tunnel",
+            text: {
+              es: "Entre 1988 y 1994 esa misma precisión se llevó bajo el mar: el Eurotúnel (50,45 km, con 37,9 km submarinos) se perforó en una capa impermeable de marga calcárea a unos 45 m bajo el lecho marino.",
+              fr: "Entre 1988 et 1994, cette même précision est passée sous la mer : le tunnel sous la Manche (50,45 km, dont 37,9 km sous-marins) a été creusé dans une couche imperméable de marne crayeuse, à environ 45 m sous le fond marin.",
+              en: "Between 1988 and 1994 that same precision went under the sea: the Channel Tunnel (50.45 km, 37.9 km of it undersea) was bored through an impermeable layer of chalk marl about 45 m below the seabed."
+            }
+          },
+          {
+            id: "cern-lhc",
+            text: {
+              es: "Hoy el LHC es un anillo de 26,7 km a 100 m bajo tierra, con imanes superconductores a 1,9 K. Con él se descubrió el bosón de Higgs en 2012: el mismo empeño de ajustar la materia con exactitud, llevado a la escala de las partículas.",
+              fr: "Aujourd'hui, le LHC est un anneau de 26,7 km à 100 m sous terre, aux aimants supraconducteurs à 1,9 K. Il a permis de découvrir le boson de Higgs en 2012 : la même exigence d'ajuster la matière avec exactitude, portée à l'échelle des particules.",
+              en: "Today the LHC is a 26.7 km ring 100 m underground, with superconducting magnets at 1.9 K. It enabled the discovery of the Higgs boson in 2012: the same drive to shape matter with exactness, taken to the scale of particles."
+            }
+          }
+        ]
+      }
+    ];
+
+
+    // =========================================================================
     // 4. ESTADO DE LA APLICACIÓN E INICIALIZACIÓN DE MAPA LEAFLET LIBRE
     // =========================================================================
     let currentLang = "es";
@@ -2258,6 +2434,141 @@
     // =========================================================================
     // 9. INTERNACIONALIZACIÓN (ES / FR / EN) Y CAMBIO DE TEMA / MAPA BASE
     // =========================================================================
+    // =========================================================================
+    // RUTAS DIDÁCTICAS: panel, navegación entre paradas y línea de recorrido
+    // =========================================================================
+    let activeRoute = null;
+    let routeStepIndex = 0;
+    let routeLine = null;
+    const routesBtn = document.getElementById("routes-btn");
+    const routesPanel = document.getElementById("routes-panel");
+
+    function routeFeature(step) {
+      return ATLAS_FEATURES.find((f) => f.id === step.id);
+    }
+
+    function renderRoutesPanel() {
+      if (routesPanel.classList.contains("hidden")) return;
+      const t = I18N[currentLang];
+
+      if (!activeRoute) {
+        routesPanel.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">${esc(t.routesBtn)}</h2>
+              <p class="text-[11px] opacity-75 mt-0.5 leading-snug">${esc(t.routesIntro)}</p>
+            </div>
+            <button data-route-action="close" class="p-1 rounded-lg opacity-70 hover:opacity-100" aria-label="${esc(t.routeClose)}">✕</button>
+          </div>
+          <div class="space-y-2">
+            ${ROUTES.map((r) => `
+              <button data-route-action="start" data-route-id="${esc(r.id)}" class="w-full text-left p-3 rounded-xl border border-slate-500/30 hover:border-amber-400/60 hover:bg-amber-500/10 transition">
+                <div class="text-sm font-bold leading-snug">${esc(r.title[currentLang])}</div>
+                <div class="text-[11px] opacity-80 mt-0.5 leading-snug">${esc(r.summary[currentLang])}</div>
+                <div class="text-[10px] font-semibold text-amber-400 mt-1.5">${esc(t.routeStops.replace("{n}", r.steps.length))}</div>
+              </button>`).join("")}
+          </div>`;
+        return;
+      }
+
+      const total = activeRoute.steps.length;
+      const step = activeRoute.steps[routeStepIndex];
+      const feat = routeFeature(step);
+      const meta = getSubcategoryMeta(feat.subcategory);
+      const color = meta ? meta.sub.color : "#22d3ee";
+      const isFirst = routeStepIndex === 0;
+      const isLast = routeStepIndex === total - 1;
+      const dots = activeRoute.steps
+        .map((_, i) => `<span class="h-1.5 flex-1 rounded-full ${i <= routeStepIndex ? "bg-amber-400" : "bg-slate-500/30"}"></span>`)
+        .join("");
+
+      routesPanel.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400 leading-snug">${esc(activeRoute.title[currentLang])}</div>
+            <div class="text-[11px] opacity-75 mt-0.5">${esc(t.routeStep.replace("{i}", routeStepIndex + 1).replace("{n}", total))}</div>
+          </div>
+          <button data-route-action="back" class="p-1 rounded-lg opacity-70 hover:opacity-100" aria-label="${esc(t.routeBack)}" title="${esc(t.routeBack)}">✕</button>
+        </div>
+        <div class="flex gap-1 my-2.5" aria-hidden="true">${dots}</div>
+        <h3 class="text-sm font-extrabold leading-snug" style="color:${esc(color)}">${esc(feat.title[currentLang])}</h3>
+        <p class="text-[11px] opacity-70 mt-0.5 mb-2 leading-snug">📍 ${esc(feat.location[currentLang])} · ${esc(feat.era[currentLang])}</p>
+        <p class="text-xs leading-relaxed">${esc(step.text[currentLang])}</p>
+        <div class="flex items-center justify-between gap-2 mt-3.5">
+          <button data-route-action="prev" ${isFirst ? "disabled" : ""} class="px-3 py-1.5 rounded-lg border border-slate-500/30 text-xs font-semibold hover:border-amber-400/60 transition disabled:opacity-30 disabled:cursor-not-allowed">← ${esc(t.routePrev)}</button>
+          <button data-route-action="dossier" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-cyan-400 hover:bg-cyan-500/10 transition">${esc(t.routeOpenDossier)}</button>
+          <button data-route-action="next" class="px-3 py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-400 text-xs font-bold hover:bg-amber-500/30 transition">${esc(isLast ? t.routeFinish : t.routeNext)}${isLast ? "" : " →"}</button>
+        </div>`;
+    }
+
+    function goToRouteStep(index) {
+      if (!activeRoute) return;
+      routeStepIndex = Math.max(0, Math.min(index, activeRoute.steps.length - 1));
+      const feat = routeFeature(activeRoute.steps[routeStepIndex]);
+      if (!activeSubcategories.has(feat.subcategory)) {
+        activeSubcategories.add(feat.subcategory);
+        map.addLayer(subLayerGroups[feat.subcategory]);
+        renderLayerTree();
+        updateFeatureCounter();
+      }
+      map.flyTo(feat.center, feat.zoom || 6, { duration: 1.4 });
+      renderRoutesPanel();
+    }
+
+    function startRoute(routeId) {
+      const route = ROUTES.find((r) => r.id === routeId);
+      if (!route) return;
+      activeRoute = route;
+      if (routeLine) map.removeLayer(routeLine);
+      routeLine = L.polyline(
+        route.steps.map((s) => routeFeature(s).center),
+        { color: "#f59e0b", weight: 2.5, opacity: 0.85, dashArray: "2 8", lineCap: "round" }
+      ).addTo(map);
+      goToRouteStep(0);
+    }
+
+    function leaveRoute() {
+      activeRoute = null;
+      routeStepIndex = 0;
+      if (routeLine) {
+        map.removeLayer(routeLine);
+        routeLine = null;
+      }
+      renderRoutesPanel();
+    }
+
+    function setRoutesPanelOpen(open) {
+      routesPanel.classList.toggle("hidden", !open);
+      routesBtn.setAttribute("aria-expanded", String(open));
+      if (open) renderRoutesPanel();
+      else leaveRoute();
+    }
+
+    routesBtn.addEventListener("click", () => setRoutesPanelOpen(routesPanel.classList.contains("hidden")));
+
+    routesPanel.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-route-action]");
+      if (!el || el.disabled) return;
+      switch (el.dataset.routeAction) {
+        case "start": startRoute(el.dataset.routeId); break;
+        case "prev": goToRouteStep(routeStepIndex - 1); break;
+        case "next":
+          if (routeStepIndex >= activeRoute.steps.length - 1) leaveRoute();
+          else goToRouteStep(routeStepIndex + 1);
+          break;
+        case "dossier": openFeatureDossier(routeFeature(activeRoute.steps[routeStepIndex]).id, false); break;
+        case "back": leaveRoute(); break;
+        case "close": setRoutesPanelOpen(false); break;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!activeRoute || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName || "")) return;
+      if (e.key === "ArrowRight") goToRouteStep(routeStepIndex + 1);
+      else if (e.key === "ArrowLeft") goToRouteStep(routeStepIndex - 1);
+      else if (e.key === "Escape") leaveRoute();
+    });
+
     function applyLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
@@ -2277,6 +2588,9 @@
       document.getElementById("ui-sym-poly").textContent = t.symPoly;
       document.getElementById("ui-reset-view").textContent = t.resetView;
       document.getElementById("ui-catalog-toggle").textContent = t.catalogToggle;
+      document.getElementById("ui-routes-btn").textContent = t.routesBtn;
+      document.getElementById("ui-routes-btn-short").textContent = t.routesBtnShort;
+      renderRoutesPanel();
       document.getElementById("ui-cat-drawer-title").textContent = t.catDrawerTitle;
       document.getElementById("ui-cat-drawer-sub").textContent = t.catDrawerSub;
       document.getElementById("catalog-text-filter").placeholder = t.catFilterPlaceholder;

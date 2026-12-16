@@ -10,6 +10,7 @@ Atlas didáctico interactivo que relaciona geografía extrema, demografía human
 - **Fuente de verdad:** `ATLAS_FEATURES` en `index.html`.
 - **Datos abiertos:** `data/*.geojson` se generan con `node scripts/export-geojson.js` (una colección por categoría, con textos en tres idiomas). Los tests comprueban que están sincronizados.
 - **Pruebas:** `node --test tests/*.test.js`.
+- **Rutas didácticas:** recorridos guiados (`ROUTES` en `index.html`) que enlazan hitos con una pequeña historia; botón 🧭 sobre el mapa.
 - **Ejecutar en local:** `python3 -m http.server 8000` y abrir http://localhost:8000.
 
 ## English (EN)
@@ -43,6 +44,7 @@ La geometría usa coordenadas GeoJSON `[lon, lat]` (WGS84).
 1. Edita `ATLAS_FEATURES` en `index.html` (nunca los `.geojson` a mano).
 2. Ejecuta `node scripts/export-geojson.js` y luego `node --test tests/*.test.js`.
 3. Envía el cambio con la fuente primaria de cada dato.
+4. Para añadir una ruta didáctica, agrega un objeto a `ROUTES` en `index.html` (título, resumen y texto de cada parada en ES/FR/EN; las paradas referencian ids de `ATLAS_FEATURES`). Los tests lo validan.
 
 ## Créditos de mapas / Map credits
 Teselas: Esri World Street / World Topo (© Esri, USGS, NOAA) y OpenStreetMap (© colaboradores de OpenStreetMap). Mapa: [Leaflet](https://leafletjs.com/).
