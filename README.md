@@ -55,5 +55,10 @@ Ver `CITATION.cff` (DOI de Zenodo pendiente de la primera release).
 ## Licencia / License
 AGPL-3.0-or-later. Texto completo en `LICENSE`.
 
+## 📧 Contacto
+- **Autor**: Pedro Sordo Martínez
+- **e-mail**: amurlaniakea@gmail.com
+- **Hugging Face**: [MagoPredator](https://huggingface.co/MagoPredator)
+
 ---
 © 2026 Pedro Sordo Martínez · <a href="https://dev.to/magopredator" rel="noopener me"><b>MagoPredator</b> SPAIN</a>
