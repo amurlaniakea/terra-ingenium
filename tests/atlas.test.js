@@ -15,3 +15,14 @@ test('no existe un segundo cargador GeoJSON que duplique las entidades del atlas
   assert.doesNotMatch(html, /loadTerraIngeiumGeoJSON/);
   assert.doesNotMatch(html, /fetch\(\s*file\s*\)/);
 });
+
+test('el repositorio incluye los archivos de higiene exigidos', () => {
+  for (const f of ['LICENSE', 'CITATION.cff', '.gitignore', '.nojekyll', '.github/workflows/ci.yml', '.github/workflows/pages.yml']) {
+    assert.ok(fs.existsSync(f), `falta ${f}`);
+  }
+  assert.match(fs.readFileSync('.github/workflows/pages.yml', 'utf8'), /needs:\s*test/);
+});
+
+test('no se usa Wikimedia Maps como proveedor de teselas', () => {
+  assert.doesNotMatch(html, /maps\.wikimedia\.org/);
+});

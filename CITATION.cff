@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Si usas este atlas, cítalo así / If you use this atlas, please cite it as below."
+title: "Terra Ingenium — Atlas Didáctico Interactivo Mundial"
+type: software
+authors:
+  - family-names: "Sordo Martínez"
+    given-names: "Pedro"
+    email: "amurlaniakea@gmail.com"
+repository-code: "https://github.com/amurlaniakea/terra-ingenium"
+license: AGPL-3.0-or-later
+date-released: "2026-12-16"
+version: "0.1.0"
