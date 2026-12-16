@@ -26,3 +26,12 @@ test('el repositorio incluye los archivos de higiene exigidos', () => {
 test('no se usa Wikimedia Maps como proveedor de teselas', () => {
   assert.doesNotMatch(html, /maps\.wikimedia\.org/);
 });
+
+test('Tailwind y Leaflet se sirven desde el repositorio, sin CDN de scripts', () => {
+  assert.doesNotMatch(html, /cdn\.tailwindcss\.com|unpkg\.com/);
+  for (const f of ['css/tailwind.css', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'vendor/leaflet/LICENSE']) {
+    assert.ok(fs.existsSync(f), `falta ${f}`);
+  }
+  const pages = fs.readFileSync('.github/workflows/pages.yml', 'utf8');
+  assert.match(pages, /cp -r index\.html data css vendor/);
+});

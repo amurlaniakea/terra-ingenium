@@ -30,7 +30,7 @@ jobs:
       - name: Preparar sitio (solo lo publicable)
         run: |
           mkdir _site
-          cp -r index.html data .nojekyll _site/
+          cp -r index.html data css vendor .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
