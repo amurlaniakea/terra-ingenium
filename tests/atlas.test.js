@@ -35,3 +35,9 @@ test('Tailwind y Leaflet se sirven desde el repositorio, sin CDN de scripts', ()
   const pages = fs.readFileSync('.github/workflows/pages.yml', 'utf8');
   assert.match(pages, /cp -r index\.html data css vendor/);
 });
+
+test('las plantillas HTML con datos del atlas escapan el texto (esc)', () => {
+  assert.match(html, /function esc\(value\)/);
+  assert.doesNotMatch(html, /\$\{(feat|m)\.(title|location|metric|era)\[currentLang\]\}/);
+  assert.doesNotMatch(html, /\('\$\{(feat|m)\.id\}'/);
+});

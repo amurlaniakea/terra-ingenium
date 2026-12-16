@@ -713,6 +713,11 @@
       }
     ];
 
+    // Escapa texto antes de insertarlo como HTML (popups, catálogo, resultados de búsqueda)
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
     function buildCircleCoords(lat, lon, radiusKm, steps = 72) {
       const coords = [];
       const earthRadius = 6371;
@@ -1882,19 +1887,19 @@
         const popupHtml = `
           <div style="min-width: 220px; max-width: 280px;">
             <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: ${sub.color}; margin-bottom: 2px;">
-              ${sub.name[currentLang]}
+              ${esc(sub.name[currentLang])}
             </div>
             <div style="font-weight: 800; font-size: 13px; margin-bottom: 3px;">
-              ${feat.title[currentLang]}
+              ${esc(feat.title[currentLang])}
             </div>
             <div style="font-size: 11px; opacity: 0.75; margin-bottom: 4px;">
-              📍 ${feat.location[currentLang]}
+              📍 ${esc(feat.location[currentLang])}
             </div>
             <div style="font-size: 11px; opacity: 0.88; margin-bottom: 8px;">
-              ${feat.metric[currentLang]}
+              ${esc(feat.metric[currentLang])}
             </div>
             <button
-              onclick="window.openFeatureDossier('${feat.id}')"
+              onclick="window.openFeatureDossier('${esc(feat.id)}')"
               style="width: 100%; padding: 6px 10px; border-radius: 8px; background: rgba(34,211,238,0.18); color: #22d3ee; font-weight: 700; font-size: 11px; border: 1px solid rgba(34,211,238,0.45); cursor: pointer;">
               ${t.openDossier}
             </button>
@@ -2081,26 +2086,26 @@
           const catLabel = meta ? meta.cat.name[currentLang] : feat.category;
 
           return `
-            <tr class="hover:bg-cyan-500/10 transition cursor-pointer" onclick="window.openFeatureDossier('${feat.id}', true)">
+            <tr class="hover:bg-cyan-500/10 transition cursor-pointer" onclick="window.openFeatureDossier('${esc(feat.id)}', true)">
               <td class="py-2 px-3 font-bold">
                 <div class="flex items-center gap-2">
                   <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
-                  <span>${feat.title[currentLang]}</span>
+                  <span>${esc(feat.title[currentLang])}</span>
                 </div>
               </td>
-              <td class="py-2 px-3 opacity-90">${feat.location[currentLang]}</td>
+              <td class="py-2 px-3 opacity-90">${esc(feat.location[currentLang])}</td>
               <td class="py-2 px-3 hidden md:table-cell">
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border" style="color:${color}; border-color:${color}55; background:${color}18;">
-                  ${catLabel}
+                  ${esc(catLabel)}
                 </span>
               </td>
-              <td class="py-2 px-3 hidden sm:table-cell opacity-85">${feat.era[currentLang]}</td>
-              <td class="py-2 px-3 hidden lg:table-cell opacity-85 max-w-md truncate" title="${feat.metric[currentLang]}">
-                ${feat.metric[currentLang]}
+              <td class="py-2 px-3 hidden sm:table-cell opacity-85">${esc(feat.era[currentLang])}</td>
+              <td class="py-2 px-3 hidden lg:table-cell opacity-85 max-w-md truncate" title="${esc(feat.metric[currentLang])}">
+                ${esc(feat.metric[currentLang])}
               </td>
               <td class="py-2 px-3 text-right whitespace-nowrap">
                 <button
-                  onclick="event.stopPropagation(); window.openFeatureDossier('${feat.id}', true)"
+                  onclick="event.stopPropagation(); window.openFeatureDossier('${esc(feat.id)}', true)"
                   class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 hover:bg-cyan-500/30 font-semibold text-[11px] border border-cyan-500/30 transition">
                   🎯 ${t.viewOnMap}
                 </button>
@@ -2228,9 +2233,9 @@
         .map((m) => {
           const meta = getSubcategoryMeta(m.subcategory);
           return `
-            <button class="w-full text-left px-3 py-2 hover:bg-cyan-500/15 transition flex flex-col gap-0.5" onclick="window.selectSearchMatch('${m.id}')">
-              <span class="text-xs font-bold">${m.title[currentLang]}</span>
-              <span class="text-[10px] opacity-75" style="color:${meta?.sub.color || '#22d3ee'}">${meta?.sub.name[currentLang] || ''} · ${m.location[currentLang]}</span>
+            <button class="w-full text-left px-3 py-2 hover:bg-cyan-500/15 transition flex flex-col gap-0.5" onclick="window.selectSearchMatch('${esc(m.id)}')">
+              <span class="text-xs font-bold">${esc(m.title[currentLang])}</span>
+              <span class="text-[10px] opacity-75" style="color:${meta?.sub.color || '#22d3ee'}">${esc(meta?.sub.name[currentLang] || '')} · ${esc(m.location[currentLang])}</span>
             </button>
           `;
         })
